@@ -1,53 +1,51 @@
-name: Build and Deploy docs to GitHub Pages
-
+name: TravelAtlas Pages
 on:
   push:
-    tags:
-      - '*'
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: travelatlas-pages
+  cancel-in-progress: false
 
 jobs:
   build:
-    name: Build Docusaurus
     runs-on: ubuntu-latest
     permissions:
       contents: read
+      pages: read
     defaults:
       run:
-        working-directory: ./docs
-
+        working-directory: src
     steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-
+      - uses: actions/checkout@v6
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
-          cache-dependency-path: ./docs/package-lock.json
-
-      - name: Install dependencies
-        run: npm ci
-
-      - name: Build website
-        run: npm run build
-
-      - name: Upload Build Artifact
-        uses: actions/upload-pages-artifact@v3
+          cache-dependency-path: src/package-lock.json
+      - run: npm ci
+      - run: npm run test:data
+      - run: npm run format:check:atlas
+      - run: npm run typecheck:atlas
+      - run: npm run build:atlas
+      - run: npx playwright install --with-deps --no-shell chromium webkit
+      - run: npm run test:atlas
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v4
         with:
-          path: docs/build
+          path: src/dist/atlas/browser
 
   deploy:
-    name: Deploy
     needs: build
+    runs-on: ubuntu-latest
     permissions:
       pages: write
       id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-latest
     steps:
-      - name: Deploy to GitHub Pages
+      - name: Deploy site
         id: deployment
         uses: actions/deploy-pages@v4

@@ -1,0 +1,344 @@
+import {
+  AfterViewInit,
+  Component,
+  DestroyRef,
+  ElementRef,
+  effect,
+  inject,
+  input,
+  output,
+  signal,
+  viewChild,
+} from '@angular/core';
+import * as L from 'leaflet';
+import { createClusterGroup, createMap, createPlaceMarker } from '../app/shared/map';
+import { AtlasPlace, Catalog, Coordinates, RegionFeature, categoryIcon } from './catalog';
+
+export function latLng([longitude, latitude]: Coordinates): L.LatLngTuple {
+  return [latitude, longitude];
+}
+
+const contextStyles: Record<string, L.PathOptions> = {
+  forest: { fillColor: '#ccd9c1' },
+  park: { fillColor: '#bdd3b3' },
+  water: { fillColor: '#abd2d9' },
+  street: { color: '#fffdf6', weight: 1.4 },
+  primary: { color: '#fffdf6', weight: 2.8 },
+  highway: { color: '#dec99e', weight: 2.5 },
+  rail: { color: '#9cafa0', weight: 1, dashArray: '4 5' },
+};
+function textNode(text: string, className: string) {
+  const element = document.createElement('span');
+  element.className = className;
+  element.textContent = text;
+  return element;
+}
+function symbol(icon: string) {
+  const element = document.createElement('i');
+  element.className = 'pi pi-' + icon;
+  element.setAttribute('aria-hidden', 'true');
+  return element;
+}
+
+@Component({
+  selector: 'atlas-map',
+  standalone: true,
+  template: `
+    <div id="map" #canvas aria-label="交互式城市地图"></div>
+    <div class="map-caption">
+      <span class="live-dot"></span>{{ zoomTier() === 1 ? '城市全览' : zoomTier() === 2 ? '区域探索' : '街区探索' }}
+    </div>
+    <button
+      type="button"
+      class="layers map-tool"
+      (click)="layersOpen.set(!layersOpen())"
+      [attr.aria-expanded]="layersOpen()">
+      <i aria-hidden="true" class="pi pi-clone"></i> 图层
+    </button>
+    @if (layersOpen()) {
+      <section class="layer-menu">
+        <strong>地图图层</strong>
+        <label
+          ><input type="checkbox" [checked]="districtsOn()" (change)="districtsOn.set(!districtsOn())" />
+          行政区边界</label
+        >
+        <label><input type="checkbox" [checked]="regionsOn()" (change)="regionsOn.set(!regionsOn())" /> 旅游区域</label>
+        <label
+          ><input type="checkbox" [checked]="streetsOn()" (change)="streetsOn.set(!streetsOn())" />
+          放大时显示在线街道</label
+        >
+        <small>{{ data().city.districtCredit }}</small>
+      </section>
+    }
+    <div class="map-controls">
+      <button class="map-tool" title="返回城市全览" aria-label="返回城市全览" (click)="reset.emit()">
+        <i aria-hidden="true" class="pi pi-expand"></i>
+      </button>
+      <div class="zoom-buttons">
+        <button aria-label="放大地图" (click)="zoom(1)"><i aria-hidden="true" class="pi pi-plus"></i></button
+        ><button aria-label="缩小地图" (click)="zoom(-1)"><i aria-hidden="true" class="pi pi-minus"></i></button>
+      </div>
+    </div>
+    @if (tileError()) {
+      <button class="tile-error" (click)="list.emit()">街道底图暂不可用 · 查看攻略列表</button>
+    }
+    <div class="map-key"><span class="boundary-key"></span>旅游区域 <span class="poi-key"></span>攻略地点</div>
+  `,
+})
+export class AtlasMap implements AfterViewInit {
+  readonly data = input.required<Catalog>();
+  readonly places = input.required<AtlasPlace[]>();
+  readonly regionId = input<string | null>(null);
+  readonly placeId = input<string | null>(null);
+  readonly filtering = input(false);
+  readonly active = input(true);
+  readonly regionPick = output<string>();
+  readonly placePick = output<AtlasPlace>();
+  readonly reset = output<void>();
+  readonly list = output<void>();
+  readonly viewport = output<L.LatLngBounds>();
+  readonly layersOpen = signal(false);
+  readonly districtsOn = signal(true);
+  readonly regionsOn = signal(true);
+  readonly streetsOn = signal(true);
+  readonly tileError = signal(false);
+  readonly zoomValue = signal(12);
+  readonly canvas = viewChild.required<ElementRef<HTMLDivElement>>('canvas');
+  private readonly ready = signal(false);
+  private map?: L.Map;
+  private backdrop = L.layerGroup();
+  private districts = L.layerGroup();
+  private regions = L.layerGroup();
+  private labels = L.layerGroup();
+  private stations = L.layerGroup();
+  private markers = createClusterGroup(16);
+  private tiles?: L.TileLayer;
+  private failedTiles = 0;
+  private readonly destroy = inject(DestroyRef);
+  zoomTier() {
+    const z = this.zoomValue();
+    return z < 13 ? 1 : z < 15 ? 2 : 3;
+  }
+  constructor() {
+    effect(() => {
+      if (!this.ready()) return;
+      this.redraw(
+        this.data(),
+        this.places(),
+        this.regionId(),
+        this.placeId(),
+        this.zoomTier(),
+        this.filtering(),
+        this.regionsOn(),
+        this.districtsOn(),
+        this.streetsOn(),
+      );
+    });
+  }
+  ngAfterViewInit() {
+    const { city, context, districts } = this.data();
+    const map = (this.map = createMap([], null, undefined, {
+      center: latLng(city.center),
+      zoom: city.zoom,
+      readOnly: true,
+    }));
+    map.options.minZoom = 10;
+    map.options.maxZoom = 18;
+    map.setMaxBounds(L.latLngBounds(latLng(city.bounds[0]), latLng(city.bounds[1])).pad(0.6));
+    map.attributionControl.setPrefix(false);
+    map.attributionControl.addAttribution(
+      '<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>',
+    );
+    const credit = document.createElement('a');
+    credit.textContent = city.districtCredit;
+    credit.href = 'MAP-DATA.md';
+    credit.target = '_blank';
+    credit.rel = 'noopener';
+    map.attributionControl.addAttribution(credit.outerHTML);
+    L.control.scale({ imperial: false, position: 'bottomleft', maxWidth: 90 }).addTo(map);
+    map.createPane('atlasBackdrop').style.zIndex = '180';
+    for (const feature of context.features) {
+      const { kind, name } = feature.properties;
+      if (feature.geometry.type === 'Point' && kind === 'station') {
+        const point = L.circleMarker(L.latLng(feature.geometry.coordinates[1], feature.geometry.coordinates[0]), {
+          radius: 3,
+          color: '#526569',
+          fillColor: '#fff',
+          fillOpacity: 1,
+          weight: 1.5,
+        });
+        point.bindTooltip(textNode(name, 'station-name'));
+        this.stations.addLayer(point);
+        continue;
+      }
+      const area = kind === 'water' || kind === 'park' || kind === 'forest';
+      L.geoJSON(feature, {
+        interactive: false,
+        pane: 'atlasBackdrop',
+        style: { stroke: !area, fill: area, fillOpacity: 1, ...contextStyles[kind] },
+      }).addTo(this.backdrop);
+    }
+    this.backdrop.addTo(map);
+    for (const f of districts.features) {
+      const layer = L.geoJSON(f, {
+        interactive: false,
+        style: { fill: false, color: '#98a799', weight: 1, dashArray: '3 5', opacity: 0.72 },
+      }).addTo(this.districts);
+      const label = L.marker(layer.getBounds().getCenter(), {
+        interactive: false,
+        keyboard: false,
+        icon: L.divIcon({
+          className: 'district-label',
+          html: textNode(f.properties.name, 'district-text'),
+          iconSize: [70, 20],
+          iconAnchor: [35, 10],
+        }),
+      });
+      this.labels.addLayer(label);
+    }
+    for (const label of city.landmarks) {
+      const icon = L.divIcon({
+        className: 'geography-label ' + label.kind,
+        html: textNode(label.name, 'geography-text'),
+        iconSize: [110, 22],
+        iconAnchor: [55, 11],
+      });
+      L.marker(latLng(label.coordinates), { icon, interactive: false, keyboard: false, zIndexOffset: -200 }).addTo(
+        this.labels,
+      );
+    }
+    this.regions.addTo(map);
+    this.markers.addTo(map);
+    this.tiles = L.tileLayer(city.tileUrl, { maxZoom: 19, updateWhenIdle: true, keepBuffer: 0 })
+      .on('loading', () => (this.failedTiles = 0))
+      .on('tileerror', () => {
+        this.failedTiles++;
+        this.tileError.set(true);
+      })
+      .on('load', () => {
+        if (!this.failedTiles) this.tileError.set(false);
+      });
+    const move = () => {
+      this.zoomValue.set(map.getZoom());
+      this.viewport.emit(map.getBounds());
+    };
+    map.on('zoomend moveend', move);
+    this.home();
+    const observer = new ResizeObserver(() => {
+      if (this.canvas().nativeElement.clientWidth) {
+        map.invalidateSize({ pan: false });
+        move();
+      }
+    });
+    observer.observe(this.canvas().nativeElement);
+    this.destroy.onDestroy(() => {
+      observer.disconnect();
+      map.remove();
+    });
+    move();
+    this.ready.set(true);
+  }
+  private toggle(layer: L.Layer, enabled: boolean) {
+    if (!this.map) return;
+    if (enabled && !this.map.hasLayer(layer)) layer.addTo(this.map);
+    if (!enabled && this.map.hasLayer(layer)) this.map.removeLayer(layer);
+  }
+  private redraw(
+    data: Catalog,
+    places: AtlasPlace[],
+    regionId: string | null,
+    placeId: string | null,
+    tier: number,
+    filtering: boolean,
+    showRegions: boolean,
+    showDistricts: boolean,
+    streets: boolean,
+  ) {
+    const online = this.active() && tier >= 2 && streets;
+    if (this.tiles) this.toggle(this.tiles, online);
+    if (!online) this.tileError.set(false);
+    this.toggle(this.districts, showDistricts && tier <= 2);
+    this.toggle(this.labels, showDistricts && tier === 1);
+    this.toggle(this.stations, tier >= 2);
+    this.regions.clearLayers();
+    if (showRegions)
+      for (const f of data.regions) {
+        const r = f.properties,
+          style = data.city.regionStyles[r.id];
+        const selected = r.id === regionId;
+        const shape = L.geoJSON(f, {
+          style: {
+            color: style.color,
+            weight: selected ? 3 : 2,
+            fillColor: style.color,
+            fillOpacity: selected ? 0.19 : 0.12,
+            dashArray: selected ? undefined : '5 4',
+          },
+        });
+        shape.on('click', () => this.regionPick.emit(r.id));
+        shape.addTo(this.regions);
+        if (tier > 1) continue;
+        const pin = document.createElement('div');
+        pin.className = 'region-pin';
+        pin.style.setProperty('--region', style.color);
+        const badge = document.createElement('b');
+        badge.append(symbol(style.icon));
+        pin.append(badge, textNode(r.name, 'pin-title'));
+        const marker = L.marker(latLng(r.center), {
+          title: r.name,
+          alt: r.name,
+          zIndexOffset: 900,
+          icon: L.divIcon({ className: 'region-anchor', html: pin, iconSize: [1, 1], iconAnchor: [0, 0] }),
+        });
+        marker.on('click', () => this.regionPick.emit(r.id)).addTo(this.regions);
+      }
+    this.markers.clearLayers();
+    const visible = places.filter(
+      (p) =>
+        tier === 3 ||
+        filtering ||
+        p.landmark ||
+        p.id === placeId ||
+        (tier === 2 &&
+          (p.regionId === regionId || p.categories.includes('museum') || p.categories.includes('shopping'))),
+    );
+    this.markers.addLayers(
+      visible.map((p) => {
+        const badge = document.createElement('span');
+        badge.className =
+          'place-pin' + (tier === 1 && !filtering ? ' small' : '') + (placeId === p.id ? ' chosen' : '');
+        badge.style.setProperty('--region', data.city.regionStyles[p.regionId].color);
+        badge.append(symbol(categoryIcon(p.categories[0])));
+        const marker = createPlaceMarker(
+          latLng(p.coordinates),
+          p.name,
+          L.divIcon({ html: badge, className: 'place-anchor', iconSize: [28, 28], iconAnchor: [14, 14] }),
+        );
+        marker.bindTooltip(textNode(p.name, 'place-name'), { direction: 'top', offset: [0, -12] });
+        marker.on('click', () => this.placePick.emit(p));
+        return marker;
+      }),
+    );
+  }
+  zoom(step: number) {
+    this.map?.setZoom(this.map.getZoom() + step);
+  }
+  home() {
+    const map = this.map;
+    if (!map || !this.active()) return;
+    const d = this.data(),
+      bounds = L.latLngBounds(d.regions.map((f) => latLng(f.properties.center)));
+    // Include the exploration areas on small screens and preserve the configured city context on desktop.
+    const z = Math.min(d.city.zoom, map.getBoundsZoom(bounds, false, L.point(80, 65)));
+    map.setView(z < d.city.zoom ? bounds.getCenter() : latLng(d.city.center), z, { animate: false });
+  }
+  focusRegion(f: RegionFeature) {
+    if (!this.active()) return;
+    const bounds = L.geoJSON(f).getBounds();
+    this.map?.fitBounds(bounds, { padding: [26, 26], maxZoom: 15, animate: false });
+  }
+  focusPlace(p: AtlasPlace) {
+    if (!this.active()) return;
+    this.map?.setView(latLng(p.coordinates), 16, { animate: false });
+  }
+}

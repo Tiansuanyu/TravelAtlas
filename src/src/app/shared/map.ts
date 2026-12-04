@@ -1,4 +1,4 @@
-import * as L from 'leaflet';
+import L from 'leaflet';
 import 'leaflet.markercluster';
 import 'leaflet-contextmenu';
 import { ProviderBoundaries, Place } from '../types/poi';
@@ -22,8 +22,9 @@ export interface MarkerOptions extends L.MarkerOptions {
 
 export function createMap(
   contextMenuItems: ContextMenuItem[] = [],
-  tilelayer: string = DEFAULT_TILE_URL,
+  tilelayer: string | null = DEFAULT_TILE_URL,
   onTilesLoaded?: () => void,
+  view: { center?: L.LatLngTuple; zoom?: number; readOnly?: boolean } = {},
 ): L.Map {
   const southWest = L.latLng(-89.99, -180);
   const northEast = L.latLng(89.99, 180);
@@ -33,16 +34,19 @@ export function createMap(
   const map = L.map('map', {
     maxBoundsViscosity: 1.0,
     zoomControl: false,
-    contextmenu: true,
+    ...(view.readOnly ? { zoomAnimation: false } : {}),
+    contextmenu: !view.readOnly,
     contextmenuItems: contextMenuItems,
   } as MapOptions)
-    .setView(center, 10)
+    .setView(view.center ?? center, view.zoom ?? 10)
     .setMaxBounds(bounds);
+
+  if (!tilelayer) return map;
 
   const tiles = L.tileLayer(tilelayer, {
     maxZoom: 18,
     minZoom: 3,
-    attribution: '&copy; <a href="http://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
   }).addTo(map);
 
   if (onTilesLoaded) tiles.once('load', onTilesLoaded);
@@ -54,10 +58,10 @@ export function placeHoverTooltip(place: Place): string {
   return `<div class="font-semibold mb-1 truncate" style="font-size:1.1em">${place.name}</div><div><span style="--color-bg-opacity:${place.category.color};" class="color-bg-opacity text-xs font-medium px-2.5 py-0.5 rounded">${place.category.name}</span></div>`.trim();
 }
 
-export function createClusterGroup(): L.MarkerClusterGroup {
+export function createClusterGroup(disableClusteringAtZoom = 11): L.MarkerClusterGroup {
   return L.markerClusterGroup({
     chunkedLoading: true,
-    disableClusteringAtZoom: 11,
+    disableClusteringAtZoom,
     showCoverageOnHover: false,
     maxClusterRadius: 50,
     iconCreateFunction: (cluster) => {
@@ -124,6 +128,10 @@ export function toDotMarker(coords: L.LatLngTuple) {
   return marker;
 }
 
+export function createPlaceMarker(coordinates: L.LatLngTuple, title: string, icon: L.DivIcon): L.Marker {
+  return L.marker(coordinates, { riseOnHover: true, title, alt: title, icon });
+}
+
 export function placeToMarker(
   place: Place,
   isLowNet: boolean = true,
@@ -131,11 +139,6 @@ export function placeToMarker(
   gpxInBubble: boolean = false,
   rightClickFn: (() => void) | null = null,
 ): L.Marker {
-  const options: Partial<L.MarkerOptions> = {
-    riseOnHover: true,
-    title: place.name,
-  };
-
   const markerImage = isLowNet ? place.category.image : (place.image ?? place.category.image);
 
   let markerClasses = 'w-full h-full rounded-full bg-center bg-cover bg-white dark:bg-primary-900';
@@ -154,10 +157,7 @@ export function placeToMarker(
     className: '',
   });
 
-  const marker = new L.Marker([+place.lat, +place.lng], {
-    ...options,
-    icon,
-  });
+  const marker = createPlaceMarker([+place.lat, +place.lng], place.name, icon);
 
   if (rightClickFn) marker.on('contextmenu', (e: L.LeafletMouseEvent) => rightClickFn());
   const touchDevice = 'ontouchstart' in window;

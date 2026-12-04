@@ -1,0 +1,409 @@
+[
+  {
+    "id": "gyeongbokgung-guide",
+    "title": "Visit Seoul · 景福宫",
+    "url": "https://english.visitseoul.net/PalaceArea/Gyeongbokgung/ENP000072",
+    "platform": "Visit Seoul",
+    "retrievedAt": "2026-12-04",
+    "supports": [
+      "名称",
+      "地址",
+      "场所特色"
+    ]
+  },
+  {
+    "id": "gyeongbokgung-osm",
+    "title": "OpenStreetMap · 경복궁",
+    "url": "https://www.openstreetmap.org/way/170199440",
+    "platform": "OpenStreetMap contributors (ODbL 1.0)",
+    "retrievedAt": "2026-12-04",
+    "supports": [
+      "坐标参考点"
+    ]
+  },
+  {
+    "id": "gwanghwamun-square-guide",
+    "title": "Visit Seoul · 光化门广场",
+    "url": "https://english.visitseoul.net/PalaceArea/Gwanghwamun-Square/ENP001899",
+    "platform": "Visit Seoul",
+    "retrievedAt": "2026-12-04",
+    "supports": [
+      "名称",
+      "地址",
+      "场所特色"
+    ]
+  },
+  {
+    "id": "gwanghwamun-square-osm",
+    "title": "OpenStreetMap · 광화문광장",
+    "url": "https://www.openstreetmap.org/node/3841809527",
+    "platform": "OpenStreetMap contributors (ODbL 1.0)",
+    "retrievedAt": "2026-12-04",
+    "supports": [
+      "坐标参考点"
+    ]
+  },
+  {
+    "id": "kyobo-gwanghwamun-guide",
+    "title": "Visit Seoul · 教保文库光化门店",
+    "url": "https://english.visitseoul.net/PalaceArea/Kyobo-Bookstore-Gwanghwamun-Branch/ENP040172",
+    "platform": "Visit Seoul",
+    "retrievedAt": "2026-12-04",
+    "supports": [
+      "名称",
+      "地址",
+      "场所特色"
+    ]
+  },
+  {
+    "id": "kyobo-gwanghwamun-osm",
+    "title": "OpenStreetMap · 교보문고 광화문점",
+    "url": "https://www.openstreetmap.org/node/13957040869",
+    "platform": "OpenStreetMap contributors (ODbL 1.0)",
+    "retrievedAt": "2026-12-04",
+    "supports": [
+      "坐标参考点"
+    ]
+  },
+  {
+    "id": "seoul-craft-museum-guide",
+    "title": "Visit Seoul · 首尔工艺博物馆",
+    "url": "https://english.visitseoul.net/PalaceArea/Seoul-Museum-of-Craft_/38147",
+    "platform": "Visit Seoul",
+    "retrievedAt": "2026-12-04",
+    "supports": [
+      "名称",
+      "地址",
+      "场所特色"
+    ]
+  },
+  {
+    "id": "seoul-craft-museum-osm",
+    "title": "OpenStreetMap · 서울공예박물관",
+    "url": "https://www.openstreetmap.org/way/237615585",
+    "platform": "OpenStreetMap contributors (ODbL 1.0)",
+    "retrievedAt": "2026-12-04",
+    "supports": [
+      "坐标参考点"
+    ]
+  },
+  {
+    "id": "yeonnam-forest-path-guide",
+    "title": "首尔市 · 京义线林道",
+    "url": "https://world.seoul.go.kr/gyeongui-line-forest-park/",
+    "platform": "首尔市政府",
+    "retrievedAt": "2026-12-04",
+    "supports": [
+      "公园介绍",
+      "延南段入口"
+    ]
+  },
+  {
+    "id": "yeonnam-forest-path-osm",
+    "title": "OpenStreetMap · 경의선숲길 연남동 구간",
+    "url": "https://www.openstreetmap.org/node/12573687135",
+    "platform": "OpenStreetMap contributors (ODbL 1.0)",
+    "retrievedAt": "2026-12-04",
+    "supports": [
+      "坐标参考点"
+    ]
+  },
+  {
+    "id": "object-seogyo-guide",
+    "title": "Object · 西桥总店地址",
+    "url": "https://m.insideobject.com/store.html",
+    "platform": "Object",
+    "retrievedAt": "2026-12-04",
+    "supports": [
+      "分店",
+      "地址"
+    ]
+  },
+  {
+    "id": "object-seogyo-guide2",
+    "title": "VISITKOREA · Object 西桥店",
+    "url": "https://japanese.visitkorea.or.kr/svc/contents/contentsView.do?menuSn=459&vcontsId=1575430",
+    "platform": "韩国观光公社",
+    "retrievedAt": "2026-12-04",
+    "supports": [
+      "设计选品",
+      "店铺定位"
+    ]
+  },
+  {
+    "id": "object-seogyo-osm",
+    "title": "OpenStreetMap · 오브젝트 서교본점",
+    "url": "https://www.openstreetmap.org/node/12234780121",
+    "platform": "OpenStreetMap contributors (ODbL 1.0)",
+    "retrievedAt": "2026-12-04",
+    "supports": [
+      "坐标参考点"
+    ]
+  },
+  {
+    "id": "sangsang-madang-guide",
+    "title": "想象空间 · 弘大馆",
+    "url": "https://www.sangsangmadang.com/main/HD",
+    "platform": "KT&G 상상마당",
+    "retrievedAt": "2026-12-04",
+    "supports": [
+      "设施",
+      "演出日历"
+    ]
+  },
+  {
+    "id": "sangsang-madang-guide2",
+    "title": "Visit Seoul · KT&G 想象空间",
+    "url": "https://english.visitseoul.net/MapoArea/KT-G-Sangsang-Madang-en/ENP024561",
+    "platform": "Visit Seoul",
+    "retrievedAt": "2026-12-04",
+    "supports": [
+      "名称",
+      "地址"
+    ]
+  },
+  {
+    "id": "sangsang-madang-osm",
+    "title": "OpenStreetMap · KT&G 상상마당 홍대",
+    "url": "https://www.openstreetmap.org/way/299797614",
+    "platform": "OpenStreetMap contributors (ODbL 1.0)",
+    "retrievedAt": "2026-12-04",
+    "supports": [
+      "坐标参考点"
+    ]
+  },
+  {
+    "id": "myth-jokbal-guide",
+    "title": "VISITKOREA · Myth Jokbal 弘大",
+    "url": "https://big5chinese.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=51673",
+    "platform": "韩国观光公社",
+    "retrievedAt": "2026-12-04",
+    "supports": [
+      "名称",
+      "地址",
+      "特色菜"
+    ]
+  },
+  {
+    "id": "myth-jokbal-osm",
+    "title": "OpenStreetMap · 미쓰족발 홍대본점",
+    "url": "https://www.openstreetmap.org/node/4175408564",
+    "platform": "OpenStreetMap contributors (ODbL 1.0)",
+    "retrievedAt": "2026-12-04",
+    "supports": [
+      "坐标参考点"
+    ]
+  },
+  {
+    "id": "seoul-forest-guide",
+    "title": "Visit Seoul · 首尔林",
+    "url": "https://english.visitseoul.net/nature/Seoul-Forest_/1839",
+    "platform": "Visit Seoul",
+    "retrievedAt": "2026-12-04",
+    "supports": [
+      "名称",
+      "地址",
+      "场所特色"
+    ]
+  },
+  {
+    "id": "seoul-forest-osm",
+    "title": "OpenStreetMap · 서울숲",
+    "url": "https://www.openstreetmap.org/way/871884992",
+    "platform": "OpenStreetMap contributors (ODbL 1.0)",
+    "retrievedAt": "2026-12-04",
+    "supports": [
+      "坐标参考点"
+    ]
+  },
+  {
+    "id": "onion-seongsu-guide",
+    "title": "Visit Seoul · Onion 圣水店",
+    "url": "https://english.visitseoul.net/eat/Cafe-Onion/ENP020587",
+    "platform": "Visit Seoul",
+    "retrievedAt": "2026-12-04",
+    "supports": [
+      "名称",
+      "地址",
+      "场所特色"
+    ]
+  },
+  {
+    "id": "onion-seongsu-osm",
+    "title": "OpenStreetMap · 카페 어니언 성수",
+    "url": "https://www.openstreetmap.org/node/5941351285",
+    "platform": "OpenStreetMap contributors (ODbL 1.0)",
+    "retrievedAt": "2026-12-04",
+    "supports": [
+      "坐标参考点"
+    ]
+  },
+  {
+    "id": "daelim-warehouse-guide",
+    "title": "Visit Seoul · 大林仓库画廊咖啡",
+    "url": "https://english.visitseoul.net/other/daelimchanggo/ENPf8jiyc",
+    "platform": "Visit Seoul",
+    "retrievedAt": "2026-12-04",
+    "supports": [
+      "名称",
+      "地址",
+      "场所特色"
+    ]
+  },
+  {
+    "id": "daelim-warehouse-osm",
+    "title": "OpenStreetMap · 대림창고",
+    "url": "https://www.openstreetmap.org/node/6333764786",
+    "platform": "OpenStreetMap contributors (ODbL 1.0)",
+    "retrievedAt": "2026-12-04",
+    "supports": [
+      "坐标参考点"
+    ]
+  },
+  {
+    "id": "musinsa-standard-guide",
+    "title": "MUSINSA · 圣水 STANDARD 门店",
+    "url": "https://locations.musinsa.com/ko/stndss",
+    "platform": "MUSINSA",
+    "retrievedAt": "2026-12-04",
+    "supports": [
+      "分店",
+      "地址",
+      "服饰定位"
+    ]
+  },
+  {
+    "id": "musinsa-standard-tourism",
+    "title": "VISITKOREA · MUSINSA STANDARD 圣水店",
+    "url": "https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=216520",
+    "platform": "韩国观光公社",
+    "retrievedAt": "2026-12-04",
+    "supports": [
+      "分店",
+      "地址",
+      "服饰定位"
+    ]
+  },
+  {
+    "id": "musinsa-standard-osm",
+    "title": "OpenStreetMap · 무신사 스탠다드 성수",
+    "url": "https://www.openstreetmap.org/node/14335419901",
+    "platform": "OpenStreetMap contributors (ODbL 1.0)",
+    "retrievedAt": "2026-12-04",
+    "supports": [
+      "坐标参考点"
+    ]
+  },
+  {
+    "id": "korea-university-guide",
+    "title": "国家遗产门户 · 高丽大学本馆",
+    "url": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1331102850000&pageNo=1_1_1_1&sngl=Y",
+    "platform": "韩国国家遗产厅",
+    "retrievedAt": "2026-12-04",
+    "supports": [
+      "名称",
+      "地址",
+      "建筑身份"
+    ]
+  },
+  {
+    "id": "korea-university-guide2",
+    "title": "Visit Seoul · 高丽大学校园",
+    "url": "https://english.visitseoul.net/hallyu/Seouls-Scenic-University-Campuses/ENN019662",
+    "platform": "Visit Seoul",
+    "retrievedAt": "2026-12-04",
+    "supports": [
+      "广场位置",
+      "校园介绍"
+    ]
+  },
+  {
+    "id": "korea-university-osm",
+    "title": "OpenStreetMap · 고려대학교 본관",
+    "url": "https://www.openstreetmap.org/way/183044140",
+    "platform": "OpenStreetMap contributors (ODbL 1.0)",
+    "retrievedAt": "2026-12-04",
+    "supports": [
+      "坐标参考点"
+    ]
+  },
+  {
+    "id": "ku-museum-guide",
+    "title": "高丽大学 · 博物馆",
+    "url": "https://www.korea.ac.kr/ko/501/subview.do",
+    "platform": "高丽大学",
+    "retrievedAt": "2026-12-04",
+    "supports": [
+      "名称",
+      "展览范围",
+      "休馆"
+    ]
+  },
+  {
+    "id": "ku-museum-guide2",
+    "title": "高丽网络大学 · 博物馆楼层及位置",
+    "url": "https://www.koreacu.ac.kr/cms/FrCon/index.do?MENU_ID=1520",
+    "platform": "高丽网络大学",
+    "retrievedAt": "2026-12-04",
+    "supports": [
+      "楼层",
+      "地址",
+      "休馆"
+    ]
+  },
+  {
+    "id": "ku-museum-osm",
+    "title": "OpenStreetMap · 고려대학교박물관",
+    "url": "https://www.openstreetmap.org/way/435326229",
+    "platform": "OpenStreetMap contributors (ODbL 1.0)",
+    "retrievedAt": "2026-12-04",
+    "supports": [
+      "坐标参考点"
+    ]
+  },
+  {
+    "id": "gaeunsa-guide",
+    "title": "城北区地方档案 · 开运寺",
+    "url": "https://archive.sb.go.kr/story/471",
+    "platform": "城北区",
+    "retrievedAt": "2026-12-04",
+    "supports": [
+      "名称",
+      "地址",
+      "寺院历史"
+    ]
+  },
+  {
+    "id": "gaeunsa-osm",
+    "title": "OpenStreetMap · 개운사",
+    "url": "https://www.openstreetmap.org/way/991301366",
+    "platform": "OpenStreetMap contributors (ODbL 1.0)",
+    "retrievedAt": "2026-12-04",
+    "supports": [
+      "坐标参考点"
+    ]
+  },
+  {
+    "id": "goreun-haessal-guide",
+    "title": "VISITKOREA · 고른햇살",
+    "url": "https://korean.visitkorea.or.kr/detail/ms_detail.do?cotid=6648e3cb-80fd-4c7c-8ea2-b243a305ae2d",
+    "platform": "韩国观光公社",
+    "retrievedAt": "2026-12-04",
+    "supports": [
+      "名称",
+      "周边位置",
+      "特色菜"
+    ]
+  },
+  {
+    "id": "goreun-haessal-osm",
+    "title": "OpenStreetMap · 고른햇살",
+    "url": "https://www.openstreetmap.org/node/13946920523",
+    "platform": "OpenStreetMap contributors (ODbL 1.0)",
+    "retrievedAt": "2026-12-04",
+    "supports": [
+      "坐标参考点",
+      "门牌"
+    ]
+  }
+]

@@ -1,0 +1,584 @@
+[
+  {
+    "id": "gyeongbokgung",
+    "cityId": "seoul",
+    "regionId": "jongno",
+    "name": "景福宫",
+    "nameKo": "경복궁",
+    "coordinates": [
+      126.976818,
+      37.575928
+    ],
+    "addressKo": "서울특별시 종로구 사직로 161",
+    "categories": [
+      "history",
+      "photography",
+      "outdoor"
+    ],
+    "tags": [
+      "宫殿",
+      "建筑"
+    ],
+    "summary": "经光化门进入宫院，沿中轴线可看到门洞、屋脊与远山一层层展开。",
+    "experiences": [
+      "站在南门外看城墙全景，再决定是否进宫。",
+      "入宫后走到勤政殿前，比较殿前石台与屋顶的尺度。"
+    ],
+    "cautions": [
+      "冬季会提早停止售票。周二及节假日调休请查看当天公告。"
+    ],
+    "sourceIds": [
+      "gyeongbokgung-guide",
+      "gyeongbokgung-osm"
+    ],
+    "verifiedAt": "2026-12-04",
+    "verification": "cross_checked",
+    "landmark": true,
+    "coordinateNote": "坐标取自南门光化门，便于从广场步行到达。"
+  },
+  {
+    "id": "gwanghwamun-square",
+    "cityId": "seoul",
+    "regionId": "jongno",
+    "name": "光化门广场",
+    "nameKo": "광화문광장",
+    "coordinates": [
+      126.976912,
+      37.572918
+    ],
+    "addressKo": "서울특별시 종로구 세종대로 175 일대",
+    "categories": [
+      "photography",
+      "history",
+      "outdoor"
+    ],
+    "tags": [
+      "广场",
+      "城市风景"
+    ],
+    "summary": "从世宗大王像向北拍，光化门和北岳山能出现在同一视野里。",
+    "experiences": [
+      "以世宗大王像作会合点，沿广场向南找李舜臣像。"
+    ],
+    "cautions": [
+      "节庆布展可能改变步行通道，抵达时留意围栏与指示。"
+    ],
+    "sourceIds": [
+      "gwanghwamun-square-guide",
+      "gwanghwamun-square-osm"
+    ],
+    "verifiedAt": "2026-12-04",
+    "verification": "cross_checked",
+    "landmark": false,
+    "coordinateNote": "图钉位于广场上的世宗大王像。"
+  },
+  {
+    "id": "kyobo-gwanghwamun",
+    "cityId": "seoul",
+    "regionId": "jongno",
+    "name": "教保文库 · 光化门店",
+    "nameKo": "교보문고 광화문점",
+    "coordinates": [
+      126.977985,
+      37.571017
+    ],
+    "addressKo": "서울특별시 종로구 종로 1 교보생명빌딩 지하 1층",
+    "categories": [
+      "bookstore",
+      "indoor"
+    ],
+    "tags": [
+      "书店",
+      "韩文读物"
+    ],
+    "summary": "在光化门站旁钻进地下一层，慢慢翻韩国本地出版物。",
+    "experiences": [
+      "从光化门站 4 号出口一侧进店，先看新书展示，再找感兴趣的分类。"
+    ],
+    "cautions": [
+      "店铺位于地下，地面上先认教保大楼的楼名。"
+    ],
+    "sourceIds": [
+      "kyobo-gwanghwamun-guide",
+      "kyobo-gwanghwamun-osm"
+    ],
+    "verifiedAt": "2026-12-04",
+    "verification": "cross_checked",
+    "landmark": false,
+    "coordinateNote": "图钉位于场所附近，入口请以现场标识为准。"
+  },
+  {
+    "id": "seoul-craft-museum",
+    "cityId": "seoul",
+    "regionId": "jongno",
+    "name": "首尔工艺博物馆",
+    "nameKo": "서울공예박물관",
+    "coordinates": [
+      126.98337,
+      37.576605
+    ],
+    "addressKo": "서울특별시 종로구 율곡로3길 4",
+    "categories": [
+      "museum",
+      "design",
+      "indoor"
+    ],
+    "tags": [
+      "工艺",
+      "器物"
+    ],
+    "summary": "在安国站附近看器物，适合把宫殿里见过的传统纹样与日用品放在一起比较。",
+    "experiences": [
+      "先看常设展中的材料与制作方法，再挑感兴趣的工艺专题。"
+    ],
+    "cautions": [
+      "馆方公开信息列出周一和元旦休馆，儿童馆另有预约要求。"
+    ],
+    "sourceIds": [
+      "seoul-craft-museum-guide",
+      "seoul-craft-museum-osm"
+    ],
+    "verifiedAt": "2026-12-04",
+    "verification": "cross_checked",
+    "landmark": false,
+    "coordinateNote": "图钉位于场所附近，入口请以现场标识为准。"
+  },
+  {
+    "id": "yeonnam-forest-path",
+    "cityId": "seoul",
+    "regionId": "hongdae",
+    "name": "京义线林道 · 延南段",
+    "nameKo": "경의선숲길 연남동 구간",
+    "coordinates": [
+      126.925393,
+      37.558479
+    ],
+    "addressKo": "서울특별시 마포구 동교동 홍대입구역 3번 출구 앞",
+    "categories": [
+      "outdoor",
+      "photography"
+    ],
+    "tags": [
+      "旧铁道",
+      "街区散步"
+    ],
+    "summary": "从弘大入口站 3 号出口走上旧铁路改成的绿道，随时都可以转入延南洞的小街。",
+    "experiences": [
+      "从出口往西北方向沿绿道走，再从两侧街巷绕回。"
+    ],
+    "cautions": [
+      "京义线林道很长，在地图应用里请同时输入“연남동”。"
+    ],
+    "sourceIds": [
+      "yeonnam-forest-path-guide",
+      "yeonnam-forest-path-osm"
+    ],
+    "verifiedAt": "2026-12-04",
+    "verification": "cross_checked",
+    "landmark": true,
+    "coordinateNote": "图钉位于弘大入口站 3 号出口外的林道起点附近。"
+  },
+  {
+    "id": "object-seogyo",
+    "cityId": "seoul",
+    "regionId": "hongdae",
+    "name": "Object 西桥总店",
+    "nameKo": "오브젝트 서교본점",
+    "coordinates": [
+      126.929792,
+      37.555792
+    ],
+    "addressKo": "서울특별시 마포구 와우산로35길 13",
+    "categories": [
+      "design",
+      "shopping",
+      "indoor"
+    ],
+    "tags": [
+      "文具",
+      "本地设计"
+    ],
+    "summary": "适合寻找能放进随身包的小礼物，店里集合了韩国创作者的文具和日用杂货。",
+    "experiences": [
+      "从插画文具逛起，留意作品旁的品牌或作者名。"
+    ],
+    "cautions": [
+      "不同分店的品牌和库存会变，找指定款前可联系店铺。"
+    ],
+    "sourceIds": [
+      "object-seogyo-guide",
+      "object-seogyo-guide2",
+      "object-seogyo-osm"
+    ],
+    "verifiedAt": "2026-12-04",
+    "verification": "cross_checked",
+    "landmark": false,
+    "coordinateNote": "图钉位于场所附近，入口请以现场标识为准。"
+  },
+  {
+    "id": "sangsang-madang",
+    "cityId": "seoul",
+    "regionId": "hongdae",
+    "name": "KT&G 想象空间",
+    "nameKo": "KT&G 상상마당 홍대",
+    "coordinates": [
+      126.921068,
+      37.550989
+    ],
+    "addressKo": "서울특별시 마포구 어울마당로 65",
+    "categories": [
+      "design",
+      "indoor"
+    ],
+    "tags": [
+      "设计",
+      "音乐",
+      "展览"
+    ],
+    "summary": "同一栋楼聚集设计商店、展览和音乐现场，适合逛弘大商街时顺路看看。",
+    "experiences": [
+      "先看入口处的空间导览，再决定去设计区或画廊。"
+    ],
+    "cautions": [
+      "演出与展览各有场次，临时到访先查主办方当天页面。"
+    ],
+    "sourceIds": [
+      "sangsang-madang-guide",
+      "sangsang-madang-guide2",
+      "sangsang-madang-osm"
+    ],
+    "verifiedAt": "2026-12-04",
+    "verification": "cross_checked",
+    "landmark": false,
+    "coordinateNote": "图钉位于场所附近，入口请以现场标识为准。"
+  },
+  {
+    "id": "myth-jokbal",
+    "cityId": "seoul",
+    "regionId": "hongdae",
+    "name": "Myth Jokbal 弘大猪蹄",
+    "nameKo": "미쓰족발 홍대본점",
+    "coordinates": [
+      126.923806,
+      37.555699
+    ],
+    "addressKo": "서울특별시 마포구 어울마당로 123-1",
+    "categories": [
+      "food",
+      "indoor"
+    ],
+    "tags": [
+      "韩餐",
+      "蒜香猪蹄"
+    ],
+    "summary": "这家弘大餐馆以蒜蓉猪蹄出名，想在商街散步后坐下来吃顿热菜可以选这里。",
+    "experiences": [
+      "在菜单上找 마늘족발（蒜蓉猪蹄），也可以比较原味。"
+    ],
+    "cautions": [
+      "点单前先问份量，单人用餐留意是否有小份。"
+    ],
+    "sourceIds": [
+      "myth-jokbal-guide",
+      "myth-jokbal-osm"
+    ],
+    "verifiedAt": "2026-12-04",
+    "verification": "cross_checked",
+    "landmark": false,
+    "coordinateNote": "图钉位于场所附近，入口请以现场标识为准。"
+  },
+  {
+    "id": "seoul-forest",
+    "cityId": "seoul",
+    "regionId": "seongsu",
+    "name": "首尔林",
+    "nameKo": "서울숲",
+    "coordinates": [
+      127.041802,
+      37.543077
+    ],
+    "addressKo": "서울특별시 성동구 뚝섬로 273",
+    "categories": [
+      "outdoor",
+      "photography"
+    ],
+    "tags": [
+      "公园",
+      "林间步道"
+    ],
+    "summary": "把访客中心当作起点，选一段林间步道，和圣水的厂房街景换换节奏。",
+    "experiences": [
+      "在入口看园区平面图，有体力再延长到靠汉江的一侧。"
+    ],
+    "cautions": [
+      "范围较大，各设施有各自的开放时间。冬天先看结冰和绕行提示。"
+    ],
+    "sourceIds": [
+      "seoul-forest-guide",
+      "seoul-forest-osm"
+    ],
+    "verifiedAt": "2026-12-04",
+    "verification": "cross_checked",
+    "landmark": true,
+    "coordinateNote": "图钉位于首尔林访客中心，不是整个公园的几何中心。"
+  },
+  {
+    "id": "onion-seongsu",
+    "cityId": "seoul",
+    "regionId": "seongsu",
+    "name": "Onion 圣水店",
+    "nameKo": "카페 어니언 성수",
+    "coordinates": [
+      127.058232,
+      37.544714
+    ],
+    "addressKo": "서울특별시 성동구 아차산로9길 8",
+    "categories": [
+      "cafe",
+      "dessert",
+      "photography",
+      "indoor"
+    ],
+    "tags": [
+      "咖啡",
+      "烘焙",
+      "工业建筑"
+    ],
+    "summary": "旧工厂的金属门与裸露墙面保留在咖啡馆里，甜点柜前可以找找覆着糖粉的潘多洛。",
+    "experiences": [
+      "先看当天出炉的面包，再选咖啡。",
+      "沿保留下来的门框和墙体留意厂房改造痕迹。"
+    ],
+    "cautions": [
+      "分店很多，导航时确认是圣水店。面包品种以到店时为准。"
+    ],
+    "sourceIds": [
+      "onion-seongsu-guide",
+      "onion-seongsu-osm"
+    ],
+    "verifiedAt": "2026-12-04",
+    "verification": "cross_checked",
+    "landmark": false,
+    "coordinateNote": "图钉位于场所附近，入口请以现场标识为准。"
+  },
+  {
+    "id": "daelim-warehouse",
+    "cityId": "seoul",
+    "regionId": "seongsu",
+    "name": "大林仓库画廊咖啡",
+    "nameKo": "대림창고",
+    "coordinates": [
+      127.056459,
+      37.541825
+    ],
+    "addressKo": "서울특별시 성동구 성수이로 78",
+    "categories": [
+      "cafe",
+      "design",
+      "photography",
+      "indoor"
+    ],
+    "tags": [
+      "红砖仓库",
+      "画廊"
+    ],
+    "summary": "推门进去可以看到旧碾米厂留下的钢柱与坡屋顶，停下来喝咖啡，也能看看空间里的艺术陈列。",
+    "experiences": [
+      "从外墙的红砖看到室内屋架，留意高低光线怎样改变空间。"
+    ],
+    "cautions": [
+      "同一条街还有同名仓库元素的服饰店，咖啡馆的门牌是 78。展品随档期变化。"
+    ],
+    "sourceIds": [
+      "daelim-warehouse-guide",
+      "daelim-warehouse-osm"
+    ],
+    "verifiedAt": "2026-12-04",
+    "verification": "cross_checked",
+    "landmark": false,
+    "coordinateNote": "图钉位于场所附近，入口请以现场标识为准。"
+  },
+  {
+    "id": "musinsa-standard",
+    "cityId": "seoul",
+    "regionId": "seongsu",
+    "name": "MUSINSA STANDARD 圣水店",
+    "nameKo": "무신사 스탠다드 성수",
+    "coordinates": [
+      127.05867,
+      37.541751
+    ],
+    "addressKo": "서울특별시 성동구 연무장길 83 1–2층",
+    "categories": [
+      "fashion",
+      "shopping",
+      "indoor"
+    ],
+    "tags": [
+      "基础款",
+      "韩系服饰"
+    ],
+    "summary": "沿延武场街到品牌直营门店，可以直接比较基础款的布料、颜色与版型。",
+    "experiences": [
+      "先找同一版型的不同尺码试穿，比对外套肩线与裤长。"
+    ],
+    "cautions": [
+      "圣水有多家 MUSINSA 门店，认准 STANDARD 和延武场街 83 号。"
+    ],
+    "sourceIds": [
+      "musinsa-standard-guide",
+      "musinsa-standard-tourism",
+      "musinsa-standard-osm"
+    ],
+    "verifiedAt": "2026-12-04",
+    "verification": "cross_checked",
+    "landmark": false,
+    "coordinateNote": "图钉位于场所附近，入口请以现场标识为准。"
+  },
+  {
+    "id": "korea-university",
+    "cityId": "seoul",
+    "regionId": "anam",
+    "name": "高丽大学本馆",
+    "nameKo": "고려대학교 본관",
+    "coordinates": [
+      127.032322,
+      37.58949
+    ],
+    "addressKo": "서울특별시 성북구 안암로 145 고려대학교 본관",
+    "categories": [
+      "campus",
+      "history",
+      "photography"
+    ],
+    "tags": [
+      "校园",
+      "建筑",
+      "生活基地"
+    ],
+    "summary": "从中央广场看过去，本馆的中央塔楼正对校园轴线，很适合初到安岩时辨认方向。",
+    "experiences": [
+      "站在广场一端观察本馆左右对称的石砌立面。"
+    ],
+    "cautions": [
+      "这里是学校办公建筑，参观以公共室外区域为主。"
+    ],
+    "sourceIds": [
+      "korea-university-guide",
+      "korea-university-guide2",
+      "korea-university-osm"
+    ],
+    "verifiedAt": "2026-12-04",
+    "verification": "cross_checked",
+    "landmark": true,
+    "coordinateNote": "图钉位于本馆，仅作为公开校园参照。"
+  },
+  {
+    "id": "ku-museum",
+    "cityId": "seoul",
+    "regionId": "anam",
+    "name": "高丽大学博物馆",
+    "nameKo": "고려대학교박물관",
+    "coordinates": [
+      127.034397,
+      37.589503
+    ],
+    "addressKo": "서울특별시 성북구 안암로 145 백주년기념삼성관",
+    "categories": [
+      "museum",
+      "campus",
+      "indoor"
+    ],
+    "tags": [
+      "校园",
+      "韩国美术",
+      "校史"
+    ],
+    "summary": "百周年纪念三星馆里可以从大学校史走进朝鲜时代的器物与韩国近现代美术。",
+    "experiences": [
+      "想了解校园先看百年史展厅，喜欢器物可改选历史民俗展厅。"
+    ],
+    "cautions": [
+      "校方资料对周一开放情况有差异。遇到周一或法定假日，请先确认馆方公告。"
+    ],
+    "sourceIds": [
+      "ku-museum-guide",
+      "ku-museum-guide2",
+      "ku-museum-osm"
+    ],
+    "verifiedAt": "2026-12-04",
+    "verification": "cross_checked",
+    "landmark": false,
+    "coordinateNote": "图钉位于博物馆所在的百周年纪念三星馆。"
+  },
+  {
+    "id": "gaeunsa",
+    "cityId": "seoul",
+    "regionId": "anam",
+    "name": "开运寺",
+    "nameKo": "개운사",
+    "coordinates": [
+      127.028453,
+      37.589635
+    ],
+    "addressKo": "서울특별시 성북구 개운사길 73",
+    "categories": [
+      "history",
+      "outdoor"
+    ],
+    "tags": [
+      "寺院",
+      "庭院"
+    ],
+    "summary": "从安岩热闹的餐饮街向北，可以走到山脚的小寺院，在院内安静看看殿宇。",
+    "experiences": [
+      "沿开运寺街走到寺门，留意庭院与周围山坡的关系。"
+    ],
+    "cautions": [
+      "这里仍有宗教活动。入殿、拍照前看现场指引，避开礼佛的人。"
+    ],
+    "sourceIds": [
+      "gaeunsa-guide",
+      "gaeunsa-osm"
+    ],
+    "verifiedAt": "2026-12-04",
+    "verification": "cross_checked",
+    "landmark": false,
+    "coordinateNote": "图钉位于场所附近，入口请以现场标识为准。"
+  },
+  {
+    "id": "goreun-haessal",
+    "cityId": "seoul",
+    "regionId": "anam",
+    "name": "Goreun Haessal 紫菜包饭",
+    "nameKo": "고른햇살",
+    "coordinates": [
+      127.029452,
+      37.587005
+    ],
+    "addressKo": "서울특별시 성북구 개운사길 14",
+    "categories": [
+      "food",
+      "indoor"
+    ],
+    "tags": [
+      "校园轻食",
+      "紫菜包饭"
+    ],
+    "summary": "安岩站旁的学生小吃店。用黑米做的金枪鱼紫菜包饭，适合在逛校园前后吃。",
+    "experiences": [
+      "在菜单找 참치김밥（金枪鱼紫菜包饭），想吃热食可以再看 치즈라볶이（芝士炒年糕拉面）。"
+    ],
+    "cautions": [
+      "菜品和价格以店内当天菜单为准。"
+    ],
+    "sourceIds": [
+      "goreun-haessal-guide",
+      "goreun-haessal-osm"
+    ],
+    "verifiedAt": "2026-12-04",
+    "verification": "cross_checked",
+    "landmark": false,
+    "coordinateNote": "图钉位于场所附近，入口请以现场标识为准。"
+  }
+]

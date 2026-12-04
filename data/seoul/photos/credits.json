@@ -1,0 +1,38 @@
+[
+  {
+    "regionId": "jongno",
+    "author": "이창로",
+    "title": "Gwanghwamun (Main gate of Gyeongbokgung Palace)",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gwanghwamun_%28Main_gate_of_Gyeongbokgung_Palace%29.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "changes": "裁切、缩小并转为 WebP。改编图沿用原许可。"
+  },
+  {
+    "regionId": "hongdae",
+    "author": "Minseong Kim",
+    "title": "Hongdae Street",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hongdae_Street.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "changes": "裁切、缩小并转为 WebP。改编图沿用原许可。"
+  },
+  {
+    "regionId": "seongsu",
+    "author": "CartoonChess",
+    "title": "Cafe storefront in Seongsu-dong",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cafe_storefront_in_Seongsu-dong.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "changes": "裁切、缩小并转为 WebP。改编图沿用原许可。"
+  },
+  {
+    "regionId": "anam",
+    "author": "Mannaa mohamed",
+    "title": "Korea University Anam Campus",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Korea_University_Anam_Campus.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "changes": "裁切、缩小并转为 WebP。改编图沿用原许可。"
+  }
+]

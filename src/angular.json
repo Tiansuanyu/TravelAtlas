@@ -57,6 +57,45 @@
               "optimization": false,
               "extractLicenses": false,
               "sourceMap": true
+            },
+            "atlas": {
+              "browser": "src/atlas/main.ts",
+              "index": "src/atlas/index.html",
+              "tsConfig": "tsconfig.atlas.json",
+              "outputPath": "dist/atlas",
+              "baseHref": "./",
+              "outputHashing": "all",
+              "serviceWorker": false,
+              "styles": [
+                "node_modules/leaflet/dist/leaflet.css",
+                "node_modules/leaflet.markercluster/dist/MarkerCluster.css",
+                "node_modules/primeicons/primeicons.css",
+                "src/atlas/atlas.css"
+              ],
+              "assets": [
+                {
+                  "glob": "**/*",
+                  "input": "../data",
+                  "output": "data"
+                },
+                {
+                  "glob": "license.txt",
+                  "input": "..",
+                  "output": "/"
+                },
+                {
+                  "glob": "MAP-DATA.md",
+                  "input": "../docs",
+                  "output": "/"
+                }
+              ],
+              "budgets": [
+                {
+                  "type": "initial",
+                  "maximumWarning": "1MB",
+                  "maximumError": "1.5MB"
+                }
+              ]
             }
           },
           "defaultConfiguration": "production"
@@ -69,6 +108,9 @@
             },
             "development": {
               "buildTarget": "trip:build:development"
+            },
+            "atlas": {
+              "buildTarget": "trip:build:atlas"
             }
           },
           "defaultConfiguration": "development"

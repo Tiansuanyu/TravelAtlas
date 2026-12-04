@@ -1,0 +1,6 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": { "outDir": "./dist/out-tsc/atlas", "types": [] },
+  "files": ["src/atlas/main.ts"],
+  "include": ["src/**/*.d.ts"]
+}

@@ -1,0 +1,116 @@
+{
+  "id": "seoul",
+  "name": "首尔",
+  "nameEn": "Seoul",
+  "nameKo": "서울",
+  "country": "韩国",
+  "countryCode": "KR",
+  "timezone": "Asia/Seoul",
+  "language": "zh-CN",
+  "center": [
+    126.986,
+    37.554
+  ],
+  "zoom": 12,
+  "bounds": [
+    [
+      126.76,
+      37.41
+    ],
+    [
+      127.19,
+      37.71
+    ]
+  ],
+  "tripStart": "2026-12-21",
+  "tripEnd": "2027-01-09",
+  "dataVersion": "2026-12-04",
+  "tileUrl": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+  "districtCredit": "geoBoundaries / City Population · 2020",
+  "regionOrder": [
+    "jongno",
+    "seongsu",
+    "hongdae",
+    "anam"
+  ],
+  "regionStyles": {
+    "jongno": {
+      "icon": "building-columns",
+      "color": "#ad542e"
+    },
+    "seongsu": {
+      "icon": "palette",
+      "color": "#507757"
+    },
+    "hongdae": {
+      "icon": "headphones",
+      "color": "#71629a"
+    },
+    "anam": {
+      "icon": "graduation-cap",
+      "color": "#386f83"
+    }
+  },
+  "categories": {
+    "campus": "校园生活",
+    "history": "历史文化",
+    "photography": "摄影",
+    "museum": "博物馆",
+    "outdoor": "户外",
+    "indoor": "室内",
+    "bookstore": "书店",
+    "design": "文创设计",
+    "cafe": "咖啡",
+    "dessert": "甜品烘焙",
+    "fashion": "服装潮流",
+    "food": "美食",
+    "shopping": "购物",
+    "market": "市场",
+    "vintage": "中古",
+    "beauty": "美妆",
+    "exhibition": "展览",
+    "night": "夜景",
+    "electronics": "电子产品",
+    "games": "游戏动漫",
+    "entertainment": "娱乐",
+    "lifestyle": "日常生活",
+    "boutique": "买手店",
+    "street-food": "街头小吃",
+    "district": "商圈",
+    "mall": "购物中心"
+  },
+  "landmarks": [
+    {
+      "name": "한강  ·  汉江",
+      "kind": "river",
+      "coordinates": [
+        126.991,
+        37.5189
+      ]
+    },
+    {
+      "name": "南山  Namsan",
+      "kind": "park",
+      "coordinates": [
+        126.9918,
+        37.551
+      ]
+    },
+    {
+      "name": "北汉山",
+      "kind": "park",
+      "coordinates": [
+        127.0001,
+        37.649
+      ]
+    },
+    {
+      "name": "汉江  Hangang",
+      "kind": "river",
+      "coordinates": [
+        126.9068,
+        37.5417
+      ]
+    }
+  ]
+}
