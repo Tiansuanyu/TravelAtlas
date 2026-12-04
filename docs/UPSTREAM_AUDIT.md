@@ -30,6 +30,6 @@
 
 上游 MIT，须分发原 license.txt 和 Kovacs 版权声明。生产包另保留依赖许可；行政边界、照片及在线瓦片独立署名。OSM 标准瓦片只供当前交互视口，必须保留可见署名、Referer 和 HTTP 缓存，不做批量下载。服务没有 SLA，保留列表入口。[瓦片政策](https://operations.osmfoundation.org/policies/tiles/)
 
-尚待独立验证的是实际 GitHub Pages HTTPS 部署、首尔蜂窝网络速度和 iOS/Android 真机交互。生产原型的实测结果另见 TESTING.md。
+审计时待验证的 GitHub Pages HTTPS 部署已于 2026-12-04 完成。首尔蜂窝网络速度和 iOS/Android 真机交互仍待验证，最新实测结果见 TESTING.md。
 
 浏览器实测补记：Demo 根页面标题为 TRIP - Welcome；直接访问 /home 后标题为 TRIP - Map，出现地图、聚合计数、Places 和 Filters。观察这个加载窗口内没有发往同站 /api/ 的请求。这里只验证了匿名地图打开。静态原型的首次浏览器检查还发现 CommonJS 插件扩展在命名空间导入中不可见：共享 helper 改为使用 Leaflet 的真实默认导出，保留 markercluster 注入的方法。该回归由生产包浏览器测试覆盖。
