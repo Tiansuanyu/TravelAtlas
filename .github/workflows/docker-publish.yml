@@ -12,6 +12,7 @@ env:
 
 jobs:
   build:
+    if: github.repository == 'itskovacs/trip'
     runs-on: ubuntu-latest
     permissions:
       contents: read

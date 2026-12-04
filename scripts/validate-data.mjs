@@ -3,10 +3,19 @@ import { readFile, readdir, stat } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
 import assert from "node:assert/strict";
+import { checkPublicFiles } from "./check-dist.mjs";
 
 const defaultRoot = fileURLToPath(new URL("../data/", import.meta.url));
 const json = async (dir, name) =>
   JSON.parse(await readFile(path.join(dir, name), "utf8"));
+async function optionalJson(dir, name) {
+  try {
+    return await json(dir, name);
+  } catch (error) {
+    if (error.code === "ENOENT") return [];
+    throw error;
+  }
+}
 const text = (v) => typeof v === "string" && v.trim().length > 0;
 const id = (v) => typeof v === "string" && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(v);
 const fields = (v, names) =>
@@ -21,7 +30,7 @@ function strings(v, name) {
 }
 function ids(rows, what) {
   assert(Array.isArray(rows), `invalid ${what} collection`);
-  const keys = rows.map((r) => r.id);
+  const keys = rows.map((r) => r?.id);
   assert(
     keys.every(id) && new Set(keys).size === keys.length,
     `invalid or duplicate ${what} ID`,
@@ -116,10 +125,237 @@ function features(doc, polygonOnly) {
   }
   return doc.features.map((f) => f.properties);
 }
+function object(value, label) {
+  assert(
+    value && typeof value === "object" && !Array.isArray(value),
+    `invalid ${label}`,
+  );
+}
+
+function option(value, choices, label) {
+  assert(choices.includes(value), `invalid ${label}`);
+}
+
+function positiveInteger(value) {
+  return Number.isSafeInteger(value) && value > 0;
+}
+
+function optionalText(row, key) {
+  if (row[key] !== undefined) fields(row, [key]);
+}
+
+function validatePlaceDetails(place) {
+  optionalText(place, "nameEn");
+  if (place.transit !== undefined) {
+    assert(Array.isArray(place.transit), "invalid transit");
+    for (const hint of place.transit) {
+      object(hint, "transit");
+      fields(hint, ["station", "stationKo", "line"]);
+      optionalText(hint, "exit");
+      if (hint.walkMinutes !== undefined)
+        assert(positiveInteger(hint.walkMinutes), "invalid walkMinutes");
+    }
+  }
+  if (place.hours !== undefined && place.hours !== "unknown") {
+    object(place.hours, "hours");
+    fields(place.hours, ["note"]);
+    date(place.hours.verifiedAt);
+    if (place.hours.closedDays !== undefined) {
+      const days = ["mon", "tue", "wed", "thu", "fri", "sat", "sun", "holiday"];
+      assert(
+        Array.isArray(place.hours.closedDays) &&
+          place.hours.closedDays.every((day) => days.includes(day)),
+        "invalid closedDays",
+      );
+    }
+  }
+  if (place.priceKrw !== undefined && place.priceKrw !== "unknown") {
+    object(place.priceKrw, "priceKrw");
+    const { min, max, per } = place.priceKrw;
+    assert(
+      [min, max].every(Number.isSafeInteger) && min >= 0 && max >= min,
+      "invalid priceKrw range",
+    );
+    option(per, ["person", "entry", "item"], "priceKrw unit");
+  }
+  if (place.payment !== undefined) {
+    object(place.payment, "payment");
+    const values = [true, false, "unknown"];
+    option(place.payment.foreignCard, values, "payment.foreignCard");
+    option(place.payment.cashOnly, values, "payment.cashOnly");
+    if (place.payment.tmoney !== undefined)
+      option(place.payment.tmoney, values, "payment.tmoney");
+    assert(
+      place.payment.cashOnly !== true ||
+        (place.payment.foreignCard !== true && place.payment.tmoney !== true),
+      "conflicting payment methods",
+    );
+  }
+  if (place.reservation !== undefined)
+    option(
+      place.reservation,
+      ["none", "recommended", "required", "unknown"],
+      "reservation",
+    );
+  for (const key of ["naverPlaceId", "kakaoPlaceId"]) {
+    if (place[key] !== undefined)
+      assert(
+        typeof place[key] === "string" && /^\d+$/.test(place[key]),
+        `invalid ${key}`,
+      );
+  }
+  if (place.i18n !== undefined) {
+    object(place.i18n, "i18n");
+    if (place.i18n.en !== undefined) {
+      object(place.i18n.en, "i18n.en");
+      optionalText(place.i18n.en, "summary");
+      for (const key of ["experiences", "cautions"]) {
+        const values = place.i18n.en[key];
+        if (values !== undefined)
+          assert(
+            Array.isArray(values) && values.every(text),
+            `invalid i18n.en.${key}`,
+          );
+      }
+    }
+  }
+}
+
+function validateCurrency(currency, sourceIds) {
+  object(currency, "currency");
+  assert.equal(currency.code, "KRW", "invalid currency code");
+  if (currency.fx === undefined) return;
+  object(currency.fx, "currency.fx");
+  const { USD, CNY, asOf, sourceId } = currency.fx;
+  assert(
+    [USD, CNY].every((rate) => Number.isFinite(rate) && rate > 0),
+    "invalid currency rate",
+  );
+  date(asOf);
+  assert(sourceIds.has(sourceId), "unknown currency source");
+}
+
+function sessionTimestamp(value) {
+  assert(
+    typeof value === "string" &&
+      /^\d{4}-\d{2}-\d{2}T(?:[01]\d|2[0-3]):[0-5]\d(?::[0-5]\d(?:\.\d+)?)?\+09:00$/.test(
+        value,
+      ),
+    "session must use an ISO 8601 timestamp with +09:00",
+  );
+  date(value.slice(0, 10));
+  return Date.parse(value);
+}
+
+function validateEvents(events, city, places, regionIds, sourceIds) {
+  ids(events, "event");
+  for (const event of events) {
+    fields(event, ["name", "nameKo"]);
+    optionalText(event, "nameEn");
+    assert.equal(event.cityId, city.id, "unknown event city");
+    if (event.placeId !== undefined)
+      assert(places.has(event.placeId), "unknown event place");
+    if (event.regionId !== undefined)
+      assert(regionIds.has(event.regionId), "unknown event region");
+    if (event.placeId !== undefined && event.regionId !== undefined)
+      assert.equal(
+        places.get(event.placeId).regionId,
+        event.regionId,
+        "event place and region disagree",
+      );
+    if (event.coordinates !== undefined)
+      position(event.coordinates, city.bounds);
+    option(
+      event.status,
+      ["confirmed", "tentative", "cancelled"],
+      "event status",
+    );
+    date(event.verifiedAt);
+    strings(event.sourceIds, "event sources");
+    assert(
+      event.sourceIds.every((key) => sourceIds.has(key)),
+      "unknown event source",
+    );
+    assert(
+      Number.isInteger(event.year) && event.year >= 1000 && event.year <= 9999,
+      "invalid event year",
+    );
+    assert(Array.isArray(event.sessions), "invalid event sessions");
+    assert(
+      event.status !== "confirmed" || event.sessions.length > 0,
+      "confirmed event requires sessions",
+    );
+    let first = Infinity;
+    for (const session of event.sessions) {
+      object(session, "event session");
+      const start = sessionTimestamp(session.start),
+        end = sessionTimestamp(session.end);
+      assert(start < end, "event session ends before or at start");
+      first = Math.min(first, start);
+    }
+    if (Number.isFinite(first))
+      assert.equal(
+        new Date(first + 9 * 3600_000).getUTCFullYear(),
+        event.year,
+        "event year must match first session in Seoul",
+      );
+    if (event.exceptions !== undefined) {
+      assert(Array.isArray(event.exceptions), "invalid event exceptions");
+      const dates = new Set();
+      for (const exception of event.exceptions) {
+        object(exception, "event exception");
+        date(exception.date);
+        fields(exception, ["note"]);
+        assert(!dates.has(exception.date), "duplicate event exception date");
+        dates.add(exception.date);
+      }
+    }
+  }
+}
+
+function validateRoutes(routes, places, regionIds) {
+  ids(routes, "route");
+  for (const route of routes) {
+    fields(route, ["name"]);
+    optionalText(route, "nameEn");
+    if (route.bestTime !== undefined)
+      option(
+        route.bestTime,
+        ["morning", "afternoon", "evening", "any"],
+        "route bestTime",
+      );
+    strings(route.regionIds, "route regions");
+    assert(
+      route.regionIds.every((key) => regionIds.has(key)),
+      "unknown route region",
+    );
+    assert(
+      Array.isArray(route.stops) &&
+        route.stops.length >= 3 &&
+        route.stops.length <= 5,
+      "route must have 3–5 stops",
+    );
+    const stopRegions = new Set();
+    for (const stop of route.stops) {
+      object(stop, "route stop");
+      assert(places.has(stop.placeId), "unknown route stop");
+      stopRegions.add(places.get(stop.placeId).regionId);
+      if (stop.minutes !== undefined)
+        assert(positiveInteger(stop.minutes), "invalid route stop minutes");
+      optionalText(stop, "note");
+    }
+    assert.deepEqual(
+      [...route.regionIds].sort(),
+      [...stopRegions].sort(),
+      "route regionIds must enumerate all stop regions once",
+    );
+  }
+}
+
 async function validate(root, name) {
   const dir = path.join(root, name);
-  const [c, r, p, s, d, ctx, photos] = await Promise.all(
-    [
+  const [c, r, p, s, d, ctx, photos, events, routes] = await Promise.all([
+    ...[
       "city.json",
       "regions.geojson",
       "places.json",
@@ -128,7 +364,9 @@ async function validate(root, name) {
       "context.geojson",
       "photos/credits.json",
     ].map((f) => json(dir, f)),
-  );
+    optionalJson(dir, "events.json"),
+    optionalJson(dir, "routes.json"),
+  ]);
   fields(c, [
     "id",
     "name",
@@ -163,6 +401,7 @@ async function validate(root, name) {
     regionIds = ids(rs, "region");
   const sourceIds = ids(s, "source");
   ids(p, "place");
+  if (c.currency !== undefined) validateCurrency(c.currency, sourceIds);
   features(ctx, false);
   ids(features(d, true), "district");
   assert.deepEqual(
@@ -180,6 +419,7 @@ async function validate(root, name) {
       style &&
         /^#[a-f0-9]{6}$/i.test(style.color) &&
         /^[a-z-]+$/.test(style.icon),
+      `missing or invalid regionStyles for ${item.id}`,
     );
     assert(/^guides\/[a-z0-9-]+\.md$/.test(item.guide));
     assert(text(await readFile(path.join(dir, item.guide), "utf8")));
@@ -195,6 +435,11 @@ async function validate(root, name) {
     fields(x, ["name", "nameKo", "summary", "addressKo", "verification"]);
     assert.equal(x.cityId, c.id);
     assert(regionIds.has(x.regionId), `unknown region for ${x.id}`);
+    assert(
+      Object.hasOwn(c.regionStyles, x.regionId),
+      `missing regionStyles for ${x.id}`,
+    );
+    validatePlaceDetails(x);
     position(x.coordinates, c.bounds);
     date(x.verifiedAt);
     assert(
@@ -222,6 +467,9 @@ async function validate(root, name) {
       `unknown source: ${x.id}`,
     );
   }
+  const places = new Map(p.map((place) => [place.id, place]));
+  validateEvents(events, c, places, regionIds, sourceIds);
+  validateRoutes(routes, places, regionIds);
   assert.deepEqual(
     photos.map((x) => x.regionId).sort(),
     [...regionIds].sort(),
@@ -233,10 +481,11 @@ async function validate(root, name) {
     url(x.licenseUrl);
   }
   console.log(
-    `${name}: ${d.features.length} districts, ${rs.length} regions, ${p.length} places, ${s.length} sources`,
+    `${name}: ${d.features.length} districts, ${rs.length} regions, ${p.length} places, ${s.length} sources, ${events.length} events, ${routes.length} routes`,
   );
 }
 export async function validateData(root = defaultRoot) {
+  await checkPublicFiles(root);
   const { defaultCity } = await json(root, "index.json");
   const dirs = (await readdir(root, { withFileTypes: true })).filter((entry) =>
     entry.isDirectory(),

@@ -1,0 +1,35 @@
+[
+  {
+    "id": "anam-weekend",
+    "name": "安岩周末半日 · 校园与开运寺",
+    "nameEn": "Anam Weekend Walk",
+    "regionIds": ["anam"],
+    "stops": [
+      { "placeId": "korea-university", "note": "从中央广场看本馆外观。" },
+      { "placeId": "gaeunsa", "note": "沿开运寺街到寺门，按现场指引参观。" },
+      { "placeId": "goreun-haessal", "note": "回安岩站一带吃紫菜包饭。" }
+    ]
+  },
+  {
+    "id": "jongno-half-day",
+    "name": "钟路半日 · 广场、宫门与工艺",
+    "nameEn": "Jongno Half-Day Walk",
+    "regionIds": ["jongno"],
+    "stops": [
+      { "placeId": "gwanghwamun-square", "note": "在世宗大王像旁集合。" },
+      { "placeId": "gyeongbokgung", "note": "从南门看宫墙，按当天公告决定是否入内。" },
+      { "placeId": "seoul-craft-museum", "note": "从宫墙外往东走，参观前确认馆方公告。" }
+    ]
+  },
+  {
+    "id": "hongdae-half-day",
+    "name": "弘大半日 · 林道与西桥街巷",
+    "nameEn": "Hongdae Half-Day Walk",
+    "regionIds": ["hongdae"],
+    "stops": [
+      { "placeId": "yeonnam-forest-path", "note": "从弘大入口站 3 号出口一侧走上绿道。" },
+      { "placeId": "object-seogyo", "note": "去西桥洞逛设计文具。" },
+      { "placeId": "myth-jokbal", "note": "回弘大商街吃热菜，点单前先问份量。" }
+    ]
+  }
+]

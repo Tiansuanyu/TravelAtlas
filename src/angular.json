@@ -74,9 +74,64 @@
               ],
               "assets": [
                 {
-                  "glob": "**/*",
+                  "glob": "index.json",
                   "input": "../data",
                   "output": "data"
+                },
+                {
+                  "glob": "*/city.json",
+                  "input": "../data",
+                  "output": "data"
+                },
+                {
+                  "glob": "*/*.geojson",
+                  "input": "../data",
+                  "output": "data"
+                },
+                {
+                  "glob": "*/places.json",
+                  "input": "../data",
+                  "output": "data"
+                },
+                {
+                  "glob": "*/sources.json",
+                  "input": "../data",
+                  "output": "data"
+                },
+                {
+                  "glob": "*/events.json",
+                  "input": "../data",
+                  "output": "data"
+                },
+                {
+                  "glob": "*/routes.json",
+                  "input": "../data",
+                  "output": "data"
+                },
+                {
+                  "glob": "*/guides/*.md",
+                  "input": "../data",
+                  "output": "data"
+                },
+                {
+                  "glob": "*/photos/*",
+                  "input": "../data",
+                  "output": "data"
+                },
+                {
+                  "glob": "static/**/*",
+                  "input": "src/atlas",
+                  "output": "/"
+                },
+                {
+                  "glob": "manifest.webmanifest",
+                  "input": "src/atlas",
+                  "output": "/"
+                },
+                {
+                  "glob": "sw.js",
+                  "input": "src/atlas",
+                  "output": "/"
                 },
                 {
                   "glob": "license.txt",

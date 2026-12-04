@@ -34,7 +34,8 @@
     "verifiedAt": "2026-12-04",
     "verification": "cross_checked",
     "landmark": true,
-    "coordinateNote": "坐标取自南门光化门，便于从广场步行到达。"
+    "coordinateNote": "坐标取自南门光化门，便于从广场步行到达。",
+    "nameEn": "Gyeongbokgung Palace"
   },
   {
     "id": "gwanghwamun-square",
@@ -105,7 +106,20 @@
     "verifiedAt": "2026-12-04",
     "verification": "cross_checked",
     "landmark": false,
-    "coordinateNote": "图钉位于场所附近，入口请以现场标识为准。"
+    "coordinateNote": "图钉位于场所附近，入口请以现场标识为准。",
+    "nameEn": "Kyobo Bookstore Gwanghwamun Branch",
+    "transit": [
+      {
+        "station": "光化门站",
+        "stationKo": "광화문",
+        "line": "5",
+        "exit": "4"
+      }
+    ],
+    "hours": {
+      "note": "09:30–22:00，农历新年和中秋节当天休息。",
+      "verifiedAt": "2026-12-04"
+    }
   },
   {
     "id": "seoul-craft-museum",
@@ -141,7 +155,8 @@
     "verifiedAt": "2026-12-04",
     "verification": "cross_checked",
     "landmark": false,
-    "coordinateNote": "图钉位于场所附近，入口请以现场标识为准。"
+    "coordinateNote": "图钉位于场所附近，入口请以现场标识为准。",
+    "nameEn": "Seoul Museum of Craft"
   },
   {
     "id": "yeonnam-forest-path",
@@ -320,7 +335,21 @@
     "verifiedAt": "2026-12-04",
     "verification": "cross_checked",
     "landmark": true,
-    "coordinateNote": "图钉位于首尔林访客中心，不是整个公园的几何中心。"
+    "coordinateNote": "图钉位于首尔林访客中心，不是整个公园的几何中心。",
+    "nameEn": "Seoul Forest",
+    "transit": [
+      {
+        "station": "纛岛站",
+        "stationKo": "뚝섬",
+        "line": "2",
+        "exit": "8"
+      }
+    ],
+    "priceKrw": {
+      "min": 0,
+      "max": 0,
+      "per": "entry"
+    }
   },
   {
     "id": "onion-seongsu",

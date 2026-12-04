@@ -1,7 +1,5 @@
 name: TravelAtlas Pages
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 concurrency:
@@ -26,6 +24,7 @@ jobs:
           cache-dependency-path: src/package-lock.json
       - run: npm ci
       - run: npm run test:data
+      - run: npm run test:logic
       - run: npm run format:check:atlas
       - run: npm run typecheck:atlas
       - run: npm run build:atlas

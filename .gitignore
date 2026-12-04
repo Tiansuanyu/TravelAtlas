@@ -1,0 +1,4 @@
+# TravelAtlas private data and exports
+data/**/private*
+*.backup.json
+travelatlas-backup-*.json

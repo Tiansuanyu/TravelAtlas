@@ -1,13 +1,13 @@
 <header class="masthead">
-  <button class="brand" (click)="reset();changeView('map')" aria-label="TravelAtlas 城市全览">
+  <button class="brand" (click)="reset();changeView('map')" [attr.aria-label]="tr('brandLabel')">
     <i aria-hidden="true" class="pi pi-compass"></i><span>TravelAtlas</span>
   </button>
   <nav aria-label="浏览方式">
     <button [class.active]="view()==='map'" [attr.aria-pressed]="view()==='map'" (click)="changeView('map')">
-      <i aria-hidden="true" class="pi pi-map"></i> 探索地图
+      <i aria-hidden="true" class="pi pi-map"></i> {{ tr('viewMap') }}
     </button>
     <button [class.active]="view()==='list'" [attr.aria-pressed]="view()==='list'" (click)="changeView('list')">
-      <i aria-hidden="true" class="pi pi-list"></i> 攻略列表
+      <i aria-hidden="true" class="pi pi-list"></i> {{ tr('viewList') }}
     </button>
   </nav>
   @if(data();as d){
@@ -15,9 +15,14 @@
     <i aria-hidden="true" class="pi pi-calendar"></i>{{ tripDate(d.city.tripStart) }} — {{ tripDate(d.city.tripEnd) }}
   </div>
   }
-  <button class="info-btn" aria-label="指南信息与署名" title="指南信息与署名" (click)="info.showModal()">
-    <i aria-hidden="true" class="pi pi-info-circle"></i>
-  </button>
+  <div class="header-actions">
+    <button type="button" class="lang-btn" [attr.aria-label]="tr('langSwitchAria')" (click)="toggleLang()">
+      {{ tr('langSwitch') }}
+    </button>
+    <button class="info-btn" [attr.aria-label]="tr('infoBtn')" [title]="tr('infoBtn')" (click)="info.showModal()">
+      <i aria-hidden="true" class="pi pi-info-circle"></i>
+    </button>
+  </div>
 </header>
 @if(data();as d){
 <main [class.list-view]="view()==='list'" [attr.data-sheet]="sheet()">
@@ -25,95 +30,62 @@
     <button
       class="sheet-handle"
       (click)="cycleSheet()"
-      [attr.aria-label]="sheet()==='half'?'展开面板':sheet()==='full'?'收起面板':'半展开面板'">
+      [attr.aria-label]="sheet()==='half'?tr('expandSheet'):sheet()==='full'?tr('collapseSheet'):tr('halfSheet')">
       <b></b>
     </button>
     <div class="scroll-pane" #scroll>
       @if(!place() && !region()){
       <div class="intro">
         <div class="location-line">
-          <i aria-hidden="true" class="pi pi-map-marker"></i>{{ d.city.country }} <span>/</span> {{
-          d.city.nameEn.toUpperCase() }}
+          <i aria-hidden="true" class="pi pi-map-marker"></i>{{ lang()==='en' ? 'South Korea' : d.city.country }}
+          <span>/</span> {{ d.city.nameEn.toUpperCase() }}
         </div>
-        <h1>{{ d.city.name }}探索指南</h1>
+        <h1>{{ lang()==='en' ? d.city.nameEn : d.city.name }}{{ tr('cityGuideSuffix') }}</h1>
         <div class="mobile-dates">
           <i aria-hidden="true" class="pi pi-calendar"></i>{{tripDate(d.city.tripStart)}} — {{tripDate(d.city.tripEnd)}}
         </div>
         <div class="intro-meta">
-          <span>{{ d.regions.length }} 个探索区域</span><b>·</b><span>{{ d.places.length }} 处精选地点</span>
+          <span>{{ d.regions.length }} {{ tr('regionsUnit') }}</span><b>·</b
+          ><span>{{ d.places.length }} {{ tr('placesUnit') }}</span>
         </div>
       </div>
       } @else {
       <div class="back-row">
         <button class="back" (click)="back()">
-          <i aria-hidden="true" class="pi pi-angle-left"></i> {{ place() ? '返回地点列表' : '全部探索区域' }}
+          <i aria-hidden="true" class="pi pi-angle-left"></i>
+          {{ place() ? tr('backToPlaces') : tr('backToRegions') }}
         </button>
       </div>
       } @if(place();as p){
-      <article class="details">
-        <div class="location-line"><i aria-hidden="true" class="pi pi-map-marker"></i>{{ regionName(p.regionId) }}</div>
-        <h1>{{ p.name }}</h1>
-        <p class="subtitle" lang="ko">{{ p.nameKo }}</p>
-        <div class="tags">@for(c of p.categories;track c){<span>{{ d.city.categories[c] }}</span>}</div>
-        <p class="lead">{{ p.summary }}</p>
-        <h3>值得体验</h3>
-        <ul>
-          @for(t of p.experiences;track t){
-          <li>{{t}}</li>
-          }
-        </ul>
-        <h3>出发前留意</h3>
-        <ul>
-          @for(t of p.cautions;track t){
-          <li>{{t}}</li>
-          }
-        </ul>
-        <div class="address">
-          <i aria-hidden="true" class="pi pi-map-marker"></i>
-          <div>
-            <strong>韩文地址</strong>
-            <p lang="ko">{{p.addressKo || '待核实'}}</p>
-            <small
-              >{{ p.coordinateNote || '地图坐标' }} · {{p.coordinates[1].toFixed(4)}},
-              {{p.coordinates[0].toFixed(4)}}</small
-            >
-          </div>
-        </div>
-        <button
-          class="copy-address"
-          [cdkCopyToClipboard]="p.addressKo"
-          (cdkCopyToClipboardCopied)="copyFeedback.set($event ? '韩文地址已复制' : '请长按上方地址复制')">
-          <i aria-hidden="true" class="pi pi-copy"></i> 复制韩文地址
-        </button>
-        <span class="copy-feedback" role="status">{{ copyFeedback() }}</span>
-        <div class="map-links">
-          <a class="naver" [href]="mapLink(p)" rel="noopener" target="_blank"
-            >在 Naver Map 搜索 <i aria-hidden="true" class="pi pi-external-link"></i
-          ></a>
-          <a class="naver" [href]="kakaoLink(p)" rel="noopener" target="_blank"
-            >打开 Kakao Map <i aria-hidden="true" class="pi pi-external-link"></i
-          ></a>
-        </div>
-        <h3>信息来源</h3>
-        <p class="verify">{{verification[p.verification] || p.verification}} · {{p.verifiedAt}}</p>
-        @for(source of d.sources;track source.id){@if(p.sourceIds.includes(source.id)){<a
-          class="source"
-          [href]="source.url"
-          target="_blank"
-          rel="noopener"
-          >{{source.title}} <i aria-hidden="true" class="pi pi-external-link"></i
-          ><small>{{source.supports.join(' · ')}}</small></a
-        >}}
-      </article>
+      <atlas-place-detail
+        [place]="p"
+        [catalog]="d"
+        [regionName]="regionName(p.regionId)"
+        [lang]="lang()"
+        [record]="privateRecords().get(p.id)"
+        [shareFeedback]="shareFeedback()"
+        [saveStatus]="saveStatus()"
+        (share)="shareCurrent($event)"
+        (driverCard)="openDriverCard()"
+        (recordChange)="onRecordChange($event)"
+        (recordRemove)="onRecordRemove($event)" />
       } @else { @if(region();as f){
       <section class="region-detail">
         <img [src]="d.root+'photos/'+f.properties.id+'.webp'" [alt]="f.properties.name+'实景'" />
-        <div class="location-line">{{ f.properties.nameEn }}</div>
-        <h1>{{ f.properties.name }}</h1>
+        <div class="detail-top-bar">
+          <div class="location-line">{{ f.properties.nameEn }}</div>
+          <button type="button" class="mini-action" (click)="shareCurrent()">
+            <i aria-hidden="true" class="pi pi-share-alt"></i> {{ tr('shareBtn') }}
+          </button>
+        </div>
+        <h1>{{ lang()==='en' ? f.properties.nameEn : f.properties.name }}</h1>
         <p lang="ko" class="subtitle">{{f.properties.nameKo}}</p>
         <p class="lead">{{f.properties.summary}}</p>
+        @if(shareFeedback()){
+        <span class="copy-feedback" role="status">{{ shareFeedback() }}</span>
+        }
         <button class="guide-toggle" [attr.aria-expanded]="guideOpen()" (click)="guideOpen.set(!guideOpen())">
-          <i aria-hidden="true" class="pi pi-book"></i> 区域攻略
+          <i aria-hidden="true" class="pi pi-book"></i> {{ tr('regionGuideBtn') }}
           <i
             aria-hidden="true"
             class="pi"
@@ -131,13 +103,15 @@
           ><input
             #searchInput
             type="search"
-            aria-label="搜索地点或区域"
-            placeholder="搜索地点、区域或关键词"
+            [attr.aria-label]="tr('searchAria')"
+            [placeholder]="tr('searchPlaceholder')"
             [value]="query()"
-            (input)="search(searchInput.value)" /></label
+            (compositionstart)="onCompositionStart()"
+            (compositionend)="onCompositionEnd(searchInput.value)"
+            (input)="onSearchInput(searchInput.value)" /></label
         ><button
           class="filter-button"
-          aria-label="分类筛选"
+          [attr.aria-label]="tr('categoryFilter')"
           [class.selected]="category()||filterOpen()"
           [attr.aria-expanded]="filterOpen()"
           (click)="filterOpen.set(!filterOpen())">
@@ -146,66 +120,102 @@
       </div>
       } @if(region()){<button class="region-filter" (click)="filterOpen.set(!filterOpen())">
         <i aria-hidden="true" class="pi pi-sliders-h"></i>
-        {{category()?d.city.categories[category()]:'分类筛选'}}</button
+        {{category()?catLabel(category()):tr('categoryFilter')}}</button
       >} @if(filterOpen()){
       <div class="filter-box">
-        <h3>地点分类</h3>
+        <h3>{{ tr('placeCategoryTitle') }}</h3>
         <div class="chips">
-          <button [class.selected]="!category()" (click)="setCategory('')">全部</button>@for(c of categories();track
-          c.id){<button [class.selected]="category()===c.id" (click)="setCategory(c.id)">{{c.label}}</button>}
+          <button [class.selected]="!category()" (click)="setCategory('')">{{ tr('all') }}</button>@for(c of
+          categories();track c.id){<button [class.selected]="category()===c.id" (click)="setCategory(c.id)">
+            {{c.label}}</button
+          >}
         </div>
       </div>
       } @if(!region()){
       <div class="tabs">
         <button [class.on]="tab()==='regions'" (click)="changeTab('regions')">
-          <i aria-hidden="true" class="pi pi-compass"></i> 探索区域</button
+          <i aria-hidden="true" class="pi pi-compass"></i> {{ tr('tabRegions') }}</button
         ><button [class.on]="tab()==='places'" (click)="changeTab('places')">
-          <i aria-hidden="true" class="pi pi-map-marker"></i> 地点攻略
+          <i aria-hidden="true" class="pi pi-map-marker"></i> {{ tr('tabPlaces') }}</button
+        ><button [class.on]="tab()==='plan'" (click)="changeTab('plan')">
+          <i aria-hidden="true" class="pi pi-calendar"></i> {{ tr('tabRoutesEvents') }}
         </button>
       </div>
       } @if(tab()==='regions'){
       <div class="section-heading">
-        <h2>区域指南</h2>
-        <span>{{d.regions.length}} 个区域</span>
+        <h2>{{ tr('regionGuideHeading') }}</h2>
+        <span>{{d.regions.length}} {{ tr('regionCountUnit') }}</span>
       </div>
       <div class="region-list">
         @for(f of d.regions;track f.properties.id){
         <button class="region-card" (click)="selectRegion(f.properties.id)">
           <img [src]="d.root+'photos/'+f.properties.id+'.webp'" [alt]="f.properties.name+'实景'" />
           <span class="card-copy"
-            ><strong>{{ f.properties.name }}</strong><small class="roman">{{f.properties.nameEn}}</small
+            ><strong>{{ lang()==='en' ? f.properties.nameEn : f.properties.name }}</strong
+            ><small class="roman">{{ lang()==='en' ? f.properties.nameKo : f.properties.nameEn }}</small
             ><span class="card-meta"
-              ><i aria-hidden="true" class="pi pi-map-marker"></i> {{count(f.properties.id)}} 个地点</span
+              ><i aria-hidden="true" class="pi pi-map-marker"></i> {{count(f.properties.id)}} {{ tr('placeCountUnit')
+              }}</span
             ></span
           >
           <i aria-hidden="true" class="pi pi-angle-right card-next"></i>
         </button>
         }
       </div>
+      } @else if(tab()==='plan'){
+      <atlas-event-list
+        [catalog]="d"
+        [lang]="lang()"
+        [activeRouteId]="activeRoute()?.id ?? null"
+        (placePick)="selectPlace($event)"
+        (routePick)="selectRoute($event)" />
       } @else {
       <div class="section-heading">
-        <h2>{{region()?'区域内及附近':'地点攻略'}}</h2>
-        <span>{{ visiblePlaces().length }} 个地点</span>
+        <h2>{{region()?tr('nearbyHeading'):tr('placesHeading')}}</h2>
+        <span>{{ visiblePlaces().length }} {{ tr('placeCountUnit') }}</span>
+      </div>
+      <div class="private-chips">
+        <button type="button" [class.selected]="privateFilter()==='all'" (click)="setPrivateFilter('all')">
+          {{ tr('privateAll') }}
+        </button>
+        <button type="button" [class.selected]="privateFilter()==='want'" (click)="setPrivateFilter('want')">
+          {{ tr('privateWant') }}
+        </button>
+        <button type="button" [class.selected]="privateFilter()==='visited'" (click)="setPrivateFilter('visited')">
+          {{ tr('privateVisited') }}
+        </button>
+        <button type="button" [class.selected]="privateFilter()==='starred'" (click)="setPrivateFilter('starred')">
+          ★ {{ tr('privateStarred') }}
+        </button>
       </div>
       <div class="place-options">
         @if(view()==='map'){<label
-          ><input type="checkbox" [checked]="viewportOnly()" (change)="viewportOnly.set(!viewportOnly())" />
-          仅看当前视野</label
-        >}@if(category()){<button (click)="setCategory('')">
-          {{d.city.categories[category()]}} <i aria-hidden="true" class="pi pi-times"></i></button
+          ><input type="checkbox" [checked]="viewportOnly()" (change)="viewportOnly.set(!viewportOnly())" /> {{
+          tr('viewportOnly') }}</label
+        >}
+        <label
+          ><input type="checkbox" [checked]="openNow()" (change)="openNow.set(!openNow())" /> {{ tr('openNowOnly')
+          }}</label
+        >
+        @if(category()){<button (click)="setCategory('')">
+          {{catLabel(category())}} <i aria-hidden="true" class="pi pi-times"></i></button
         >}
       </div>
       <div class="place-list">
-        @for(p of visiblePlaces();track p.id){
+        @for(p of visiblePlaces();track p.id){ @let rec = privateRecords().get(p.id);
         <button class="place-row" (click)="selectPlace(p)">
-          <span class="poi-icon" [style.color]="d.city.regionStyles[p.regionId].color"
+          <span class="poi-icon" [style.color]="regionColor(p.regionId)"
             ><i aria-hidden="true" [class]="'pi pi-'+icon(p.categories[0])"></i></span
-          ><span><strong>{{p.name}}</strong><small>{{p.nameKo}} · {{d.city.categories[p.categories[0]]}}</small></span
+          ><span
+            ><strong
+              >{{pTitle(p)}} @if(rec?.starred){<i aria-hidden="true" class="pi pi-star-fill row-badge"></i>}
+              @if(rec?.visited){<i aria-hidden="true" class="pi pi-check-circle row-badge"></i>} </strong
+            ><small>{{p.nameKo}} · {{catLabel(p.categories[0])}}</small></span
           ><i aria-hidden="true" class="pi pi-angle-right card-next"></i>
         </button>
         }@empty{
-        <p class="empty">没有符合条件的地点。</p>
-        <button class="back" (click)="reset()">清除筛选，返回全览</button>}
+        <p class="empty">{{ tr('emptyPlaces') }}</p>
+        <button class="back" (click)="reset()">{{ tr('resetFilters') }}</button>}
       </div>
       } }
     </div>
@@ -213,11 +223,15 @@
   <section class="map-stage" aria-label="地图视图">
     <atlas-map
       [data]="d"
+      [backdrop]="backdrop()"
+      [routeStops]="activeRouteStops()"
+      [lang]="lang()"
       [active]="view()==='map'"
-      [places]="basePlaces()"
+      [places]="mapPlaces()"
       [regionId]="region()?.properties?.id ?? null"
       [placeId]="place()?.id ?? null"
-      [filtering]="!!category()||!!query()"
+      [filtering]="isFiltering()"
+      (tierChange)="zoomTier.set($event)"
       (regionPick)="selectRegion($event)"
       (placePick)="selectPlace($event)"
       (viewport)="bounds.set($event)"
@@ -225,29 +239,41 @@
       (list)="changeView('list')" />
   </section>
 </main>
+<atlas-driver-card [place]="place()" [lang]="lang()" />
 } @else {
 <section class="loading" role="status">
   <i aria-hidden="true" class="pi pi-compass"></i>
-  <h1>{{busy()?'正在打开城市地图…':'攻略数据加载失败'}}</h1>
+  <h1>{{busy()?tr('loadingTitle'):tr('loadFailedTitle')}}</h1>
   @if(error()){
   <p>{{error()}}</p>
-  <button (click)="load()">重新加载</button>}
+  <button (click)="load()">{{ tr('reloadBtn') }}</button>}
 </section>
 }
 <dialog #info class="info-dialog">
   <div class="dialog-top">
-    <h2>指南信息</h2>
-    <button aria-label="关闭指南信息" (click)="info.close()"><i aria-hidden="true" class="pi pi-times"></i></button>
+    <h2>{{ tr('infoTitle') }}</h2>
+    <button [attr.aria-label]="tr('closeInfo')" (click)="info.close()">
+      <i aria-hidden="true" class="pi pi-times"></i>
+    </button>
   </div>
   @if(data();as d){
-  <p>{{d.city.name}} · {{d.city.timezone}}<br />{{d.city.tripStart}} 至 {{d.city.tripEnd}}</p>
-  <p>旅游区域为自定义探索范围。行政区轮廓使用 2020 年历史数据。地点详情中列有核实依据。</p>
-  <h3>地图与程序</h3>
   <p>
-    <a href="MAP-DATA.md" target="_blank" rel="noopener">地图数据、范围与许可</a> ·
+    {{ lang()==='en' ? d.city.nameEn : d.city.name }} · {{d.city.timezone}}<br />{{d.city.tripStart}} —
+    {{d.city.tripEnd}}
+  </p>
+  <p>{{ tr('infoDisclaimer') }}</p>
+  <atlas-private-panel
+    [city]="d.city"
+    [lang]="lang()"
+    [records]="privateRecords()"
+    [store]="store"
+    (imported)="reloadPrivate(d.city.id)" />
+  <h3>{{ tr('mapAndApp') }}</h3>
+  <p>
+    <a href="MAP-DATA.md" target="_blank" rel="noopener">{{ tr('mapDataLink') }}</a> ·
     <a href="license.txt" target="_blank" rel="noopener">TRIP / MIT</a>
   </p>
-  <h3>区域摄影</h3>
+  <h3>{{ tr('regionPhotos') }}</h3>
   @for(photo of d.photos;track photo.regionId){
   <p>
     <a [href]="photo.sourceUrl" target="_blank" rel="noopener">{{regionName(photo.regionId)}} · {{photo.title}}</a
