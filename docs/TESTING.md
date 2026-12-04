@@ -59,3 +59,7 @@ npm run test:atlas
 ## 外部地图跳转
 
 景福宫实测 Naver 的韩文名称搜索 URL 返回 HTTP 200。Kakao 采用官方 `/link/map/{名称},{纬度},{经度}`，实测重定向到含该名称和投影坐标的地图页面并返回 HTTP 200。测试核对页面生成的 URL 与韩文地址复制反馈。手机原生地图的接管行为须在装有相应 App 的设备上检查。[Naver Whale 团队确认的搜索地址](https://forum.whale.naver.com/topic/57381/) · [Kakao 官方格式](https://apis.map.kakao.com/web/guide/)
+
+## 发布前复验
+
+2026-12-04 发布前再次执行数据校验、严格类型检查、9 项数据反例、格式检查和生产构建，全部通过。三个浏览器项目合计 19 通过、5 项按设备适用范围跳过。发布工作流同时支持 main 推送触发和手动运行。
