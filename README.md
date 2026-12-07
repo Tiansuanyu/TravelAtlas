@@ -1,15 +1,12 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/readme/logo-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="docs/readme/logo-light.svg" />
-  <img src="docs/readme/logo-light.svg" alt="TravelAtlas" height="72" />
-</picture>
+<img src="docs/readme/app-icon.svg" alt="TravelAtlas" width="68" />
 
-### Plan less. Explore more.
+<h1>TravelAtlas</h1>
 
-一份为 **P 人体质**准备的城市漫游地图。<br />
-不用提前排死每天几点去哪——睡醒打开地图，看看今天想去哪种画风的街区、避寒看展还是顺路逛店，走到哪逛到哪。无需登录，手机打开即用。
+<p><strong>Plan less. Explore more.</strong></p>
+
+<p>适合 P 人体质的静态城市探索地图——不用提前排死日程，按当天心情与所在片区随手逛。无需登录，手机打开即用。</p>
 
 <br />
 
@@ -31,46 +28,46 @@
 
 <br />
 
-## 你会用到什么
+## 功能
 
 <table>
 <tr>
 <td width="50%" valign="top">
 
-#### 🧭 按心情选区，不用排表
+#### 🗺️ 地图探索
 
-- **一眼定调的画风商圈**：把城市拆成 6 个不同气质的漫游片区（西村与明洞、圣水洞、弘大延南、汉南洞、新沙与汝矣岛、安岩与东大门），每个区开头自带「3 秒画风速览」，醒来看天气和心情直接出发
-- **全览到街区一眼看清**：缩小时看全城分区与商圈分布，放大直接看到街道轮廓和扎堆好店；没有密密麻麻的无关地标，满屏都是真正值得去的地方
-- **按此刻状态随手筛**：支持「仅看当前视野」「当前可能营业」与品类筛选，人在哪条街就逛哪条街，不用走回头路
+- **按片区浏览**：将首尔划分为 6 个漫游商圈，附各区简短画风速览
+- **逐级缩放**：从城市分区平滑放大到街区路网、建筑轮廓与地点聚合
+- **条件筛选**：支持按品类、当前视野、当前可能营业及中韩英关键词检索
 
 </td>
 <td width="50%" valign="top">
 
-#### 🛍️ 精简不踩雷的探店与看展
+#### 📍 地点与活动
 
-- **一牌一主力店**：精选潮牌服饰、设计师包袋、小众香氛、银饰墨镜、咖啡烘焙与 7 座室内美术馆，同一品牌只留最好逛的主力旗舰，保持地图清爽不刷屏
-- **直给 P 人短评**：每家店用两三句话讲清「必买什么、大概什么档位、能不能现场退税、要不要爬坡或排队」，不写废话
-- **当季限时活动**：按出行窗口收录美术馆冬季特展、圣诞市集与 K-pop 限时快闪，标注展期、公休日与预约方式，不错过也不白跑
+- **主力店收录**：涵盖服饰、包袋、香氛、配饰、咖啡、美食与美术馆共 142 处，同品牌原则上只保留一家主力店
+- **到店参考**：提供地铁出口、营业时间、价位区间与简短逛店备注
+- **当季活动**：按出行窗口列出冬季展览、市集与快闪，标注展期与公休日
 
 </td>
 </tr>
 <tr>
 <td width="50%" valign="top">
 
-#### 📱 走路时也能单手顺手用
+#### 📱 手机使用
 
-- **跟手抽屉面板**：手机底部面板支持自由上下拖拽，停在任意高度都顺手；地铁里弱网时可直接切到「攻略列表」继续翻看
-- **无缝衔接当地地图**：一键复制标准韩文道路名地址，或直接唤起 Kakao Map、Naver Map 与路线导航，出地铁口就能跟着走
-- **轻松分享给同行伙伴**：任意区域或单个地点都可一键复制直达链接，发微信点开直接落到同一家店
+- **自由拖拽面板**：底部抽屉支持随手上下拉动，弱网时可切换列表视图浏览
+- **本地地图跳转**：一键复制韩文地址，直接跳转 Kakao Map、Naver Map 与路线导航
+- **链接分享**：可复制任意片区或单个地点的直达链接
 
 </td>
 <td width="50%" valign="top">
 
-#### 🔒 自己的清单，只留给自己
+#### 🔒 本机记录
 
-- **零账号、零广告、零追踪**：打开网页就能用，不收集任何个人行程数据
-- **私密打卡与记账**：随手标记「想去」「去过」「收藏」，记录排队体感、买到的好物和实际花费，全部只保存在你的本机浏览器里
-- **随时备份迁移**：换手机或清缓存前，在「指南信息」里一键导出备份文件，随时恢复
+- **免登录**：无账号系统，不上传个人行程数据
+- **个人标记**：支持标记想去、去过、收藏，并记录笔记与实际花费，仅存本机浏览器
+- **导入导出**：支持通过 JSON 文件备份与恢复个人记录
 
 </td>
 </tr>
@@ -84,17 +81,17 @@
 <tr>
 <td width="50%" valign="top">
   <img src="docs/readme/street-seongsu.webp" alt="圣水洞街区探索" width="100%" />
-  <p align="center"><sub><b>街区探索</b> · 干净的街区底图，按品类区分图标，限时快闪单独高亮</sub></p>
+  <p align="center"><sub><b>街区探索</b> · 分类图标与限时活动高亮</sub></p>
 </td>
 <td width="50%" valign="top">
   <img src="docs/readme/place-detail.webp" alt="单店详情" width="100%" />
-  <p align="center"><sub><b>地点详情</b> · 实用短评、地铁口、营业时间、私人笔记与双地图直达</sub></p>
+  <p align="center"><sub><b>地点详情</b> · 实用信息、本机笔记与地图导航</sub></p>
 </td>
 </tr>
 <tr>
 <td colspan="2" align="center">
   <img src="docs/readme/mobile-showcase.webp" alt="手机端体验" width="90%" />
-  <p align="center"><sub><b>手机端</b> · 自由上下拉动面板，单手筛选与导航</sub></p>
+  <p align="center"><sub><b>手机端</b> · 底部可拖拽抽屉与单手筛选</sub></p>
 </td>
 </tr>
 </table>
@@ -117,11 +114,11 @@ npm run build:atlas
 python3 ../scripts/preview.py
 ```
 
-访问 `http://127.0.0.1:4173/TravelAtlas/`。开发说明与数据维护详见 [数据规范](docs/DATA-SPEC.md)、[架构说明](docs/ARCHITECTURE.md) 与 [路线图](docs/ROADMAP.md)。
+访问 `http://127.0.0.1:4173/TravelAtlas/`。更多文档见 [数据规范](docs/DATA-SPEC.md)、[架构说明](docs/ARCHITECTURE.md) 与 [路线图](docs/ROADMAP.md)。
 
 ## 许可
 
-保留上游 TRIP 的 [MIT 许可](license.txt) 与版权声明；地图数据与区域摄影署名见 [地图与数据许可](docs/MAP-DATA.md) 及应用内「指南信息」。
+保留上游 TRIP 的 [MIT 许可](license.txt) 与版权声明；地图与摄影署名见 [地图与数据许可](docs/MAP-DATA.md) 及应用内「指南信息」。
 
 ---
 

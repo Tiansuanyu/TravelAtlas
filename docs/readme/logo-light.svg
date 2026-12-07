@@ -1,6 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 80" fill="none">
-  <circle cx="42" cy="40" r="28" stroke="#0071E3" stroke-width="5.5"/>
-  <polygon points="53,29 45.5,43.5 31,51 38.5,36.5" fill="#0071E3"/>
-  <circle cx="42" cy="40" r="2.6" fill="#FFFFFF"/>
-  <text x="86" y="54" fill="#111827" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Segoe UI', sans-serif" font-size="44" font-weight="700" letter-spacing="-1.4">TravelAtlas</text>
-</svg>
