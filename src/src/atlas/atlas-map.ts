@@ -25,13 +25,31 @@ export interface BackdropData {
 }
 
 const contextStyles: Record<string, L.PathOptions> = {
-  forest: { fillColor: '#d7ebd8' },
-  park: { fillColor: '#cce8ce' },
-  water: { fillColor: '#b9defb' },
-  street: { color: '#ffffff', weight: 1.3 },
-  primary: { color: '#ffffff', weight: 2.6 },
-  highway: { color: '#fde39a', weight: 2.4 },
-  rail: { color: '#c4cdd9', weight: 1.1, dashArray: '4 5' },
+  forest: { fillColor: '#d9eed9' },
+  park: { fillColor: '#cfe9d2' },
+  water: { fillColor: '#aadaff' },
+  street: { color: '#ffffff', weight: 0.9, opacity: 0.72 },
+  primary: { color: '#ffffff', weight: 1.9, opacity: 0.9 },
+  highway: { color: '#f7e5b7', weight: 1.8, opacity: 0.85 },
+  rail: { color: '#cbd5e1', weight: 0.9, dashArray: '3 5', opacity: 0.5 },
+};
+
+const districtTones = ['#f8f9fb', '#eef2f6', '#f4f6f2', '#f1f3f8'];
+
+// Concise overview pin labels & well-spaced anchors so pills never collide on desktop or phone.
+const overviewPinConfig: Record<string, { label: string; coordinates?: Coordinates }> = {
+  jongno: { label: '明洞·光化门', coordinates: [126.9775, 37.574] },
+  seongsu: { label: '圣水洞', coordinates: [127.053, 37.5445] },
+  hongdae: { label: '弘大·延南', coordinates: [126.92, 37.556] },
+  hannam: { label: '汉南洞', coordinates: [126.999, 37.537] },
+  gangnam: { label: '狎鸥亭·新沙', coordinates: [127.0355, 37.5225] },
+  anam: { label: '高丽大·安岩', coordinates: [127.0315, 37.592] },
+};
+
+// Secondary lobe labels for MultiPolygon regions so every key hub on the overview map is clearly named.
+const subRegionLabels: Record<string, { label: string; coordinates: Coordinates }[]> = {
+  gangnam: [{ label: '汝矣岛', coordinates: [126.9305, 37.526] }],
+  anam: [{ label: '东大门', coordinates: [127.0175, 37.566] }],
 };
 
 function textNode(text: string, className: string) {
@@ -99,7 +117,10 @@ function supportsHover(): boolean {
     @if (tileError()) {
       <button class="tile-error" (click)="list.emit()">街道底图暂不可用 · 查看攻略列表</button>
     }
-    <div class="map-key"><span class="boundary-key"></span>旅游区域 <span class="poi-key"></span>攻略地点</div>
+    <div class="map-key">
+      <span class="district-key"></span>行政区 <span class="boundary-key"></span>核心商圈
+      <span class="poi-key"></span>攻略地点
+    </div>
   `,
 })
 export class AtlasMap implements AfterViewInit {
@@ -213,6 +234,7 @@ export class AtlasMap implements AfterViewInit {
     credit.rel = 'noopener';
     map.attributionControl.addAttribution(credit.outerHTML);
     L.control.scale({ imperial: false, position: 'bottomleft', maxWidth: 90 }).addTo(map);
+    map.createPane('atlasDistricts').style.zIndex = '170';
     map.createPane('atlasBackdrop').style.zIndex = '180';
 
     this.backdropLayer.addTo(map);
@@ -299,23 +321,32 @@ export class AtlasMap implements AfterViewInit {
 
     const districts = loaded?.districts ?? data.districts ?? null;
     if (districts) {
-      for (const f of districts.features) {
+      districts.features.forEach((f, idx) => {
         const layer = L.geoJSON(f, {
           interactive: false,
-          style: { fill: false, color: '#cbd5e1', weight: 1, dashArray: '3 4', opacity: 0.85 },
+          pane: 'atlasDistricts',
+          style: {
+            fill: true,
+            fillColor: districtTones[idx % districtTones.length],
+            fillOpacity: 0.85,
+            color: '#cad3df',
+            weight: 1.15,
+            opacity: 0.95,
+          },
         }).addTo(this.districtsLayer);
         const label = L.marker(layer.getBounds().getCenter(), {
           interactive: false,
           keyboard: false,
+          zIndexOffset: -150,
           icon: L.divIcon({
             className: 'district-label',
             html: textNode(f.properties.name, 'district-text'),
-            iconSize: [70, 20],
-            iconAnchor: [35, 10],
+            iconSize: [64, 18],
+            iconAnchor: [32, 9],
           }),
         });
         this.labelsLayer.addLayer(label);
-      }
+      });
     }
 
     for (const label of data.city.landmarks) {
@@ -355,41 +386,81 @@ export class AtlasMap implements AfterViewInit {
     this.toggle(this.labelsLayer, showDistricts && tier === 1);
     this.toggle(this.stationsLayer, tier >= 2);
 
+    const canHover = supportsHover();
+    const regionCounts = new Map<string, number>();
+    for (const p of data.places) {
+      regionCounts.set(p.regionId, (regionCounts.get(p.regionId) ?? 0) + 1);
+    }
+
     this.regionsLayer.clearLayers();
-    if (showRegions)
+    if (showRegions && tier === 1)
       for (const f of data.regions) {
         const r = f.properties;
         const style = data.city.regionStyles[r.id] ?? { icon: 'map-marker', color: '#0071e3' };
         const selected = r.id === regionId;
-        const shape = L.geoJSON(f, {
-          style: {
-            color: style.color,
-            weight: selected ? 2.8 : 1.8,
-            fillColor: style.color,
-            fillOpacity: selected ? 0.16 : 0.09,
-            dashArray: selected ? undefined : '5 4',
-          },
-        });
-        shape.on('click', () => this.regionPick.emit(r.id));
-        shape.addTo(this.regionsLayer);
-        if (tier > 1) continue;
+        const dimmed = regionId !== null && !selected;
+        const pinCfg = overviewPinConfig[r.id];
+        const pinLabel = pinCfg?.label ?? r.name;
+        const pinCoords = pinCfg?.coordinates ?? r.center;
+
+        // Soft feathered radial glow instead of hard hand-drawn polygon outlines.
+        const glowEl = document.createElement('div');
+        glowEl.className = 'region-glow' + (selected ? ' active' : '') + (dimmed ? ' dimmed' : '');
+        glowEl.style.setProperty('--region', style.color);
+        L.marker(latLng(pinCoords), {
+          interactive: false,
+          keyboard: false,
+          zIndexOffset: -50,
+          icon: L.divIcon({ className: 'region-glow-anchor', html: glowEl, iconSize: [1, 1], iconAnchor: [0, 0] }),
+        }).addTo(this.regionsLayer);
+
         const pin = document.createElement('div');
-        pin.className = 'region-pin';
+        pin.className = 'region-pin' + (selected ? ' active' : '') + (dimmed ? ' dimmed' : '');
         pin.style.setProperty('--region', style.color);
         const badge = document.createElement('b');
         badge.append(symbol(style.icon));
-        pin.append(badge, textNode(r.name, 'pin-title'));
-        const marker = L.marker(latLng(r.center), {
+        const count = textNode(String(regionCounts.get(r.id) ?? 0), 'pin-count');
+        pin.append(badge, textNode(pinLabel, 'pin-title'), count);
+        const marker = L.marker(latLng(pinCoords), {
           title: r.name,
           alt: r.name,
-          zIndexOffset: 900,
+          zIndexOffset: selected ? 950 : 900,
           icon: L.divIcon({ className: 'region-anchor', html: pin, iconSize: [1, 1], iconAnchor: [0, 0] }),
         });
         marker.on('click', () => this.regionPick.emit(r.id)).addTo(this.regionsLayer);
+
+        for (const sub of subRegionLabels[r.id] ?? []) {
+          const subGlow = document.createElement('div');
+          subGlow.className = 'region-glow small' + (selected ? ' active' : '') + (dimmed ? ' dimmed' : '');
+          subGlow.style.setProperty('--region', style.color);
+          L.marker(latLng(sub.coordinates), {
+            interactive: false,
+            keyboard: false,
+            zIndexOffset: -60,
+            icon: L.divIcon({ className: 'region-glow-anchor', html: subGlow, iconSize: [1, 1], iconAnchor: [0, 0] }),
+          }).addTo(this.regionsLayer);
+
+          const subPin = document.createElement('div');
+          subPin.className = 'sub-region-pin' + (dimmed ? ' dimmed' : '');
+          subPin.style.setProperty('--region', style.color);
+          const dot = document.createElement('i');
+          dot.className = 'sub-dot';
+          subPin.append(dot, textNode(sub.label, 'sub-title'));
+          const subMarker = L.marker(latLng(sub.coordinates), {
+            title: `${r.name} · ${sub.label}`,
+            alt: sub.label,
+            zIndexOffset: 840,
+            icon: L.divIcon({ className: 'region-anchor', html: subPin, iconSize: [1, 1], iconAnchor: [0, 0] }),
+          });
+          subMarker.on('click', () => this.regionPick.emit(r.id)).addTo(this.regionsLayer);
+        }
       }
 
-    const canHover = supportsHover();
+    // Keep the city overview crisp and editorial: show individual POI dots/clusters once a region,
+    // filter, place, or deeper zoom level is active.
+    const showPlacePins = tier >= 2 || filtering || regionId !== null || placeId !== null;
     this.markers.clearLayers();
+    if (!showPlacePins) return;
     this.markers.addLayers(
       places.map((p) => {
         const regionColor = data.city.regionStyles[p.regionId]?.color ?? '#0071e3';

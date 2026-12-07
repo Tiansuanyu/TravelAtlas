@@ -140,7 +140,10 @@
         <button class="region-card" (click)="selectRegion(f.properties.id)">
           <img [src]="d.root+'photos/'+f.properties.id+'.webp'" [alt]="f.properties.name+'实景'" />
           <span class="card-copy"
-            ><strong>{{ f.properties.name }}</strong><small class="roman">{{f.properties.nameEn}}</small
+            ><strong class="region-title-row"
+              ><span class="region-dot" [style.background]="regionColor(f.properties.id)"></span>{{ f.properties.name
+              }}</strong
+            ><small class="roman">{{f.properties.nameEn}}</small
             ><span class="card-meta"
               ><i aria-hidden="true" class="pi pi-map-marker"></i> {{count(f.properties.id)}} 个地点</span
             ></span

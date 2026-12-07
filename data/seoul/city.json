@@ -38,27 +38,27 @@
   "regionStyles": {
     "jongno": {
       "icon": "building-columns",
-      "color": "#ad542e"
+      "color": "#e05a47"
     },
     "seongsu": {
       "icon": "palette",
-      "color": "#507757"
+      "color": "#16a34a"
     },
     "hongdae": {
       "icon": "headphones",
-      "color": "#71629a"
+      "color": "#7c3aed"
     },
     "hannam": {
       "icon": "shopping-bag",
-      "color": "#9b4f6e"
+      "color": "#db2777"
     },
     "gangnam": {
       "icon": "sparkles",
-      "color": "#2f6b9a"
+      "color": "#0284c7"
     },
     "anam": {
       "icon": "graduation-cap",
-      "color": "#386f83"
+      "color": "#0d9488"
     }
   },
   "categories": {

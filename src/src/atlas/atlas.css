@@ -415,6 +415,18 @@ main {
   line-height: 1.4;
   color: var(--ink);
 }
+.region-title-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+.region-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  flex: none;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.9);
+}
 .roman {
   margin-top: 1px;
   font-size: 0.8rem;
@@ -460,7 +472,7 @@ atlas-map {
 #map {
   height: 100%;
   width: 100%;
-  background: #f2f3f5;
+  background: #edf1f6;
   font-family: inherit;
 }
 .map-caption,
@@ -586,12 +598,20 @@ input[type='checkbox'] {
   font-size: 0.76rem;
   color: var(--muted);
 }
-.boundary-key {
-  width: 15px;
-  height: 11px;
-  border: 1.5px dashed #64748b;
-  background: rgba(100, 116, 139, 0.14);
+.district-key {
+  width: 14px;
+  height: 10px;
+  border: 1.2px solid #cbd5e1;
+  background: #f5f7fa;
   border-radius: 3px;
+}
+.boundary-key {
+  margin-left: 6px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(2, 132, 199, 0.55) 0%, rgba(2, 132, 199, 0.08) 72%);
+  border: 1.5px solid #0284c7;
 }
 .poi-key {
   margin-left: 6px;
@@ -641,66 +661,157 @@ input[type='checkbox'] {
   pointer-events: none !important;
 }
 .district-text {
-  color: #8892a0;
-  font-size: 12px;
+  color: rgba(71, 85, 105, 0.72);
+  font-size: 11px;
   font-weight: 600;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.08em;
   text-shadow:
-    0 1px 2px rgba(255, 255, 255, 0.95),
-    0 0 4px rgba(255, 255, 255, 0.9);
+    0 1px 2px rgba(255, 255, 255, 0.96),
+    0 0 5px rgba(255, 255, 255, 0.92);
 }
 .geography-text {
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 600;
-  letter-spacing: 0.04em;
-  color: #5b8266;
+  letter-spacing: 0.05em;
+  color: #4f7b5d;
   text-shadow: 0 1px 3px rgba(255, 255, 255, 0.95);
 }
 .river .geography-text {
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 600;
   font-style: normal;
-  letter-spacing: 0.08em;
-  color: #3b82b6;
+  letter-spacing: 0.1em;
+  color: #2c74aa;
 }
 .region-anchor,
+.region-glow-anchor,
 .place-anchor {
   border: none;
   background: transparent;
 }
+.region-glow-anchor {
+  pointer-events: none !important;
+}
+.region-glow {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 148px;
+  height: 148px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--region) 30%, transparent) 0%,
+    color-mix(in srgb, var(--region) 12%, transparent) 46%,
+    transparent 74%
+  );
+  transition: opacity 0.2s ease;
+}
+.region-glow.small {
+  width: 96px;
+  height: 96px;
+}
+.region-glow.active {
+  width: 172px;
+  height: 172px;
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--region) 38%, transparent) 0%,
+    color-mix(in srgb, var(--region) 15%, transparent) 48%,
+    transparent 74%
+  );
+}
+.region-glow.dimmed,
+.region-pin.dimmed,
+.sub-region-pin.dimmed {
+  opacity: 0.45;
+}
 .region-pin {
   position: absolute;
-  bottom: 0;
+  top: 0;
   left: 0;
-  transform: translateX(-50%);
-  display: flex;
-  flex-direction: column;
+  transform: translate(-50%, -50%);
+  display: inline-flex;
   align-items: center;
+  gap: 6px;
+  padding: 4px 8px 4px 4px;
   width: max-content;
-  filter: drop-shadow(0 3px 8px rgba(15, 23, 42, 0.16));
+  background: rgba(255, 255, 255, 0.96);
+  border: 1.5px solid color-mix(in srgb, var(--region) 42%, #ffffff);
+  border-radius: 999px;
+  box-shadow:
+    0 4px 14px rgba(15, 23, 42, 0.14),
+    0 1px 3px rgba(15, 23, 42, 0.08);
+  transition:
+    transform 0.16s ease,
+    box-shadow 0.16s ease;
+}
+.region-pin:hover,
+.region-pin.active {
+  transform: translate(-50%, -50%) scale(1.05);
+  border-color: var(--region);
+  box-shadow:
+    0 6px 20px rgba(15, 23, 42, 0.18),
+    0 0 0 3px color-mix(in srgb, var(--region) 18%, transparent);
 }
 .region-pin b {
   background: var(--region);
-  width: 34px;
-  height: 34px;
+  width: 24px;
+  height: 24px;
   display: grid;
   place-items: center;
-  border: 2.5px solid #ffffff;
   border-radius: 50%;
   color: #ffffff;
-  font-size: 15px;
+  font-size: 12px;
+  flex: none;
 }
 .pin-title {
   font-weight: 650;
   color: var(--ink);
-  background: rgba(255, 255, 255, 0.96);
-  border: 1px solid var(--rule);
-  border-radius: 999px;
-  padding: 3px 10px;
-  margin-top: 4px;
-  line-height: 1.3;
+  line-height: 1.2;
   font-size: 12px;
   letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+.pin-count {
+  font-size: 11px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  color: var(--region);
+  background: color-mix(in srgb, var(--region) 12%, #ffffff);
+  padding: 1px 6px;
+  border-radius: 999px;
+  line-height: 1.35;
+}
+.sub-region-pin {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform: translate(-50%, -50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 8px;
+  width: max-content;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid color-mix(in srgb, var(--region) 38%, #ffffff);
+  border-radius: 999px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.1);
+}
+.sub-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--region);
+  flex: none;
+}
+.sub-title {
+  font-size: 11px;
+  font-weight: 600;
+  color: #334155;
+  white-space: nowrap;
 }
 .place-pin {
   width: 28px;
@@ -1554,17 +1665,40 @@ input[type='checkbox'] {
   .leaflet-container .leaflet-control-attribution {
     font-size: 9px;
   }
+  .region-glow {
+    width: 102px;
+    height: 102px;
+  }
+  .region-glow.small {
+    width: 68px;
+    height: 68px;
+  }
+  .region-pin {
+    gap: 4px;
+    padding: 3px 6px 3px 3px;
+  }
   .region-pin b {
-    width: 28px;
-    height: 28px;
-    font-size: 13px;
+    width: 20px;
+    height: 20px;
+    font-size: 10px;
   }
   .pin-title {
-    font-size: 11px;
-    padding: 2px 8px;
+    font-size: 10.5px;
+    padding: 0;
+  }
+  .pin-count {
+    font-size: 9.5px;
+    padding: 0 5px;
+  }
+  .sub-region-pin {
+    padding: 2px 6px;
+    gap: 4px;
+  }
+  .sub-title {
+    font-size: 9.5px;
   }
   .district-text {
-    font-size: 11px;
+    font-size: 9.5px;
   }
   .region-detail > img {
     height: 120px;

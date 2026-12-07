@@ -221,17 +221,32 @@ export class PlaceDetail {
   readonly spentDraft = signal('');
 
   private lastPlaceId = '';
+  private lastSavedNote = '';
+  private lastSavedSpent = '';
 
   constructor() {
     effect(() => {
       const p = this.place();
       const r = this.record();
+      const savedNote = r?.note ?? '';
+      const savedSpent = r?.spentKrw !== undefined ? String(r.spentKrw) : '';
       if (p.id !== this.lastPlaceId) {
         this.lastPlaceId = p.id;
         this.copyFeedback.set('');
+        this.lastSavedNote = savedNote;
+        this.lastSavedSpent = savedSpent;
+        this.noteDraft.set(savedNote);
+        this.spentDraft.set(savedSpent);
+        return;
       }
-      this.noteDraft.set(r?.note ?? '');
-      this.spentDraft.set(r?.spentKrw !== undefined ? String(r.spentKrw) : '');
+      if (savedNote !== this.lastSavedNote) {
+        this.lastSavedNote = savedNote;
+        this.noteDraft.set(savedNote);
+      }
+      if (savedSpent !== this.lastSavedSpent) {
+        this.lastSavedSpent = savedSpent;
+        this.spentDraft.set(savedSpent);
+      }
     });
   }
 

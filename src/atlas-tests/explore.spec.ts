@@ -39,7 +39,7 @@ test('subpath, refresh, local assets and photo credits', async ({ page, request 
 
 test('region marker, guide, clustering, selection from the map and list', async ({ page }) => {
   await page.goto('./');
-  await page.locator('.pin-title').filter({ hasText: '明洞·乙支路与光化门' }).click();
+  await page.locator('.pin-title').filter({ hasText: '明洞·光化门' }).click();
   await expect(page.locator('.region-detail h1')).toHaveText('明洞·乙支路与光化门');
   await expect(page.locator('.place-row')).toHaveCount(18);
   await page.getByRole('button', { name: '区域攻略', exact: true }).click();
