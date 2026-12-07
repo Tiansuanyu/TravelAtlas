@@ -11,7 +11,7 @@
     "build:atlas": "npm run validate:data && ng build --configuration atlas && npm run check:dist",
     "typecheck:atlas": "ngc --noEmit -p tsconfig.atlas.json",
     "check:dist": "node ../scripts/check-dist.mjs",
-    "test:logic": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test --test-isolation=none atlas-tests/logic.spec.ts",
+    "test:logic": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test atlas-tests/logic.spec.ts",
     "validate:data": "node ../scripts/validate-data.mjs",
     "test:atlas": "playwright test --config atlas-test.config.ts '^(?!.*[/]logic[.]spec[.]ts$)'",
     "postbuild:atlas": "node -e \"require('node:fs').copyFileSync('dist/atlas/3rdpartylicenses.txt', 'dist/atlas/browser/3rdpartylicenses.txt')\"",
