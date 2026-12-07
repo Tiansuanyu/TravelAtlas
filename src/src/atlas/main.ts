@@ -330,6 +330,24 @@ class AtlasApp {
     }
   }
 
+  onTierChange(tier: 1 | 2 | 3) {
+    const prev = this.zoomTier();
+    this.zoomTier.set(tier);
+    if (prev >= 2 && tier === 1 && this.view() === 'map' && !this.isFiltering() && (this.region() || this.place())) {
+      this.region.set(null);
+      this.place.set(null);
+      this.tab.set('regions');
+      this.viewportOnly.set(false);
+      this.guideOpen.set(false);
+      this.filterOpen.set(false);
+      this.shareFeedback.set('');
+      this.setSheetPreset('half');
+      this.toTop();
+      this.syncHash();
+      requestAnimationFrame(() => this.map()?.home());
+    }
+  }
+
   reset() {
     this.region.set(null);
     this.place.set(null);

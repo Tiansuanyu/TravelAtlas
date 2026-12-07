@@ -157,6 +157,24 @@ test('Android touch pan and pinch change viewport and zoom tier', async ({ page,
     ]);
   await touch('touchEnd', []);
   await expect(page.locator('.map-caption')).not.toContainText('城市全览');
+  // Entering a region and pinching back out to overview returns cleanly to the home overview.
+  await page.getByRole('button', { name: '返回城市全览', exact: true }).click();
+  await page.locator('.pin-title').filter({ hasText: '圣水洞' }).click();
+  await expect(page.locator('.region-detail h1')).toHaveText('圣水洞');
+  await touch('touchStart', [
+    { id: 2, x: x - 115, y: Math.round(bbox.y + 160) },
+    { id: 3, x: x + 115, y: Math.round(bbox.y + 160) },
+  ]);
+  for (let i = 1; i <= 7; i++)
+    await touch('touchMove', [
+      { id: 2, x: x - 115 + i * 12, y: Math.round(bbox.y + 160) },
+      { id: 3, x: x + 115 - i * 12, y: Math.round(bbox.y + 160) },
+    ]);
+  await touch('touchEnd', []);
+  await expect(page.locator('.map-caption')).toHaveText('城市全览');
+  await expect(page.locator('.region-pin')).toHaveCount(6);
+  await expect(page.locator('.region-card')).toHaveCount(6);
+  await expect(page.locator('.place-anchor')).toHaveCount(0);
 });
 
 test('browse the list without requesting street tiles', async ({ page }) => {

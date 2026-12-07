@@ -540,6 +540,11 @@ atlas-map {
 #map.vector-active .leaflet-atlasDistricts-pane path {
   fill-opacity: 0;
 }
+#map.pinching-out .place-anchor,
+#map.pinching-out .custom-cluster {
+  opacity: 0.25;
+  transition: opacity 0.14s ease;
+}
 .map-caption,
 .map-tool,
 .zoom-buttons,

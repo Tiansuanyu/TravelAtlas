@@ -236,7 +236,7 @@
       [regionId]="region()?.properties?.id ?? null"
       [placeId]="place()?.id ?? null"
       [filtering]="isFiltering()"
-      (tierChange)="zoomTier.set($event)"
+      (tierChange)="onTierChange($event)"
       (regionPick)="selectRegion($event)"
       (placePick)="selectPlace($event)"
       (viewport)="bounds.set($event)"

@@ -257,7 +257,9 @@ export class AtlasMap implements AfterViewInit {
       }));
       map.options.maxZoom = 18;
       map.options.maxBoundsViscosity = 1.0;
+      map.options.bounceAtZoomLimits = false;
       map.setMaxBounds(this.panBounds());
+      map.setMinZoom(11);
       map.attributionControl.setPrefix(false);
       map.attributionControl.addAttribution(
         '<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>',
@@ -274,6 +276,19 @@ export class AtlasMap implements AfterViewInit {
 
       this.backdropLayer.addTo(map);
       this.regionsLayer.addTo(map);
+      (this.markers.options as L.MarkerClusterGroupOptions).zoomToBoundsOnClick = false;
+      this.markers.on('clusterclick', (ev: L.LeafletEvent) => {
+        const cluster = (ev as unknown as { layer?: { zoomToBounds: (opts: L.FitBoundsOptions) => void } }).layer;
+        if (!cluster) return;
+        const desktop = typeof window !== 'undefined' && window.innerWidth > 760;
+        const mobileBottom = typeof window !== 'undefined' ? Math.round(window.innerHeight * 0.5) : 380;
+        cluster.zoomToBounds({
+          paddingTopLeft: desktop ? [430, 84] : [36, 72],
+          paddingBottomRight: desktop ? [40, 40] : [36, mobileBottom],
+          maxZoom: 16,
+          animate: false,
+        });
+      });
       this.markers.addTo(map);
 
       this.vectorBasemap = new VectorBasemapController(this.vectorHost().nativeElement, city.tileUrl, {
@@ -281,14 +296,18 @@ export class AtlasMap implements AfterViewInit {
         onError: (err) => this.zone.run(() => this.tileError.set(err)),
       });
 
+      const canvasEl = this.canvas().nativeElement;
       const syncVector = () => {
         if (!this.vectorBasemap) return;
         const c = map.getCenter();
-        this.vectorBasemap.sync(c.lng, c.lat, map.getZoom());
+        const z = map.getZoom();
+        this.vectorBasemap.sync(c.lng, c.lat, z);
+        canvasEl.classList.toggle('pinching-out', this.lastTier !== null && this.lastTier >= 2 && z <= 12.6);
       };
 
       const move = () => {
         syncVector();
+        canvasEl.classList.remove('pinching-out');
         const zoom = map.getZoom();
         const bounds = map.getBounds();
         this.zone.run(() => {
@@ -445,7 +464,7 @@ export class AtlasMap implements AfterViewInit {
     }
 
     this.regionsLayer.clearLayers();
-    if (showRegions && tier === 1 && !regionId && !placeId && !filtering)
+    if (showRegions && tier === 1 && !placeId && !filtering)
       for (const f of data.regions) {
         const r = f.properties;
         const style = data.city.regionStyles[r.id] ?? { icon: 'map-marker', color: '#0071e3' };
@@ -508,9 +527,9 @@ export class AtlasMap implements AfterViewInit {
         }
       }
 
-    // Keep the city overview crisp and editorial: show individual POI dots/clusters once a region,
-    // filter, place, or deeper zoom level is active. Skip redundant marker rebuilds when inputs match.
-    const showPlacePins = tier >= 2 || filtering || regionId !== null || placeId !== null;
+    // Keep the city overview crisp and editorial: show individual POI dots/clusters once a filter,
+    // place, or deeper zoom level is active. Skip redundant marker rebuilds when inputs match.
+    const showPlacePins = tier >= 2 || filtering || placeId !== null;
     const smallDots = tier === 1 && !filtering;
     const prev = this.lastMarkerState;
     if (
@@ -562,13 +581,20 @@ export class AtlasMap implements AfterViewInit {
     if (!map || !this.active()) return;
     const view = this.syncMinZoom(map);
     const desktop = typeof window !== 'undefined' && window.innerWidth > 760;
+    const resetView = { animate: false, reset: true } as L.ZoomPanOptions;
     if (!desktop) {
       // Shift Seoul center south on mobile so all 6 region pins sit cleanly above the 42dvh sheet.
       const c = L.latLng(view.center);
-      map.setView([c.lat - 0.055, c.lng], view.zoom, { animate: false });
+      const target: L.LatLngTuple = [c.lat - 0.055, c.lng];
+      map.setView(target, view.zoom, resetView);
+      // Cancel any pan-inside-maxBounds animation re-triggered by stopping an in-flight pinch pan.
+      map.stop();
+      map.setView(target, view.zoom, resetView);
       return;
     }
-    map.setView(view.center, view.zoom, { animate: false });
+    map.setView(view.center, view.zoom, resetView);
+    map.stop();
+    map.setView(view.center, view.zoom, resetView);
     map.panBy([-185, 0], { animate: false });
   }
 
