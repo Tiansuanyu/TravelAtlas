@@ -20,7 +20,14 @@ export const MONOCLE_PALETTE = {
   roadMinorLabel: '#768294',
 };
 
-export function createMonocleStyle(sourceUrl: string): StyleSpecification {
+interface TileJsonSpec {
+  tiles: string[];
+  minzoom?: number;
+  maxzoom?: number;
+  bounds?: [number, number, number, number];
+}
+
+export function createMonocleStyle(tileJson: TileJsonSpec): StyleSpecification {
   const koOrLocal: unknown[] = ['coalesce', ['get', 'name:ko'], ['get', 'name']];
   const zhOrKo: unknown[] = ['coalesce', ['get', 'name:zh'], ['get', 'name:ko'], ['get', 'name']];
 
@@ -31,7 +38,10 @@ export function createMonocleStyle(sourceUrl: string): StyleSpecification {
     sources: {
       openmaptiles: {
         type: 'vector',
-        url: sourceUrl,
+        tiles: tileJson.tiles,
+        minzoom: tileJson.minzoom ?? 0,
+        maxzoom: tileJson.maxzoom ?? 14,
+        ...(tileJson.bounds ? { bounds: tileJson.bounds } : {}),
       },
     },
     layers: [
@@ -333,6 +343,7 @@ export class VectorBasemapController {
   private initPromise: Promise<void> | null = null;
   private destroyed = false;
   private hasLoadedTiles = false;
+  private failed = false;
   private pendingView: { lng: number; lat: number; zoom: number } | null = null;
 
   constructor(
@@ -345,19 +356,31 @@ export class VectorBasemapController {
     this.pendingView = { lng, lat, zoom: Math.max(0, leafletZoom - 1) };
     if (this.map) {
       this.sync(lng, lat, leafletZoom);
+      if (this.failed && !this.hasLoadedTiles) this.callbacks.onError(true);
       return;
     }
     if (this.initPromise || this.destroyed) return;
+    this.failed = false;
 
     this.initPromise = (async () => {
       try {
+        // Fetch TileJSON on the main thread first so offline states and browser route blocks
+        // degrade cleanly without spinning up WebGL or Web Workers.
+        const response = await fetch(this.sourceUrl);
+        if (!response.ok) throw new Error(`Vector TileJSON HTTP ${response.status}`);
+        const tileJson = (await response.json()) as Partial<TileJsonSpec>;
+        if (!Array.isArray(tileJson.tiles) || tileJson.tiles.length === 0) {
+          throw new Error('Vector TileJSON missing tiles array');
+        }
+        if (this.destroyed) return;
+
         const mod = await import('maplibre-gl');
         if (this.destroyed) return;
         mod.setWorkerUrl(new URL('maplibre-gl-worker.mjs', document.baseURI).href);
         const initial = this.pendingView ?? { lng, lat, zoom: Math.max(0, leafletZoom - 1) };
         const glMap = new mod.Map({
           container: this.container,
-          style: createMonocleStyle(this.sourceUrl),
+          style: createMonocleStyle(tileJson as TileJsonSpec),
           center: [initial.lng, initial.lat],
           zoom: initial.zoom,
           interactive: false,
@@ -369,6 +392,7 @@ export class VectorBasemapController {
 
         glMap.on('error', () => {
           if (!this.hasLoadedTiles) {
+            this.failed = true;
             this.callbacks.onReady(false);
             this.callbacks.onError(true);
           }
@@ -377,6 +401,7 @@ export class VectorBasemapController {
         glMap.on('sourcedata', (ev: MapSourceDataEvent) => {
           if (ev.sourceId === 'openmaptiles' && ev.isSourceLoaded) {
             this.hasLoadedTiles = true;
+            this.failed = false;
             this.callbacks.onError(false);
             this.callbacks.onReady(true);
           }
@@ -395,7 +420,9 @@ export class VectorBasemapController {
 
         this.map = glMap;
       } catch {
+        this.initPromise = null;
         if (!this.destroyed) {
+          this.failed = true;
           this.callbacks.onReady(false);
           this.callbacks.onError(true);
         }
@@ -408,6 +435,13 @@ export class VectorBasemapController {
     this.pendingView = { lng, lat, zoom: glZoom };
     if (!this.map) return;
     this.map.jumpTo({ center: [lng, lat], zoom: glZoom });
+  }
+
+  animateTo(lng: number, lat: number, leafletZoom: number) {
+    const glZoom = Math.max(0, leafletZoom - 1);
+    this.pendingView = { lng, lat, zoom: glZoom };
+    if (!this.map) return;
+    this.map.easeTo({ center: [lng, lat], zoom: glZoom, duration: 240, easing: (t) => 1 - Math.pow(1 - t, 3) });
   }
 
   resize() {

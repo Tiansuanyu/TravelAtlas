@@ -1,32 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
-  <defs>
-    <linearGradient id="bg" x1="12" y1="8" x2="116" y2="120" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#1E293B"/>
-      <stop offset="100%" stop-color="#0F172A"/>
-    </linearGradient>
-    <linearGradient id="river" x1="12" y1="92" x2="118" y2="48" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.28"/>
-      <stop offset="100%" stop-color="#60A5FA" stop-opacity="0.48"/>
-    </linearGradient>
-    <linearGradient id="north" x1="64" y1="26" x2="64" y2="64" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#FB7185"/>
-      <stop offset="100%" stop-color="#E11D48"/>
-    </linearGradient>
-  </defs>
-  <rect x="4" y="4" width="120" height="120" rx="28" fill="url(#bg)"/>
-  <rect x="4.75" y="4.75" width="118.5" height="118.5" rx="27.25" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="1.5"/>
-  <!-- Subtle architectural map grid & Han River curve -->
-  <path d="M10 88 C36 74, 52 94, 78 76 C96 64, 108 52, 120 44" stroke="url(#river)" stroke-width="10" stroke-linecap="round"/>
-  <path d="M24 28 L104 28 M24 100 L104 100 M32 16 L32 112 M96 16 L96 112" stroke="#FFFFFF" stroke-opacity="0.06" stroke-width="1"/>
-  <!-- Outer compass ring -->
-  <circle cx="64" cy="64" r="38" stroke="#FFFFFF" stroke-opacity="0.24" stroke-width="2"/>
-  <circle cx="64" cy="64" r="32" stroke="#FFFFFF" stroke-opacity="0.12" stroke-width="1" stroke-dasharray="3 4"/>
-  <!-- Cardinal ticks -->
-  <path d="M64 22 V28 M64 100 V106 M22 64 H28 M100 64 H106" stroke="#94A3B8" stroke-width="2" stroke-linecap="round"/>
-  <!-- Compass needle (tilted 28 deg for dynamic editorial flair) -->
-  <g transform="rotate(26 64 64)">
-    <polygon points="64,27 74,64 64,60 54,64" fill="url(#north)"/>
-    <polygon points="64,101 74,64 64,68 54,64" fill="#F8FAFC"/>
-    <circle cx="64" cy="64" r="5" fill="#0F172A" stroke="#FFFFFF" stroke-width="2"/>
-  </g>
+  <circle cx="64" cy="64" r="56" stroke="#0071E3" stroke-width="10"/>
+  <polygon points="86,42 71,71 42,86 57,57" fill="#0071E3"/>
+  <circle cx="64" cy="64" r="5" fill="#FFFFFF"/>
 </svg>

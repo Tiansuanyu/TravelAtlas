@@ -54,12 +54,15 @@ class AtlasApp {
   readonly zoomTier = signal<1 | 2 | 3>(1);
   readonly viewportOnly = signal(false);
   readonly sheet = signal<'peek' | 'half' | 'full'>('half');
+  readonly sheetPx = signal<number | null>(null);
+  readonly sheetDragging = signal(false);
   readonly guide = signal('');
   readonly guideOpen = signal(false);
   readonly privateRecords = signal<PrivateIndex>(new Map());
 
   readonly map = viewChild(AtlasMap);
   readonly scroll = viewChild<ElementRef<HTMLElement>>('scroll');
+  readonly panel = viewChild<ElementRef<HTMLElement>>('panel');
   readonly icon = categoryIcon;
   readonly primaryCat = primaryCategory;
   readonly catColor = categoryColor;
@@ -68,6 +71,29 @@ class AtlasApp {
   private readonly guideCache = new Map<string, string>();
   private composing = false;
   private hashInitialized = false;
+  private dragState: {
+    pointerId: number;
+    startY: number;
+    startHeight: number;
+    lastY: number;
+    lastTime: number;
+    velocity: number;
+    moved: boolean;
+  } | null = null;
+  private paneTouch: {
+    startY: number;
+    startHeight: number;
+    lastY: number;
+    lastTime: number;
+    velocity: number;
+    dragging: boolean;
+  } | null = null;
+  private suppressHandleClick = false;
+
+  readonly sheetHeightCss = computed(() => {
+    const px = this.sheetPx();
+    return px !== null ? `${px}px` : null;
+  });
 
   readonly filterState = computed<FilterState>(() => {
     const vp = this.viewportOnly();
@@ -345,7 +371,7 @@ class AtlasApp {
     this.place.set(null);
     this.region.set(null);
     this.viewportOnly.set(false);
-    this.sheet.set('half');
+    this.setSheetPreset('half');
     this.toTop();
     this.syncHash();
   }
@@ -355,7 +381,7 @@ class AtlasApp {
     this.place.set(null);
     this.tab.set('places');
     this.filterOpen.set(false);
-    this.sheet.set('half');
+    this.setSheetPreset('half');
     this.toTop();
     this.syncHash();
   }
@@ -379,7 +405,7 @@ class AtlasApp {
     this.guideOpen.set(false);
     this.filterOpen.set(false);
     this.shareFeedback.set('');
-    this.sheet.set('half');
+    this.setSheetPreset('half');
     this.map()?.focusRegion(r);
     this.toTop();
     this.syncHash();
@@ -408,7 +434,7 @@ class AtlasApp {
     this.saveStatus.set('');
     if (this.region() && this.region()!.properties.id !== p.regionId) this.selectRegion(p.regionId);
     this.place.set(p);
-    this.sheet.set('half');
+    this.setSheetPreset('half');
     this.filterOpen.set(false);
     this.map()?.focusPlace(p);
     this.toTop();
@@ -431,7 +457,143 @@ class AtlasApp {
     this.scroll()?.nativeElement.scrollTo(0, 0);
   }
 
+  private setSheetPreset(preset: 'peek' | 'half' | 'full') {
+    this.sheetPx.set(null);
+    this.sheet.set(preset);
+  }
+
+  private clampSheetHeight(height: number): number {
+    const vh = typeof window !== 'undefined' ? window.innerHeight : 844;
+    const minH = 68;
+    const maxH = Math.max(240, Math.round(vh * 0.88));
+    return Math.round(Math.max(minH, Math.min(maxH, height)));
+  }
+
+  private finishSheetDrag(height: number, velocity: number) {
+    const vh = typeof window !== 'undefined' ? window.innerHeight : 844;
+    this.sheetDragging.set(false);
+    // Brisk flick snaps to full/half/peek; gentle drag parks freely at any height.
+    if (velocity > 0.55) {
+      this.setSheetPreset(height < vh * 0.34 ? 'half' : 'full');
+      return;
+    }
+    if (velocity < -0.55) {
+      this.setSheetPreset(height > vh * 0.62 ? 'half' : 'peek');
+      return;
+    }
+    const clamped = this.clampSheetHeight(height);
+    if (clamped <= 92) {
+      this.setSheetPreset('peek');
+    } else if (clamped >= vh * 0.8) {
+      this.setSheetPreset('full');
+    } else {
+      this.sheetPx.set(clamped);
+      this.sheet.set('half');
+    }
+  }
+
+  onHandlePointerDown(ev: PointerEvent) {
+    if (typeof window === 'undefined' || window.innerWidth > 760 || this.view() !== 'map') return;
+    const el = this.panel()?.nativeElement;
+    if (!el) return;
+    this.suppressHandleClick = false;
+    this.dragState = {
+      pointerId: ev.pointerId,
+      startY: ev.clientY,
+      startHeight: el.getBoundingClientRect().height,
+      lastY: ev.clientY,
+      lastTime: performance.now(),
+      velocity: 0,
+      moved: false,
+    };
+    (ev.currentTarget as HTMLElement | null)?.setPointerCapture?.(ev.pointerId);
+  }
+
+  onHandlePointerMove(ev: PointerEvent) {
+    const drag = this.dragState;
+    if (!drag || drag.pointerId !== ev.pointerId) return;
+    const dy = drag.startY - ev.clientY;
+    if (!drag.moved && Math.abs(dy) < 6) return;
+    if (!drag.moved) {
+      drag.moved = true;
+      this.sheetDragging.set(true);
+    }
+    const now = performance.now();
+    const dt = Math.max(1, now - drag.lastTime);
+    drag.velocity = (drag.lastY - ev.clientY) / dt;
+    drag.lastY = ev.clientY;
+    drag.lastTime = now;
+    this.sheetPx.set(this.clampSheetHeight(drag.startHeight + dy));
+  }
+
+  onHandlePointerUp(ev: PointerEvent) {
+    const drag = this.dragState;
+    if (!drag || drag.pointerId !== ev.pointerId) return;
+    this.dragState = null;
+    if (!drag.moved) return;
+    this.suppressHandleClick = true;
+    const current = this.sheetPx() ?? drag.startHeight;
+    this.finishSheetDrag(current, drag.velocity);
+  }
+
+  onPaneTouchStart(ev: TouchEvent) {
+    if (typeof window === 'undefined' || window.innerWidth > 760 || this.view() !== 'map') return;
+    if (ev.touches.length !== 1) return;
+    const el = this.panel()?.nativeElement;
+    if (!el) return;
+    const y = ev.touches[0].clientY;
+    this.paneTouch = {
+      startY: y,
+      startHeight: el.getBoundingClientRect().height,
+      lastY: y,
+      lastTime: performance.now(),
+      velocity: 0,
+      dragging: false,
+    };
+  }
+
+  onPaneTouchMove(ev: TouchEvent) {
+    const t = this.paneTouch;
+    const scroller = this.scroll()?.nativeElement;
+    if (!t || !scroller || ev.touches.length !== 1) return;
+    const y = ev.touches[0].clientY;
+    const dy = t.startY - y;
+    const vh = window.innerHeight;
+    if (!t.dragging) {
+      if (Math.abs(dy) < 8) return;
+      const atTop = scroller.scrollTop <= 0;
+      const pullingDownFromTop = dy < 0 && atTop;
+      const pullingUpFromCollapsed = dy > 0 && t.startHeight < vh * 0.72 && atTop;
+      if (!pullingDownFromTop && !pullingUpFromCollapsed) {
+        this.paneTouch = null;
+        return;
+      }
+      t.dragging = true;
+      this.sheetDragging.set(true);
+    }
+    if (ev.cancelable) ev.preventDefault();
+    const now = performance.now();
+    const dt = Math.max(1, now - t.lastTime);
+    t.velocity = (t.lastY - y) / dt;
+    t.lastY = y;
+    t.lastTime = now;
+    this.sheetPx.set(this.clampSheetHeight(t.startHeight + dy));
+  }
+
+  onPaneTouchEnd() {
+    const t = this.paneTouch;
+    this.paneTouch = null;
+    if (!t || !t.dragging) return;
+    const current = this.sheetPx() ?? t.startHeight;
+    this.finishSheetDrag(current, t.velocity);
+  }
+
   cycleSheet() {
+    if (this.suppressHandleClick) {
+      this.suppressHandleClick = false;
+      return;
+    }
+    this.sheetPx.set(null);
     this.sheet.update((s) => (s === 'half' ? 'full' : s === 'full' ? 'peek' : 'half'));
   }
 }

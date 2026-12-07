@@ -217,8 +217,8 @@ export class AtlasMap implements AfterViewInit {
     const regionBounds = L.latLngBounds(d.regions.map((f) => latLng(f.properties.center)));
     const desktop = typeof window !== 'undefined' && window.innerWidth > 760;
     // Guarantee the viewport stays completely inside Seoul bounds so no blank borders ever appear.
-    const coverZoom = Math.max(11, map.getBoundsZoom(cityBounds, true));
-    const pad = desktop ? L.point(440, 80) : L.point(80, 65);
+    const coverZoom = desktop ? Math.max(11, map.getBoundsZoom(cityBounds, true)) : 11;
+    const pad = desktop ? L.point(440, 80) : L.point(44, 60);
     const fitRegionsZoom = Math.min(d.city.zoom, map.getBoundsZoom(regionBounds, false, pad));
     const zoom = Math.min(18, Math.max(coverZoom, fitRegionsZoom));
     const center = zoom < d.city.zoom ? regionBounds.getCenter() : latLng(d.city.center);
@@ -282,6 +282,9 @@ export class AtlasMap implements AfterViewInit {
       }
       this.viewport.emit(map.getBounds());
     };
+    map.on('zoomanim', (ev: L.ZoomAnimEvent) => {
+      this.vectorBasemap?.animateTo(ev.center.lng, ev.center.lat, ev.zoom);
+    });
     map.on('move zoom viewreset', syncVector);
     map.on('zoomend moveend', move);
     this.home();
@@ -534,9 +537,10 @@ export class AtlasMap implements AfterViewInit {
     if (!this.active()) return;
     const bounds = L.geoJSON(f).getBounds();
     const desktop = typeof window !== 'undefined' && window.innerWidth > 760;
+    const mobileBottom = typeof window !== 'undefined' ? Math.round(window.innerHeight * 0.45) : 340;
     this.map?.fitBounds(bounds, {
-      paddingTopLeft: desktop ? [430, 84] : [26, 26],
-      paddingBottomRight: [26, 26],
+      paddingTopLeft: desktop ? [430, 84] : [24, 56],
+      paddingBottomRight: desktop ? [26, 26] : [24, mobileBottom],
       maxZoom: 15,
       animate: false,
     });
@@ -546,8 +550,12 @@ export class AtlasMap implements AfterViewInit {
     if (!this.active() || !this.map) return;
     const target = latLng(p.coordinates);
     this.map.setView(target, 16, { animate: false });
-    if (typeof window !== 'undefined' && window.innerWidth > 760) {
-      this.map.panBy([-190, 0], { animate: false });
+    if (typeof window !== 'undefined') {
+      if (window.innerWidth > 760) {
+        this.map.panBy([-190, 0], { animate: false });
+      } else {
+        this.map.panBy([0, Math.round(window.innerHeight * 0.25)], { animate: false });
+      }
     }
   }
 }
