@@ -1,4 +1,3 @@
-import { Clipboard, ClipboardModule } from '@angular/cdk/clipboard';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -33,17 +32,31 @@ import { PlaceDetail } from './components/place-detail';
 import { PrivatePanel } from './components/private-panel';
 import { FilterState, selectListPlaces, selectMapPlaces } from './logic/filter';
 import { PrivateIndex, PrivateRecord, createPrivateStore } from './logic/private-store';
-import { UrlState, parseHash, shareUrl, toHash } from './logic/url-state';
+import { UrlState, parseHash, toHash } from './logic/url-state';
+
+const THEME_STORAGE_KEY = 'travelatlas:theme';
+
+function readInitialDarkMode(): boolean {
+  try {
+    const saved = localStorage.getItem(THEME_STORAGE_KEY);
+    if (saved === 'dark') return true;
+    if (saved === 'light') return false;
+  } catch {
+    // Ignore storage access failures in private browsing.
+  }
+  return typeof window !== 'undefined' && typeof window.matchMedia === 'function'
+    ? window.matchMedia('(prefers-color-scheme: dark)').matches
+    : false;
+}
 
 @Component({
   selector: 'atlas-app',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [AtlasMap, MarkdownPipe, ClipboardModule, PlaceDetail, PrivatePanel, EventList, CatIcon],
+  imports: [AtlasMap, MarkdownPipe, PlaceDetail, PrivatePanel, EventList, CatIcon],
   templateUrl: './atlas.html',
 })
 class AtlasApp {
-  private readonly clipboard = inject(Clipboard);
   private readonly destroy = inject(DestroyRef);
   private readonly zone = inject(NgZone);
   readonly store = createPrivateStore();
@@ -61,7 +74,7 @@ class AtlasApp {
   readonly privateFilter = signal<'all' | 'want' | 'visited' | 'starred'>('all');
   readonly openNow = signal(false);
   readonly filterOpen = signal(false);
-  readonly shareFeedback = signal('');
+  readonly darkMode = signal(readInitialDarkMode());
   readonly saveStatus = signal('');
   readonly bounds = signal<LatLngBounds | null>(null);
   readonly zoomTier = signal<1 | 2 | 3>(1);
@@ -171,6 +184,13 @@ class AtlasApp {
   );
 
   constructor() {
+    effect(() => {
+      const dark = this.darkMode();
+      if (typeof document !== 'undefined') {
+        document.documentElement.dataset['theme'] = dark ? 'dark' : 'light';
+        document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#11151b' : '#ffffff');
+      }
+    });
     const onHashChange = () => {
       const d = this.data();
       if (d) this.applyUrlState(d, parseHash(location.hash), true);
@@ -344,20 +364,14 @@ class AtlasApp {
     if (state.query || state.category) this.tab.set('places');
   }
 
-  async shareCurrent(p?: AtlasPlace) {
-    const state = this.currentUrlState();
-    const url = shareUrl(location.href, state);
-    const title = p ? `${p.name} · TravelAtlas` : 'TravelAtlas';
+  toggleTheme() {
+    const next = !this.darkMode();
+    this.darkMode.set(next);
     try {
-      if (typeof navigator !== 'undefined' && typeof navigator.share === 'function') {
-        await navigator.share({ title, url });
-        return;
-      }
+      localStorage.setItem(THEME_STORAGE_KEY, next ? 'dark' : 'light');
     } catch {
-      // Fall back to clipboard if user cancels or share fails.
+      // Ignore storage quota or private mode errors.
     }
-    const ok = this.clipboard.copy(url);
-    this.shareFeedback.set(ok ? '链接已复制' : '请从地址栏复制链接');
   }
 
   changeView(view: 'map' | 'list') {
@@ -387,7 +401,6 @@ class AtlasApp {
       this.viewportOnly.set(false);
       this.guideOpen.set(false);
       this.filterOpen.set(false);
-      this.shareFeedback.set('');
       this.setSheetPreset('half');
       this.toTop();
       this.syncHash();
@@ -406,7 +419,6 @@ class AtlasApp {
     this.viewportOnly.set(false);
     this.guideOpen.set(false);
     this.filterOpen.set(false);
-    this.shareFeedback.set('');
     this.sheet.set('half');
     this.map()?.home();
     this.toTop();
@@ -483,7 +495,6 @@ class AtlasApp {
     this.tab.set('places');
     this.guideOpen.set(false);
     this.filterOpen.set(false);
-    this.shareFeedback.set('');
     this.setSheetPreset('half');
     this.map()?.focusRegion(r);
     this.toTop();
@@ -509,7 +520,6 @@ class AtlasApp {
   }
 
   selectPlace(p: AtlasPlace) {
-    this.shareFeedback.set('');
     this.saveStatus.set('');
     if (this.region() && this.region()!.properties.id !== p.regionId) this.selectRegion(p.regionId);
     this.place.set(p);

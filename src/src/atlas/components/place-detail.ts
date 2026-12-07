@@ -25,9 +25,6 @@ const VERIFICATION_LABELS: Record<string, string> = {
     <article class="details">
       <div class="detail-top-bar">
         <h1>{{ p.name }}</h1>
-        <button type="button" class="mini-action" (click)="share.emit(p)">
-          <i aria-hidden="true" class="pi pi-share-alt"></i> 分享
-        </button>
       </div>
       <p class="subtitle" lang="ko">{{ p.nameKo }}</p>
       <p class="detail-meta">
@@ -149,7 +146,7 @@ const VERIFICATION_LABELS: Record<string, string> = {
           <i aria-hidden="true" class="pi pi-copy"></i> 复制韩文地址
         </button>
       </div>
-      <span class="copy-feedback" role="status">{{ copyFeedback() || shareFeedback() }}</span>
+      <span class="copy-feedback" role="status">{{ copyFeedback() }}</span>
 
       <div class="map-links">
         <a class="naver primary-link" [href]="kakao(p)" rel="noopener" target="_blank">
@@ -209,10 +206,8 @@ export class PlaceDetail {
   readonly catalog = input.required<Catalog>();
   readonly regionName = input.required<string>();
   readonly record = input<PrivateRecord | undefined>(undefined);
-  readonly shareFeedback = input('');
   readonly saveStatus = input('');
 
-  readonly share = output<AtlasPlace>();
   readonly recordChange = output<Omit<PrivateRecord, 'updatedAt'>>();
   readonly recordRemove = output<string>();
 

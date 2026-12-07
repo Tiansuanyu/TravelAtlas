@@ -6,13 +6,18 @@ test.beforeEach(async ({ page }) => {
   await page.route('https://tiles.openfreemap.org/**', (r) => r.abort());
 });
 
-test('hash deep-link restores place on reload and share copies link', async ({ page }) => {
+test('hash deep-link restores place on reload and dark mode toggles cleanly', async ({ page }) => {
   await page.goto('./#/p/gyeongbokgung');
   await expect(page.locator('.details h1')).toHaveText('景福宫');
   await page.reload();
   await expect(page.locator('.details h1')).toHaveText('景福宫');
-  await page.getByRole('button', { name: '分享', exact: true }).click();
-  await expect(page.locator('.copy-feedback')).toContainText(/已复制|复制/);
+  await expect(page.getByRole('button', { name: '分享' })).toHaveCount(0);
+  await page.getByRole('button', { name: '切换暗夜模式' }).click();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+  await page.reload();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+  await page.getByRole('button', { name: '切换浅色模式' }).click();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
 });
 
 test('practical info renders verified transit and hours on place detail', async ({ page }) => {

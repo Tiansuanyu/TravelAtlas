@@ -15,6 +15,15 @@
     <i aria-hidden="true" class="pi pi-calendar"></i>{{ tripDate(d.city.tripStart) }} — {{ tripDate(d.city.tripEnd) }}
   </div>
   }
+  <button
+    type="button"
+    class="theme-btn"
+    [attr.aria-label]="darkMode()?'切换浅色模式':'切换暗夜模式'"
+    [title]="darkMode()?'切换浅色模式':'切换暗夜模式'"
+    [attr.aria-pressed]="darkMode()"
+    (click)="toggleTheme()">
+    <i aria-hidden="true" class="pi" [class.pi-sun]="darkMode()" [class.pi-moon]="!darkMode()"></i>
+  </button>
   <button class="info-btn" aria-label="指南信息与署名" title="指南信息与署名" (click)="info.showModal()">
     <i aria-hidden="true" class="pi pi-info-circle"></i>
   </button>
@@ -56,9 +65,7 @@
         [catalog]="d"
         [regionName]="regionName(p.regionId)"
         [record]="privateRecords().get(p.id)"
-        [shareFeedback]="shareFeedback()"
         [saveStatus]="saveStatus()"
-        (share)="shareCurrent($event)"
         (recordChange)="onRecordChange($event)"
         (recordRemove)="onRecordRemove($event)" />
       } @else { @if(region();as f){
@@ -70,9 +77,6 @@
             <button class="hero-back" (click)="back()">
               <i aria-hidden="true" class="pi pi-angle-left"></i> 全部探索区域
             </button>
-            <button type="button" class="hero-share" (click)="shareCurrent()">
-              <i aria-hidden="true" class="pi pi-share-alt"></i> 分享
-            </button>
           </div>
           <div class="region-hero-copy">
             <h1>{{ f.properties.name }}</h1>
@@ -80,9 +84,6 @@
           </div>
         </div>
         <p class="lead">{{ f.properties.summary }}</p>
-        @if(shareFeedback()){
-        <span class="copy-feedback" role="status">{{ shareFeedback() }}</span>
-        }
         <div class="region-actions-row">
           <button class="guide-toggle" [attr.aria-expanded]="guideOpen()" (click)="guideOpen.set(!guideOpen())">
             <i aria-hidden="true" class="pi pi-book"></i> 区域攻略
@@ -227,6 +228,7 @@
       [regionId]="region()?.properties?.id ?? null"
       [placeId]="place()?.id ?? null"
       [filtering]="isFiltering()"
+      [dark]="darkMode()"
       (tierChange)="onTierChange($event)"
       (regionPick)="selectRegion($event)"
       (placePick)="selectPlace($event)"

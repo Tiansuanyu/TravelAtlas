@@ -25,7 +25,7 @@ import {
   isAccentCategory,
   primaryCategory,
 } from './catalog';
-import { MONOCLE_PALETTE, VectorBasemapController } from './vector-basemap';
+import { MONOCLE_DARK_PALETTE, MONOCLE_PALETTE, VectorBasemapController } from './vector-basemap';
 
 export function latLng([longitude, latitude]: Coordinates): L.LatLngTuple {
   return [latitude, longitude];
@@ -36,17 +36,21 @@ export interface BackdropData {
   context: Catalog['context'] | null;
 }
 
-const contextStyles: Record<string, L.PathOptions> = {
-  forest: { fillColor: MONOCLE_PALETTE.wood },
-  park: { fillColor: MONOCLE_PALETTE.park },
-  water: { fillColor: MONOCLE_PALETTE.water },
-  street: { color: MONOCLE_PALETTE.minorInner, weight: 0.9, opacity: 0.78 },
-  primary: { color: MONOCLE_PALETTE.majorInner, weight: 2, opacity: 0.94 },
-  highway: { color: MONOCLE_PALETTE.highwayInner, weight: 2, opacity: 0.92 },
-  rail: { color: MONOCLE_PALETTE.rail, weight: 1, dashArray: '4 4', opacity: 0.65 },
-};
+function makeContextStyles(dark: boolean): Record<string, L.PathOptions> {
+  const p = dark ? MONOCLE_DARK_PALETTE : MONOCLE_PALETTE;
+  return {
+    forest: { fillColor: p.wood },
+    park: { fillColor: p.park },
+    water: { fillColor: p.water },
+    street: { color: p.minorInner, weight: 0.9, opacity: 0.78 },
+    primary: { color: p.majorInner, weight: 2, opacity: 0.94 },
+    highway: { color: p.highwayInner, weight: 2, opacity: 0.92 },
+    rail: { color: p.rail, weight: 1, dashArray: '4 4', opacity: 0.65 },
+  };
+}
 
-const districtTones = ['#f8f9fb', '#eef2f6', '#f4f6f2', '#f1f3f8'];
+const lightDistrictTones = ['#f8f9fb', '#eef2f6', '#f4f6f2', '#f1f3f8'];
+const darkDistrictTones = ['#181e27', '#141922', '#171f24', '#1a202b'];
 
 // Concise overview pin labels & well-spaced anchors so pills never collide on desktop or phone.
 const overviewPinConfig: Record<string, { label: string; coordinates?: Coordinates }> = {
@@ -147,6 +151,7 @@ export class AtlasMap implements AfterViewInit {
   readonly placeId = input<string | null>(null);
   readonly filtering = input(false);
   readonly active = input(true);
+  readonly dark = input(false);
 
   readonly regionPick = output<string>();
   readonly placePick = output<AtlasPlace>();
@@ -199,7 +204,9 @@ export class AtlasMap implements AfterViewInit {
   constructor() {
     effect(() => {
       if (!this.ready()) return;
-      this.renderBackdrop(this.data(), this.backdrop());
+      const isDark = this.dark();
+      this.zone.runOutsideAngular(() => this.vectorBasemap?.setTheme(isDark));
+      this.renderBackdrop(this.data(), this.backdrop(), isDark);
     });
     effect(() => {
       if (!this.ready()) return;
@@ -299,6 +306,7 @@ export class AtlasMap implements AfterViewInit {
         onReady: (ok) => this.zone.run(() => this.vectorReady.set(ok)),
         onError: (err) => this.zone.run(() => this.tileError.set(err)),
       });
+      this.vectorBasemap.setTheme(this.dark());
 
       const canvasEl = this.canvas().nativeElement;
       const syncVector = () => {
@@ -350,13 +358,15 @@ export class AtlasMap implements AfterViewInit {
     });
   }
 
-  private renderBackdrop(data: Catalog, loaded: BackdropData | null) {
+  private renderBackdrop(data: Catalog, loaded: BackdropData | null, dark: boolean) {
     this.backdropLayer.clearLayers();
     this.stationsLayer.clearLayers();
     this.districtsLayer.clearLayers();
     this.labelsLayer.clearLayers();
 
     const canHover = supportsHover();
+    const contextStyles = makeContextStyles(dark);
+    const districtTones = dark ? darkDistrictTones : lightDistrictTones;
     const context = loaded?.context ?? data.context ?? null;
     if (context) {
       const shapes: Feature<Geometry, { kind: string; name: string }>[] = [];
@@ -365,8 +375,8 @@ export class AtlasMap implements AfterViewInit {
         if (feature.geometry.type === 'Point' && kind === 'station') {
           const point = L.circleMarker(L.latLng(feature.geometry.coordinates[1], feature.geometry.coordinates[0]), {
             radius: 3,
-            color: '#64748b',
-            fillColor: '#ffffff',
+            color: dark ? '#94a3b8' : '#64748b',
+            fillColor: dark ? '#161b22' : '#ffffff',
             fillOpacity: 1,
             weight: 1.5,
           });
@@ -400,7 +410,7 @@ export class AtlasMap implements AfterViewInit {
             fill: true,
             fillColor: districtTones[idx % districtTones.length],
             fillOpacity: 0.85,
-            color: '#cad3df',
+            color: dark ? '#2a3444' : '#cad3df',
             weight: 1.15,
             opacity: 0.95,
           },

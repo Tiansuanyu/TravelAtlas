@@ -18,6 +18,28 @@ export const MONOCLE_PALETTE = {
   placeLabel: '#5b677a',
   roadMajorLabel: '#566275',
   roadMinorLabel: '#768294',
+  halo: 'rgba(255, 255, 255, 0.92)',
+};
+
+export const MONOCLE_DARK_PALETTE = {
+  land: '#161b22',
+  water: '#102942',
+  park: '#182b24',
+  wood: '#162620',
+  buildingFill: '#1f2733',
+  buildingOutline: '#293342',
+  highwayInner: '#4e4129',
+  highwayCasing: '#302718',
+  majorInner: '#2b3544',
+  majorCasing: '#1b222c',
+  minorInner: '#222b37',
+  minorCasing: '#181f29',
+  rail: '#384457',
+  waterLabel: '#60a5fa',
+  placeLabel: '#cbd5e1',
+  roadMajorLabel: '#cbd5e1',
+  roadMinorLabel: '#94a3b8',
+  halo: 'rgba(17, 21, 27, 0.92)',
 };
 
 interface TileJsonSpec {
@@ -27,13 +49,14 @@ interface TileJsonSpec {
   bounds?: [number, number, number, number];
 }
 
-export function createMonocleStyle(tileJson: TileJsonSpec): StyleSpecification {
+export function createMonocleStyle(tileJson: TileJsonSpec, dark = false): StyleSpecification {
+  const palette = dark ? MONOCLE_DARK_PALETTE : MONOCLE_PALETTE;
   const koOrLocal: unknown[] = ['coalesce', ['get', 'name:ko'], ['get', 'name']];
   const zhOrKo: unknown[] = ['coalesce', ['get', 'name:zh'], ['get', 'name:ko'], ['get', 'name']];
 
   return {
     version: 8,
-    name: 'TravelAtlas Monocle',
+    name: dark ? 'TravelAtlas Monocle Dark' : 'TravelAtlas Monocle',
     glyphs: 'https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf',
     sources: {
       openmaptiles: {
@@ -48,7 +71,7 @@ export function createMonocleStyle(tileJson: TileJsonSpec): StyleSpecification {
       {
         id: 'background',
         type: 'background',
-        paint: { 'background-color': MONOCLE_PALETTE.land },
+        paint: { 'background-color': palette.land },
       },
       {
         id: 'park',
@@ -56,7 +79,7 @@ export function createMonocleStyle(tileJson: TileJsonSpec): StyleSpecification {
         source: 'openmaptiles',
         'source-layer': 'park',
         filter: ['match', ['geometry-type'], ['MultiPolygon', 'Polygon'], true, false],
-        paint: { 'fill-color': MONOCLE_PALETTE.park },
+        paint: { 'fill-color': palette.park },
       },
       {
         id: 'landcover_wood',
@@ -70,7 +93,7 @@ export function createMonocleStyle(tileJson: TileJsonSpec): StyleSpecification {
           ['match', ['get', 'class'], ['wood', 'grass'], true, false],
         ],
         paint: {
-          'fill-color': MONOCLE_PALETTE.wood,
+          'fill-color': palette.wood,
           'fill-opacity': ['interpolate', ['linear'], ['zoom'], 10, 0.4, 13, 0.85],
         },
       },
@@ -84,7 +107,7 @@ export function createMonocleStyle(tileJson: TileJsonSpec): StyleSpecification {
           ['match', ['geometry-type'], ['MultiPolygon', 'Polygon'], true, false],
           ['!=', ['get', 'brunnel'], 'tunnel'],
         ],
-        paint: { 'fill-color': MONOCLE_PALETTE.water, 'fill-antialias': true },
+        paint: { 'fill-color': palette.water, 'fill-antialias': true },
       },
       {
         id: 'waterway',
@@ -93,7 +116,7 @@ export function createMonocleStyle(tileJson: TileJsonSpec): StyleSpecification {
         'source-layer': 'waterway',
         filter: ['match', ['geometry-type'], ['LineString', 'MultiLineString'], true, false],
         paint: {
-          'line-color': MONOCLE_PALETTE.water,
+          'line-color': palette.water,
           'line-width': ['interpolate', ['linear'], ['zoom'], 11, 1.2, 15, 3.2],
         },
       },
@@ -104,8 +127,8 @@ export function createMonocleStyle(tileJson: TileJsonSpec): StyleSpecification {
         'source-layer': 'building',
         minzoom: 13.2,
         paint: {
-          'fill-color': MONOCLE_PALETTE.buildingFill,
-          'fill-outline-color': MONOCLE_PALETTE.buildingOutline,
+          'fill-color': palette.buildingFill,
+          'fill-outline-color': palette.buildingOutline,
           'fill-opacity': ['interpolate', ['linear'], ['zoom'], 13.2, 0, 14.5, 0.88],
           'fill-antialias': true,
         },
@@ -118,7 +141,7 @@ export function createMonocleStyle(tileJson: TileJsonSpec): StyleSpecification {
         minzoom: 11.5,
         filter: ['all', ['==', ['get', 'class'], 'rail'], ['!=', ['get', 'brunnel'], 'tunnel']],
         paint: {
-          'line-color': MONOCLE_PALETTE.rail,
+          'line-color': palette.rail,
           'line-width': ['interpolate', ['linear'], ['zoom'], 12, 1, 16, 2],
           'line-dasharray': [4, 4],
           'line-opacity': 0.72,
@@ -138,7 +161,7 @@ export function createMonocleStyle(tileJson: TileJsonSpec): StyleSpecification {
         ],
         layout: { 'line-cap': 'round', 'line-join': 'round' },
         paint: {
-          'line-color': MONOCLE_PALETTE.minorCasing,
+          'line-color': palette.minorCasing,
           'line-opacity': ['interpolate', ['linear'], ['zoom'], 13, 0, 14.2, 0.88],
           'line-width': ['interpolate', ['exponential', 1.5], ['zoom'], 13, 2, 17, 10],
         },
@@ -157,7 +180,7 @@ export function createMonocleStyle(tileJson: TileJsonSpec): StyleSpecification {
         ],
         layout: { 'line-cap': 'round', 'line-join': 'round' },
         paint: {
-          'line-color': MONOCLE_PALETTE.minorInner,
+          'line-color': palette.minorInner,
           'line-opacity': ['interpolate', ['linear'], ['zoom'], 13, 0, 14.2, 0.96],
           'line-width': ['interpolate', ['exponential', 1.5], ['zoom'], 13, 1.1, 17, 8],
         },
@@ -176,7 +199,7 @@ export function createMonocleStyle(tileJson: TileJsonSpec): StyleSpecification {
         ],
         layout: { 'line-cap': 'round', 'line-join': 'round' },
         paint: {
-          'line-color': MONOCLE_PALETTE.majorCasing,
+          'line-color': palette.majorCasing,
           'line-width': ['interpolate', ['exponential', 1.4], ['zoom'], 11, 2.8, 16, 15],
         },
       },
@@ -194,7 +217,7 @@ export function createMonocleStyle(tileJson: TileJsonSpec): StyleSpecification {
         ],
         layout: { 'line-cap': 'round', 'line-join': 'round' },
         paint: {
-          'line-color': MONOCLE_PALETTE.majorInner,
+          'line-color': palette.majorInner,
           'line-width': ['interpolate', ['exponential', 1.4], ['zoom'], 11, 1.8, 16, 12.6],
         },
       },
@@ -212,7 +235,7 @@ export function createMonocleStyle(tileJson: TileJsonSpec): StyleSpecification {
         ],
         layout: { 'line-cap': 'round', 'line-join': 'round' },
         paint: {
-          'line-color': MONOCLE_PALETTE.highwayCasing,
+          'line-color': palette.highwayCasing,
           'line-width': ['interpolate', ['exponential', 1.4], ['zoom'], 10, 3, 16, 17],
         },
       },
@@ -230,7 +253,7 @@ export function createMonocleStyle(tileJson: TileJsonSpec): StyleSpecification {
         ],
         layout: { 'line-cap': 'round', 'line-join': 'round' },
         paint: {
-          'line-color': MONOCLE_PALETTE.highwayInner,
+          'line-color': palette.highwayInner,
           'line-width': ['interpolate', ['exponential', 1.4], ['zoom'], 10, 2, 16, 14.5],
         },
       },
@@ -250,8 +273,8 @@ export function createMonocleStyle(tileJson: TileJsonSpec): StyleSpecification {
           'text-letter-spacing': 0.14,
         },
         paint: {
-          'text-color': MONOCLE_PALETTE.waterLabel,
-          'text-halo-color': 'rgba(255, 255, 255, 0.85)',
+          'text-color': palette.waterLabel,
+          'text-halo-color': palette.halo,
           'text-halo-width': 1.4,
         },
       },
@@ -272,8 +295,8 @@ export function createMonocleStyle(tileJson: TileJsonSpec): StyleSpecification {
           'text-max-width': 8,
         },
         paint: {
-          'text-color': MONOCLE_PALETTE.placeLabel,
-          'text-halo-color': 'rgba(255, 255, 255, 0.92)',
+          'text-color': palette.placeLabel,
+          'text-halo-color': palette.halo,
           'text-halo-width': 1.6,
         },
       },
@@ -298,8 +321,8 @@ export function createMonocleStyle(tileJson: TileJsonSpec): StyleSpecification {
           'text-padding': 14,
         },
         paint: {
-          'text-color': MONOCLE_PALETTE.roadMajorLabel,
-          'text-halo-color': 'rgba(255, 255, 255, 0.94)',
+          'text-color': palette.roadMajorLabel,
+          'text-halo-color': palette.halo,
           'text-halo-width': 1.6,
         },
       },
@@ -324,8 +347,8 @@ export function createMonocleStyle(tileJson: TileJsonSpec): StyleSpecification {
           'text-padding': 18,
         },
         paint: {
-          'text-color': MONOCLE_PALETTE.roadMinorLabel,
-          'text-halo-color': 'rgba(255, 255, 255, 0.94)',
+          'text-color': palette.roadMinorLabel,
+          'text-halo-color': palette.halo,
           'text-halo-width': 1.5,
         },
       },
@@ -344,6 +367,8 @@ export class VectorBasemapController {
   private destroyed = false;
   private hasLoadedTiles = false;
   private failed = false;
+  private dark = false;
+  private tileJson: TileJsonSpec | null = null;
   private pendingView: { lng: number; lat: number; zoom: number } | null = null;
 
   constructor(
@@ -351,6 +376,14 @@ export class VectorBasemapController {
     private readonly sourceUrl: string,
     private readonly callbacks: VectorBasemapCallbacks,
   ) {}
+
+  setTheme(dark: boolean) {
+    if (this.dark === dark) return;
+    this.dark = dark;
+    if (this.map && this.tileJson) {
+      this.map.setStyle(createMonocleStyle(this.tileJson, dark));
+    }
+  }
 
   ensure(lng: number, lat: number, leafletZoom: number) {
     this.pendingView = { lng, lat, zoom: Math.max(0, leafletZoom - 1) };
@@ -373,6 +406,7 @@ export class VectorBasemapController {
           throw new Error('Vector TileJSON missing tiles array');
         }
         if (this.destroyed) return;
+        this.tileJson = tileJson as TileJsonSpec;
 
         const mod = await import('maplibre-gl');
         if (this.destroyed) return;
@@ -380,7 +414,7 @@ export class VectorBasemapController {
         const initial = this.pendingView ?? { lng, lat, zoom: Math.max(0, leafletZoom - 1) };
         const glMap = new mod.Map({
           container: this.container,
-          style: createMonocleStyle(tileJson as TileJsonSpec),
+          style: createMonocleStyle(this.tileJson, this.dark),
           center: [initial.lng, initial.lat],
           zoom: initial.zoom,
           interactive: false,
