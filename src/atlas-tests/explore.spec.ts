@@ -14,11 +14,11 @@ test('subpath, refresh, local assets and photo credits', async ({ page, request 
     if (m.type() === 'error') errors.push(m.text());
   });
   await page.goto('./');
-  await expect(page.locator('.region-card')).toHaveCount(4);
-  await expect(page.locator('.region-pin')).toHaveCount(4);
+  await expect(page.locator('.region-card')).toHaveCount(6);
+  await expect(page.locator('.region-pin')).toHaveCount(6);
   await expect(page.locator('.leaflet-control-attribution')).toContainText('OpenStreetMap');
   await page.reload();
-  await expect(page.locator('.region-card')).toHaveCount(4);
+  await expect(page.locator('.region-card')).toHaveCount(6);
   await expect
     .poll(() =>
       page
@@ -39,9 +39,9 @@ test('subpath, refresh, local assets and photo credits', async ({ page, request 
 
 test('region marker, guide, clustering, selection from the map and list', async ({ page }) => {
   await page.goto('./');
-  await page.locator('.pin-title').filter({ hasText: '光化门与钟路' }).click();
-  await expect(page.locator('.region-detail h1')).toHaveText('光化门与钟路');
-  await expect(page.locator('.place-row')).toHaveCount(4);
+  await page.locator('.pin-title').filter({ hasText: '明洞·乙支路与光化门' }).click();
+  await expect(page.locator('.region-detail h1')).toHaveText('明洞·乙支路与光化门');
+  await expect(page.locator('.place-row')).toHaveCount(18);
   await page.getByRole('button', { name: '区域攻略', exact: true }).click();
   await expect(page.locator('.markdown')).toContainText('世宗大王');
   await expect(page.locator('.map-caption')).not.toContainText('城市全览');
@@ -49,7 +49,7 @@ test('region marker, guide, clustering, selection from the map and list', async 
   while ((await page.locator('.map-caption').innerText()) === '街区探索')
     await page.getByRole('button', { name: '缩小地图' }).click();
   await expect(page.locator('.custom-cluster').first()).toBeAttached();
-  await page.locator('.place-row').filter({ hasText: '景福宫' }).click();
+  await page.locator('.place-row').filter({ hasText: '경복궁' }).click();
   await expect(page.locator('.details h1')).toHaveText('景福宫');
   await expect(page.locator('.map-caption')).toHaveText('街区探索');
   await expect(page.locator('.details .source')).toHaveCount(2);
@@ -95,7 +95,7 @@ test('guide retry after a failed catalog request', async ({ page }) => {
   await page.goto('./');
   await expect(page.getByText('攻略数据加载失败')).toBeVisible();
   await page.getByRole('button', { name: '重新加载' }).click();
-  await expect(page.locator('.region-pin')).toHaveCount(4);
+  await expect(page.locator('.region-pin')).toHaveCount(6);
 });
 
 test('phone sheet states, touch selection and small keyboard viewport', async ({ page, isMobile }) => {
@@ -118,7 +118,7 @@ test('phone sheet states, touch selection and small keyboard viewport', async ({
 test('Android touch pan and pinch change viewport and zoom tier', async ({ page, context }, info) => {
   test.skip(info.project.name !== 'android', 'Chromium CDP touch injection');
   await page.goto('./');
-  await expect(page.locator('.region-pin')).toHaveCount(4);
+  await expect(page.locator('.region-pin')).toHaveCount(6);
   const map = page.locator('#map'),
     bbox = (await map.boundingBox())!;
   const x = Math.round(bbox.x + bbox.width / 2),
@@ -170,18 +170,19 @@ test('toggle independent layers and recompute the list after panning', async ({ 
   await page.getByRole('button', { name: '图层', exact: true }).click();
   await page.getByLabel('行政区边界').uncheck();
   await expect(page.locator('.district-label')).toHaveCount(0);
-  await expect(page.locator('.region-pin')).toHaveCount(4);
+  await expect(page.locator('.region-pin')).toHaveCount(6);
   await page.getByLabel('旅游区域', { exact: true }).uncheck();
   await expect(page.locator('.region-pin')).toHaveCount(0);
   await page.getByLabel('放大时显示在线街道').uncheck();
   await page.getByRole('button', { name: '图层', exact: true }).click();
-  await page.locator('.region-card').filter({ hasText: '光化门与钟路' }).click();
+  await page.locator('.region-card').filter({ hasText: '明洞·乙支路与光化门' }).click();
   await page.getByLabel('仅看当前视野').check();
-  await expect(page.locator('.place-row')).toHaveCount(4);
+  const initialCount = await page.locator('.place-row').count();
+  expect(initialCount).toBeGreaterThan(4);
   const area = (await page.locator('#map').boundingBox())!;
   await page.mouse.move(area.x + area.width * 0.15, area.y + area.height * 0.6);
   await page.mouse.down();
   await page.mouse.move(area.x + area.width * 0.9, area.y + area.height * 0.6, { steps: 12 });
   await page.mouse.up();
-  await expect(page.locator('.place-row')).not.toHaveCount(4);
+  await expect(page.locator('.place-row')).not.toHaveCount(initialCount);
 });

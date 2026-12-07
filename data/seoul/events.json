@@ -1,1 +1,195 @@
-[]
+[
+  {
+    "id": "chanel-holiday-seongsu-2026",
+    "cityId": "seoul",
+    "placeId": "chanel-holiday-seongsu",
+    "regionId": "seongsu",
+    "name": "香奈儿圣水假日快闪店（圣莫里茨雪山主题）",
+    "nameKo": "샤넬 홀리데이 팝업 성수",
+    "nameEn": "CHANEL Holiday Pop-up Seongsu",
+    "coordinates": [
+      127.0552,
+      37.541302
+    ],
+    "sessions": [
+      {
+        "start": "2026-11-21T11:00:00+09:00",
+        "end": "2026-12-31T20:00:00+09:00"
+      }
+    ],
+    "status": "confirmed",
+    "sourceIds": [
+      "xhs-seongsu-chanel-2026",
+      "web-chanel-seongsu-2026"
+    ],
+    "verifiedAt": "2026-12-07",
+    "year": 2026
+  },
+  {
+    "id": "gwanghwamun-market-2026",
+    "cityId": "seoul",
+    "placeId": "gwanghwamun-square",
+    "regionId": "jongno",
+    "name": "2026 光化门圣诞市集（时间静止的圣诞村）",
+    "nameKo": "2026 광화문 마켓",
+    "nameEn": "2026 Gwanghwamun Market",
+    "coordinates": [
+      126.976912,
+      37.572918
+    ],
+    "sessions": [
+      {
+        "start": "2026-12-11T17:30:00+09:00",
+        "end": "2027-01-10T22:00:00+09:00"
+      }
+    ],
+    "status": "confirmed",
+    "sourceIds": [
+      "web-visitkorea-lantern-2026",
+      "xhs-seoul-xmas-5-events-2026"
+    ],
+    "verifiedAt": "2026-12-07",
+    "year": 2026
+  },
+  {
+    "id": "seoul-lantern-festival-2026",
+    "cityId": "seoul",
+    "placeId": "cheonggye-plaza",
+    "regionId": "jongno",
+    "name": "2026 首尔灯笼节（清溪川冬季光影展）",
+    "nameKo": "2026 서울빛초롱축제",
+    "nameEn": "2026 Seoul Lantern Festival",
+    "coordinates": [
+      126.977143,
+      37.569137
+    ],
+    "sessions": [
+      {
+        "start": "2026-12-11T18:00:00+09:00",
+        "end": "2027-01-31T23:00:00+09:00"
+      }
+    ],
+    "status": "confirmed",
+    "sourceIds": [
+      "web-visitkorea-lantern-2026"
+    ],
+    "verifiedAt": "2026-12-07",
+    "year": 2026
+  },
+  {
+    "id": "shinsegae-christmas-2026",
+    "cityId": "seoul",
+    "placeId": "shinsegae-myeongdong",
+    "regionId": "jongno",
+    "name": "2026 新世界百货总店圣诞裸眼 3D 灯光秀",
+    "nameKo": "신세계백화점 본점 크리스마스 미디어파사드",
+    "nameEn": "Shinsegae Square Christmas Media Facade 2026",
+    "coordinates": [
+      126.981269,
+      37.560855
+    ],
+    "sessions": [
+      {
+        "start": "2026-11-06T17:00:00+09:00",
+        "end": "2027-01-31T23:59:00+09:00"
+      }
+    ],
+    "status": "confirmed",
+    "sourceIds": [
+      "web-shinsegae-xmas-2026"
+    ],
+    "verifiedAt": "2026-12-07",
+    "year": 2026
+  },
+  {
+    "id": "bosingak-newyear-2026",
+    "cityId": "seoul",
+    "placeId": "bosingak",
+    "regionId": "jongno",
+    "name": "2026 普信阁除夕跨年敲钟仪式（迎接 2027）",
+    "nameKo": "2026 제야의 종 타종행사",
+    "nameEn": "2026 Bosingak New Year's Eve Bell Ringing",
+    "coordinates": [
+      126.98361,
+      37.569852
+    ],
+    "sessions": [
+      {
+        "start": "2026-12-31T23:00:00+09:00",
+        "end": "2027-01-01T00:20:00+09:00"
+      }
+    ],
+    "status": "confirmed",
+    "sourceIds": [
+      "web-seoul-bosingak-2026"
+    ],
+    "verifiedAt": "2026-12-07",
+    "year": 2026
+  },
+  {
+    "id": "the-hyundai-christmas-2026",
+    "cityId": "seoul",
+    "placeId": "the-hyundai-seoul",
+    "regionId": "gangnam",
+    "name": "2026 汝矣岛现代百货圣诞村（纽约主题 H Village）",
+    "nameKo": "2026 더현대 서울 크리스마스 빌리지",
+    "nameEn": "The Hyundai Seoul Christmas Village 2026",
+    "coordinates": [
+      126.928418,
+      37.525964
+    ],
+    "sessions": [
+      {
+        "start": "2026-11-10T10:30:00+09:00",
+        "end": "2026-12-31T19:30:00+09:00"
+      }
+    ],
+    "exceptions": [
+      {
+        "date": "2026-11-26",
+        "note": "官方公布圣诞村休馆日"
+      },
+      {
+        "date": "2026-12-18",
+        "note": "官方公布圣诞村休馆日"
+      }
+    ],
+    "status": "confirmed",
+    "sourceIds": [
+      "web-hyundai-xmas-2026",
+      "xhs-hyundai-xmas-2026"
+    ],
+    "verifiedAt": "2026-12-07",
+    "year": 2026
+  },
+  {
+    "id": "seoul-light-ddp-2026",
+    "cityId": "seoul",
+    "placeId": "ddp-dongdaemun",
+    "regionId": "anam",
+    "name": "2026 首尔之光 DDP 冬季灯光秀与跨年倒计时",
+    "nameKo": "서울라이트 DDP 2026 겨울 · 새해맞이 카운트다운",
+    "nameEn": "Seoul Light DDP 2026 Winter & NYE Countdown",
+    "coordinates": [
+      127.009899,
+      37.567069
+    ],
+    "sessions": [
+      {
+        "start": "2026-12-17T18:00:00+09:00",
+        "end": "2026-12-31T23:00:00+09:00"
+      },
+      {
+        "start": "2026-12-31T23:00:00+09:00",
+        "end": "2027-01-01T00:30:00+09:00"
+      }
+    ],
+    "status": "confirmed",
+    "sourceIds": [
+      "web-ddp-seoullight-2026",
+      "xhs-ddp-winter-2026"
+    ],
+    "verifiedAt": "2026-12-07",
+    "year": 2026
+  }
+]

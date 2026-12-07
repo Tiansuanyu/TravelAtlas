@@ -63,23 +63,24 @@ test('backdrop failure degrades gracefully without breaking map or places', asyn
   await page.route('**/context.geojson', (route) => route.fulfill({ status: 500, body: 'Error' }));
   await page.route('**/districts.geojson', (route) => route.fulfill({ status: 500, body: 'Error' }));
   await page.goto('./');
-  await expect(page.locator('.region-card')).toHaveCount(4);
-  await expect(page.locator('.region-pin')).toHaveCount(4);
+  await expect(page.locator('.region-card')).toHaveCount(6);
+  await expect(page.locator('.region-pin')).toHaveCount(6);
   await expect(page.getByText('攻略数据加载失败')).toHaveCount(0);
 });
 
-test('events tab displays window filters and empty state without routes', async ({ page }) => {
+test('events tab displays trip window events without routes', async ({ page }) => {
   await page.goto('./');
   await page.getByRole('button', { name: '限时活动' }).click();
   await expect(page.locator('.events-section h2')).toHaveText('限时活动');
   await expect(page.locator('.route-card')).toHaveCount(0);
-  await page.getByRole('button', { name: '今天', exact: true }).click();
-  await expect(page.getByText('当前时间窗口内暂无已核实的限时活动。')).toBeVisible();
+  await expect(page.locator('.event-card')).toHaveCount(7);
+  await page.locator('.event-card .mini-action').first().click();
+  await expect(page.locator('.details')).toBeVisible();
 });
 
 test('overview map locks zoom-out at Seoul bounds', async ({ page }) => {
   await page.goto('./');
-  await expect(page.locator('.region-pin')).toHaveCount(4);
+  await expect(page.locator('.region-pin')).toHaveCount(6);
   const zoomOut = page.getByRole('button', { name: '缩小地图' });
   await expect(zoomOut).toBeDisabled();
   await page.getByRole('button', { name: '放大地图' }).click();

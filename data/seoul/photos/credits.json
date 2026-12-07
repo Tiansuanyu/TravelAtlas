@@ -34,5 +34,23 @@
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
     "changes": "裁切、缩小并转为 WebP。改编图沿用原许可。"
+  },
+  {
+    "regionId": "hannam",
+    "author": "takato marui",
+    "title": "Leeum, Samsung Museum of Art",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Leeum,_Samsung_Museum_of_Art.jpg",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "changes": "缩小并转为 WebP。改编图沿用原许可。"
+  },
+  {
+    "regionId": "gangnam",
+    "author": "sellyourseoul",
+    "title": "Garosu-gil, Sinsa-dong",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Garosu-gil.jpg",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "changes": "缩小并转为 WebP。改编图沿用原许可。"
   }
 ]

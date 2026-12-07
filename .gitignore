@@ -2,3 +2,12 @@
 data/**/private*
 *.backup.json
 travelatlas-backup-*.json
+
+# Local MCP / scraping cookies and temporary collection caches (never commit)
+raw_notes/
+*.cookies*
+cookies.json
+
+# Local environment secrets (API keys, never commit)
+.env
+.env.*

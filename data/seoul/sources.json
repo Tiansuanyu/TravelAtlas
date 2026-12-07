@@ -405,5 +405,1175 @@
       "坐标参考点",
       "门牌"
     ]
+  },
+  {
+    "id": "xhs-seongsu-guide-18",
+    "title": "小红书 · 圣水洞逛街全攻略 18 家店",
+    "url": "https://www.xiaohongshu.com/explore/6b05656d000000002b000f6a",
+    "platform": "小红书",
+    "retrievedAt": "2026-12-07",
+    "supports": [
+      "店铺热度",
+      "逛街贴士",
+      "退税与排队经验"
+    ]
+  },
+  {
+    "id": "xhs-seongsu-guide-15",
+    "title": "小红书 · 圣水洞 15 家必逛店铺与韩文地址",
+    "url": "https://www.xiaohongshu.com/explore/6abbcd47000000001803b2c7",
+    "platform": "小红书",
+    "retrievedAt": "2026-12-07",
+    "supports": [
+      "店铺热度",
+      "营业时段提示",
+      "潮牌清单"
+    ]
+  },
+  {
+    "id": "xhs-seongsu-chanel-2026",
+    "title": "小红书 · 2026 圣水香奈儿假日快闪实探",
+    "url": "https://www.xiaohongshu.com/explore/6b1131ee000000000f02b441",
+    "platform": "小红书",
+    "retrievedAt": "2026-12-07",
+    "supports": [
+      "快闪预约方式",
+      "拍照机位",
+      "现场体验"
+    ]
+  },
+  {
+    "id": "xhs-seoul-dec-popups-2026",
+    "title": "小红书 · 2026 年 12 月首尔快闪活动日历",
+    "url": "https://www.xiaohongshu.com/explore/6b0ff6ce000000002c036cf6",
+    "platform": "小红书",
+    "retrievedAt": "2026-12-07",
+    "supports": [
+      "12月快闪线索",
+      "圣水冬季活动"
+    ]
+  },
+  {
+    "id": "web-chanel-seongsu-2026",
+    "title": "Heypop / FashionN · 2026 香奈儿圣水假日快闪报道",
+    "url": "https://www.fashionn.com/",
+    "platform": "韩国媒体报道",
+    "retrievedAt": "2026-12-07",
+    "supports": [
+      "2026-11-21至2026-12-31展期",
+      "地址与营业时间"
+    ]
+  },
+  {
+    "id": "web-haus-nowhere-seoul",
+    "title": "Design.co.kr · HAUS NOWHERE SEOUL 圣水空间介绍",
+    "url": "https://www.design.co.kr/",
+    "platform": "韩国设计媒体",
+    "retrievedAt": "2026-12-07",
+    "supports": [
+      "地址",
+      "11:00–21:00营业时间",
+      "入驻品牌"
+    ]
+  },
+  {
+    "id": "osm-haus-nowhere-seongsu",
+    "title": "OpenStreetMap · 뚝섬로 433 (HAUS NOWHERE)",
+    "url": "https://www.openstreetmap.org/node/14087103468",
+    "platform": "OpenStreetMap contributors (ODbL 1.0)",
+    "retrievedAt": "2026-12-07",
+    "supports": [
+      "坐标参考点",
+      "门牌"
+    ]
+  },
+  {
+    "id": "osm-olive-young-n-seongsu",
+    "title": "OpenStreetMap · 연무장7길 13",
+    "url": "https://www.openstreetmap.org/way/564869565",
+    "platform": "OpenStreetMap contributors (ODbL 1.0)",
+    "retrievedAt": "2026-12-07",
+    "supports": [
+      "坐标参考点",
+      "建筑位置"
+    ]
+  },
+  {
+    "id": "osm-tamburins-seongsu",
+    "title": "OpenStreetMap · 탬버린즈 성수",
+    "url": "https://www.openstreetmap.org/way/1229858813",
+    "platform": "OpenStreetMap contributors (ODbL 1.0)",
+    "retrievedAt": "2026-12-07",
+    "supports": [
+      "坐标参考点",
+      "店铺名称"
+    ]
+  },
+  {
+    "id": "osm-musinsa-empty-seongsu",
+    "title": "OpenStreetMap · 성수이로 97",
+    "url": "https://www.openstreetmap.org/node/13946958917",
+    "platform": "OpenStreetMap contributors (ODbL 1.0)",
+    "retrievedAt": "2026-12-07",
+    "supports": [
+      "坐标参考点",
+      "门牌"
+    ]
+  },
+  {
+    "id": "osm-matin-kim-seongsu",
+    "title": "OpenStreetMap · 아차산로5길",
+    "url": "https://www.openstreetmap.org/way/381409405",
+    "platform": "OpenStreetMap contributors (ODbL 1.0)",
+    "retrievedAt": "2026-12-07",
+    "supports": [
+      "街巷坐标参考点"
+    ]
+  },
+  {
+    "id": "osm-marithe-seongsu",
+    "title": "OpenStreetMap · 연무장길 20",
+    "url": "https://www.openstreetmap.org/way/1258198272",
+    "platform": "OpenStreetMap contributors (ODbL 1.0)",
+    "retrievedAt": "2026-12-07",
+    "supports": [
+      "坐标参考点",
+      "门牌"
+    ]
+  },
+  {
+    "id": "osm-stand-oil-seongsu",
+    "title": "OpenStreetMap · 연무장11길",
+    "url": "https://www.openstreetmap.org/way/381469911",
+    "platform": "OpenStreetMap contributors (ODbL 1.0)",
+    "retrievedAt": "2026-12-07",
+    "supports": [
+      "街巷坐标参考点"
+    ]
+  },
+  {
+    "id": "osm-rockfish-seongsu",
+    "title": "OpenStreetMap · 연무장길",
+    "url": "https://www.openstreetmap.org/way/235572756",
+    "platform": "OpenStreetMap contributors (ODbL 1.0)",
+    "retrievedAt": "2026-12-07",
+    "supports": [
+      "街巷坐标参考点"
+    ]
+  },
+  {
+    "id": "osm-satur-seongsu",
+    "title": "OpenStreetMap · 서울숲길",
+    "url": "https://www.openstreetmap.org/way/37401423",
+    "platform": "OpenStreetMap contributors (ODbL 1.0)",
+    "retrievedAt": "2026-12-07",
+    "supports": [
+      "街巷坐标参考点"
+    ]
+  },
+  {
+    "id": "osm-emis-seongsu",
+    "title": "OpenStreetMap · 연무장길 29 附近建筑",
+    "url": "https://www.openstreetmap.org/way/583438419",
+    "platform": "OpenStreetMap contributors (ODbL 1.0)",
+    "retrievedAt": "2026-12-07",
+    "supports": [
+      "坐标参考点"
+    ]
+  },
+  {
+    "id": "osm-point-of-view-seongsu",
+    "title": "OpenStreetMap · Point Of View",
+    "url": "https://www.openstreetmap.org/node/13673804401",
+    "platform": "OpenStreetMap contributors (ODbL 1.0)",
+    "retrievedAt": "2026-12-07",
+    "supports": [
+      "坐标参考点",
+      "营业时间"
+    ]
+  },
+  {
+    "id": "osm-kwangya-seoul",
+    "title": "OpenStreetMap · 왕십리로 83-21 (Acro Seoul Forest)",
+    "url": "https://www.openstreetmap.org/node/12074412716",
+    "platform": "OpenStreetMap contributors (ODbL 1.0)",
+    "retrievedAt": "2026-12-07",
+    "supports": [
+      "坐标参考点",
+      "门牌"
+    ]
+  },
+  {
+    "id": "osm-dior-seongsu",
+    "title": "OpenStreetMap · 디올 성수",
+    "url": "https://www.openstreetmap.org/way/583441839",
+    "platform": "OpenStreetMap contributors (ODbL 1.0)",
+    "retrievedAt": "2026-12-07",
+    "supports": [
+      "坐标参考点",
+      "地标建筑"
+    ]
+  },
+  {
+    "id": "osm-jayeondo-seongsu",
+    "title": "OpenStreetMap · 자연도소금빵 성수",
+    "url": "https://www.openstreetmap.org/node/11406465686",
+    "platform": "OpenStreetMap contributors (ODbL 1.0)",
+    "retrievedAt": "2026-12-07",
+    "supports": [
+      "坐标参考点"
+    ]
+  },
+  {
+    "id": "osm-beton-seongsu",
+    "title": "OpenStreetMap · 연무장7가길 8",
+    "url": "https://www.openstreetmap.org/way/801821763",
+    "platform": "OpenStreetMap contributors (ODbL 1.0)",
+    "retrievedAt": "2026-12-07",
+    "supports": [
+      "坐标参考点",
+      "建筑位置"
+    ]
+  },
+  {
+    "id": "osm-rafre-fruit-seongsu",
+    "title": "OpenStreetMap · 서울숲2길",
+    "url": "https://www.openstreetmap.org/way/382458493",
+    "platform": "OpenStreetMap contributors (ODbL 1.0)",
+    "retrievedAt": "2026-12-07",
+    "supports": [
+      "街巷坐标参考点"
+    ]
+  },
+  {
+    "id": "osm-somunnan-gamjatang",
+    "title": "OpenStreetMap · 소문난성수감자탕",
+    "url": "https://www.openstreetmap.org/node/5001705821",
+    "platform": "OpenStreetMap contributors (ODbL 1.0)",
+    "retrievedAt": "2026-12-07",
+    "supports": [
+      "坐标参考点",
+      "地址"
+    ]
+  },
+  {
+    "id": "osm-chanel-holiday-seongsu",
+    "title": "OpenStreetMap · 성수이로7가길",
+    "url": "https://www.openstreetmap.org/way/248406290",
+    "platform": "OpenStreetMap contributors (ODbL 1.0)",
+    "retrievedAt": "2026-12-07",
+    "supports": [
+      "街巷坐标参考点"
+    ]
+  },
+  {
+    "id": "xhs-hongdae-shop-guide",
+    "title": "小红书 · 弘大逛街潮牌买手店攻略",
+    "url": "https://www.xiaohongshu.com/explore/6a914df600000000200313bb",
+    "platform": "小红书",
+    "retrievedAt": "2026-12-07",
+    "supports": [
+      "潮牌与买手店清单",
+      "地址线索"
+    ]
+  },
+  {
+    "id": "xhs-hongdae-kpop-guide",
+    "title": "小红书 · 弘大合井 K-pop 追星打卡实探",
+    "url": "https://www.xiaohongshu.com/explore/6a7c3a8f0000000026034f85",
+    "platform": "小红书",
+    "retrievedAt": "2026-12-07",
+    "supports": [
+      "WithMuu",
+      "The SameE",
+      "弘大公演街线索"
+    ]
+  },
+  {
+    "id": "xhs-cafe-layered-yeonnam",
+    "title": "小红书 · Cafe Layered 延南洞探店笔记",
+    "url": "https://www.xiaohongshu.com/explore/6a438b680000000006036cb4",
+    "platform": "小红书",
+    "retrievedAt": "2026-12-07",
+    "supports": [
+      "司康与维也纳咖啡口味评价",
+      "营业时间",
+      "周边咖啡店线索"
+    ]
+  },
+  {
+    "id": "osm-withmuu-hongdae",
+    "title": "OpenStreetMap · 양화로 188 (AK Plaza 弘大)",
+    "url": "https://www.openstreetmap.org/node/6586943205",
+    "platform": "OpenStreetMap contributors (ODbL 1.0)",
+    "retrievedAt": "2026-12-07",
+    "supports": [
+      "坐标参考点",
+      "大楼门牌"
+    ]
+  },
+  {
+    "id": "osm-the-samee-yg",
+    "title": "OpenStreetMap · 희우정로1길 6-3 (The SameE)",
+    "url": "https://www.openstreetmap.org/way/311477614",
+    "platform": "OpenStreetMap contributors (ODbL 1.0)",
+    "retrievedAt": "2026-12-07",
+    "supports": [
+      "坐标参考点",
+      "建筑位置"
+    ]
+  },
+  {
+    "id": "osm-hongdae-busking",
+    "title": "OpenStreetMap · 어울마당로 112 (弘大步行街)",
+    "url": "https://www.openstreetmap.org/way/299767146",
+    "platform": "OpenStreetMap contributors (ODbL 1.0)",
+    "retrievedAt": "2026-12-07",
+    "supports": [
+      "坐标参考点"
+    ]
+  },
+  {
+    "id": "osm-hottracks-hapjeong",
+    "title": "OpenStreetMap · 월드컵로3길 14 (合井教保大楼)",
+    "url": "https://www.openstreetmap.org/node/12074634446",
+    "platform": "OpenStreetMap contributors (ODbL 1.0)",
+    "retrievedAt": "2026-12-07",
+    "supports": [
+      "坐标参考点",
+      "门牌"
+    ]
+  },
+  {
+    "id": "osm-ader-error-hongdae",
+    "title": "OpenStreetMap · 와우산로21길 19-18",
+    "url": "https://www.openstreetmap.org/way/300491009",
+    "platform": "OpenStreetMap contributors (ODbL 1.0)",
+    "retrievedAt": "2026-12-07",
+    "supports": [
+      "坐标参考点",
+      "建筑轮廓"
+    ]
+  },
+  {
+    "id": "osm-thisisneverthat-hongdae",
+    "title": "OpenStreetMap · 잔다리로 32",
+    "url": "https://www.openstreetmap.org/way/299789945",
+    "platform": "OpenStreetMap contributors (ODbL 1.0)",
+    "retrievedAt": "2026-12-07",
+    "supports": [
+      "坐标参考点",
+      "建筑轮廓"
+    ]
+  },
+  {
+    "id": "osm-musinsa-standard-hongdae",
+    "title": "OpenStreetMap · 양화로 144",
+    "url": "https://www.openstreetmap.org/way/842095635",
+    "platform": "OpenStreetMap contributors (ODbL 1.0)",
+    "retrievedAt": "2026-12-07",
+    "supports": [
+      "坐标参考点",
+      "大楼位置"
+    ]
+  },
+  {
+    "id": "osm-aeae-hapjeong",
+    "title": "OpenStreetMap · 독막로7길 48",
+    "url": "https://www.openstreetmap.org/way/358822074",
+    "platform": "OpenStreetMap contributors (ODbL 1.0)",
+    "retrievedAt": "2026-12-07",
+    "supports": [
+      "坐标参考点",
+      "建筑轮廓"
+    ]
+  },
+  {
+    "id": "osm-coyseio-hapjeong",
+    "title": "OpenStreetMap · 독막로7길 45",
+    "url": "https://www.openstreetmap.org/way/356205790",
+    "platform": "OpenStreetMap contributors (ODbL 1.0)",
+    "retrievedAt": "2026-12-07",
+    "supports": [
+      "坐标参考点",
+      "建筑轮廓"
+    ]
+  },
+  {
+    "id": "osm-badblood-hapjeong",
+    "title": "OpenStreetMap · BadBlood 합정",
+    "url": "https://www.openstreetmap.org/way/302411122",
+    "platform": "OpenStreetMap contributors (ODbL 1.0)",
+    "retrievedAt": "2026-12-07",
+    "supports": [
+      "坐标参考点",
+      "店铺名称"
+    ]
+  },
+  {
+    "id": "osm-cafe-layered-yeonnam",
+    "title": "OpenStreetMap · 카페 레이어드 연남",
+    "url": "https://www.openstreetmap.org/node/6296965786",
+    "platform": "OpenStreetMap contributors (ODbL 1.0)",
+    "retrievedAt": "2026-12-07",
+    "supports": [
+      "坐标参考点",
+      "门牌"
+    ]
+  },
+  {
+    "id": "osm-oats-coffee-yeonnam",
+    "title": "OpenStreetMap · 성미산로29길",
+    "url": "https://www.openstreetmap.org/way/224133006",
+    "platform": "OpenStreetMap contributors (ODbL 1.0)",
+    "retrievedAt": "2026-12-07",
+    "supports": [
+      "街巷坐标参考点"
+    ]
+  },
+  {
+    "id": "osm-randys-donuts-yeonnam",
+    "title": "OpenStreetMap · 연남동 동교로",
+    "url": "https://www.openstreetmap.org/way/515585526",
+    "platform": "OpenStreetMap contributors (ODbL 1.0)",
+    "retrievedAt": "2026-12-07",
+    "supports": [
+      "街巷坐标参考点"
+    ]
+  },
+  {
+    "id": "osm-butter-bakery-yeonnam",
+    "title": "OpenStreetMap · 성미산로 167 附近",
+    "url": "https://www.openstreetmap.org/node/13851200915",
+    "platform": "OpenStreetMap contributors (ODbL 1.0)",
+    "retrievedAt": "2026-12-07",
+    "supports": [
+      "坐标参考点"
+    ]
+  },
+  {
+    "id": "osm-baeknyeon-samgyetang",
+    "title": "OpenStreetMap · 양화로 118",
+    "url": "https://www.openstreetmap.org/way/299404451",
+    "platform": "OpenStreetMap contributors (ODbL 1.0)",
+    "retrievedAt": "2026-12-07",
+    "supports": [
+      "坐标参考点",
+      "建筑轮廓"
+    ]
+  },
+  {
+    "id": "osm-donsubaek-hongdae",
+    "title": "OpenStreetMap · 홍익로6길 56",
+    "url": "https://www.openstreetmap.org/way/358991873",
+    "platform": "OpenStreetMap contributors (ODbL 1.0)",
+    "retrievedAt": "2026-12-07",
+    "supports": [
+      "坐标参考点",
+      "建筑轮廓"
+    ]
+  },
+  {
+    "id": "xhs-hannam-shopping-route",
+    "title": "小红书 · 汉南洞潮牌逛街实探攻略",
+    "url": "https://www.xiaohongshu.com/explore/6a4eba2c000000000f01e7dc",
+    "platform": "小红书",
+    "retrievedAt": "2026-12-07",
+    "supports": [
+      "热门潮牌清单",
+      "坡道与营业时间提示",
+      "洗手间贴士"
+    ]
+  },
+  {
+    "id": "xhs-hannam-9-brands",
+    "title": "小红书 · 汉南洞 9 家设计师服饰合集",
+    "url": "https://www.xiaohongshu.com/explore/6ab7c91100000000180126c9",
+    "platform": "小红书",
+    "retrievedAt": "2026-12-07",
+    "supports": [
+      "设计师品牌尺码与价位参考",
+      "开店时间提示"
+    ]
+  },
+  {
+    "id": "xhs-hannam-coffee-map",
+    "title": "小红书 · 首尔汉南洞咖啡地图",
+    "url": "https://www.xiaohongshu.com/explore/6a705c2e000000002403dcfa",
+    "platform": "小红书",
+    "retrievedAt": "2026-12-07",
+    "supports": [
+      "汉南洞人气咖啡馆",
+      "伴手礼与错峰建议"
+    ]
+  },
+  {
+    "id": "osm-mardi-hannam",
+    "title": "OpenStreetMap · 이태원로54길 58 附近",
+    "url": "https://www.openstreetmap.org/node/8441122642",
+    "platform": "OpenStreetMap contributors (ODbL 1.0)",
+    "retrievedAt": "2026-12-07",
+    "supports": [
+      "坐标参考点"
+    ]
+  },
+  {
+    "id": "osm-itaewonro42",
+    "title": "OpenStreetMap · 이태원로42길",
+    "url": "https://www.openstreetmap.org/way/239288851",
+    "platform": "OpenStreetMap contributors (ODbL 1.0)",
+    "retrievedAt": "2026-12-07",
+    "supports": [
+      "街巷坐标参考点"
+    ]
+  },
+  {
+    "id": "osm-itaewonro54",
+    "title": "OpenStreetMap · 이태원로54길",
+    "url": "https://www.openstreetmap.org/way/267939687",
+    "platform": "OpenStreetMap contributors (ODbL 1.0)",
+    "retrievedAt": "2026-12-07",
+    "supports": [
+      "街巷坐标参考点"
+    ]
+  },
+  {
+    "id": "osm-glowny-hannam",
+    "title": "OpenStreetMap · 이태원로55가길 26-8",
+    "url": "https://www.openstreetmap.org/node/8441122647",
+    "platform": "OpenStreetMap contributors (ODbL 1.0)",
+    "retrievedAt": "2026-12-07",
+    "supports": [
+      "坐标参考点",
+      "门牌"
+    ]
+  },
+  {
+    "id": "osm-nonfiction-hannam",
+    "title": "OpenStreetMap · 이태원로 242",
+    "url": "https://www.openstreetmap.org/node/8441122530",
+    "platform": "OpenStreetMap contributors (ODbL 1.0)",
+    "retrievedAt": "2026-12-07",
+    "supports": [
+      "坐标参考点",
+      "门牌"
+    ]
+  },
+  {
+    "id": "osm-hince-hannam",
+    "title": "OpenStreetMap · 이태원로49길 14-2",
+    "url": "https://www.openstreetmap.org/node/8441122623",
+    "platform": "OpenStreetMap contributors (ODbL 1.0)",
+    "retrievedAt": "2026-12-07",
+    "supports": [
+      "坐标参考点",
+      "门牌"
+    ]
+  },
+  {
+    "id": "osm-platform-place-hannam",
+    "title": "OpenStreetMap · 이태원로 247",
+    "url": "https://www.openstreetmap.org/node/8441122529",
+    "platform": "OpenStreetMap contributors (ODbL 1.0)",
+    "retrievedAt": "2026-12-07",
+    "supports": [
+      "坐标参考点",
+      "门牌"
+    ]
+  },
+  {
+    "id": "osm-leeum-museum",
+    "title": "OpenStreetMap · 이태원로55길 (Leeum 美术馆)",
+    "url": "https://www.openstreetmap.org/way/350284520",
+    "platform": "OpenStreetMap contributors (ODbL 1.0)",
+    "retrievedAt": "2026-12-07",
+    "supports": [
+      "坐标参考点"
+    ]
+  },
+  {
+    "id": "osm-hyundai-card-music",
+    "title": "OpenStreetMap · 이태원로 246 (Understage / Music Library)",
+    "url": "https://www.openstreetmap.org/node/13805210188",
+    "platform": "OpenStreetMap contributors (ODbL 1.0)",
+    "retrievedAt": "2026-12-07",
+    "supports": [
+      "坐标参考点",
+      "门牌"
+    ]
+  },
+  {
+    "id": "osm-milestone-hannam",
+    "title": "OpenStreetMap · 마일스톤 커피 한남",
+    "url": "https://www.openstreetmap.org/node/11123092910",
+    "platform": "OpenStreetMap contributors (ODbL 1.0)",
+    "retrievedAt": "2026-12-07",
+    "supports": [
+      "坐标参考点",
+      "店铺名称"
+    ]
+  },
+  {
+    "id": "osm-hannam-gamjatang",
+    "title": "OpenStreetMap · 용산구 대사관로",
+    "url": "https://www.openstreetmap.org/way/516154514",
+    "platform": "OpenStreetMap contributors (ODbL 1.0)",
+    "retrievedAt": "2026-12-07",
+    "supports": [
+      "街巷坐标参考点"
+    ]
+  },
+  {
+    "id": "xhs-seoul-xmas-5-events-2026",
+    "title": "小红书 · 2026 年 12 月首尔 5 大圣诞活动整理",
+    "url": "https://www.xiaohongshu.com/explore/6b0e41030000000030025381",
+    "platform": "小红书",
+    "retrievedAt": "2026-12-07",
+    "supports": [
+      "光化门圣诞市集2026",
+      "汝矣岛圣诞村2026",
+      "冬日氛围亮点"
+    ]
+  },
+  {
+    "id": "xhs-oldies-taco-euljiro",
+    "title": "小红书 · 乙支路三街 Oldies Taco 推荐",
+    "url": "https://www.xiaohongshu.com/explore/6ab3e5c5000000001303cd97",
+    "platform": "小红书",
+    "retrievedAt": "2026-12-07",
+    "supports": [
+      "乙支路热门小馆口碑"
+    ]
+  },
+  {
+    "id": "web-visitkorea-lantern-2026",
+    "title": "VISITKOREA · 2026 首尔灯笼节与光化门圣诞市集官方资讯",
+    "url": "https://korean.visitkorea.or.kr/",
+    "platform": "韩国观光公社",
+    "retrievedAt": "2026-12-07",
+    "supports": [
+      "2026-12-11至2027-01-31灯笼节展期",
+      "2026-12-11至2027-01-10光化门市集展期",
+      "开放时间"
+    ]
+  },
+  {
+    "id": "web-shinsegae-xmas-2026",
+    "title": "每日经济 · 2026 新世界百货总店圣诞裸眼 3D 灯光秀",
+    "url": "https://www.mk.co.kr/",
+    "platform": "韩国媒体报道",
+    "retrievedAt": "2026-12-07",
+    "supports": [
+      "2026-11-06至2027-01-31展期",
+      "17:00–24:00点亮时段",
+      "最佳机位"
+    ]
+  },
+  {
+    "id": "web-seoul-bosingak-2026",
+    "title": "首尔市政府 · 2026 普信阁除夕敲钟活动与地铁延时公告",
+    "url": "https://www.seoul.go.kr/",
+    "platform": "首尔市政府",
+    "retrievedAt": "2026-12-07",
+    "supports": [
+      "2026-12-31 23:00至2027-01-01 00:20",
+      "地铁延长至凌晨2点",
+      "钟阁站不停靠提示"
+    ]
+  },
+  {
+    "id": "osm-shinsegae-myeongdong",
+    "title": "OpenStreetMap · 소공로 63 (新世界百货总店)",
+    "url": "https://www.openstreetmap.org/node/12074587799",
+    "platform": "OpenStreetMap contributors (ODbL 1.0)",
+    "retrievedAt": "2026-12-07",
+    "supports": [
+      "坐标参考点",
+      "门牌"
+    ]
+  },
+  {
+    "id": "osm-lotte-myeongdong",
+    "title": "OpenStreetMap · 롯데백화점 본점",
+    "url": "https://www.openstreetmap.org/way/233592424",
+    "platform": "OpenStreetMap contributors (ODbL 1.0)",
+    "retrievedAt": "2026-12-07",
+    "supports": [
+      "坐标参考点",
+      "建筑轮廓"
+    ]
+  },
+  {
+    "id": "osm-cheonggye-plaza",
+    "title": "OpenStreetMap · 청계광장",
+    "url": "https://www.openstreetmap.org/way/1223262012",
+    "platform": "OpenStreetMap contributors (ODbL 1.0)",
+    "retrievedAt": "2026-12-07",
+    "supports": [
+      "坐标参考点"
+    ]
+  },
+  {
+    "id": "osm-bosingak",
+    "title": "OpenStreetMap · 보신각",
+    "url": "https://www.openstreetmap.org/way/141957163",
+    "platform": "OpenStreetMap contributors (ODbL 1.0)",
+    "retrievedAt": "2026-12-07",
+    "supports": [
+      "坐标参考点",
+      "地标建筑"
+    ]
+  },
+  {
+    "id": "osm-myeongdong-cathedral",
+    "title": "OpenStreetMap · 명동대성당",
+    "url": "https://www.openstreetmap.org/way/355630942",
+    "platform": "OpenStreetMap contributors (ODbL 1.0)",
+    "retrievedAt": "2026-12-07",
+    "supports": [
+      "坐标参考点",
+      "建筑轮廓"
+    ]
+  },
+  {
+    "id": "osm-music-korea-myeongdong",
+    "title": "OpenStreetMap · 명동8길",
+    "url": "https://www.openstreetmap.org/way/198691092",
+    "platform": "OpenStreetMap contributors (ODbL 1.0)",
+    "retrievedAt": "2026-12-07",
+    "supports": [
+      "街巷坐标参考点"
+    ]
+  },
+  {
+    "id": "osm-myeongdong-underground",
+    "title": "OpenStreetMap · 명동역 地下购物中心周边",
+    "url": "https://www.openstreetmap.org/node/13851759532",
+    "platform": "OpenStreetMap contributors (ODbL 1.0)",
+    "retrievedAt": "2026-12-07",
+    "supports": [
+      "坐标参考点"
+    ]
+  },
+  {
+    "id": "osm-olive-young-myeongdong",
+    "title": "OpenStreetMap · 명동길 53 (Olive Young 明洞镇)",
+    "url": "https://www.openstreetmap.org/way/1010216722",
+    "platform": "OpenStreetMap contributors (ODbL 1.0)",
+    "retrievedAt": "2026-12-07",
+    "supports": [
+      "坐标参考点",
+      "建筑轮廓"
+    ]
+  },
+  {
+    "id": "osm-bukchon-hanok",
+    "title": "OpenStreetMap · 북촌문화센터 (계동길 37)",
+    "url": "https://www.openstreetmap.org/node/4243714890",
+    "platform": "OpenStreetMap contributors (ODbL 1.0)",
+    "retrievedAt": "2026-12-07",
+    "supports": [
+      "坐标参考点"
+    ]
+  },
+  {
+    "id": "osm-london-bagel-anguk",
+    "title": "OpenStreetMap · 북촌로4길",
+    "url": "https://www.openstreetmap.org/way/243251328",
+    "platform": "OpenStreetMap contributors (ODbL 1.0)",
+    "retrievedAt": "2026-12-07",
+    "supports": [
+      "街巷坐标参考点"
+    ]
+  },
+  {
+    "id": "osm-onion-anguk",
+    "title": "OpenStreetMap · 계동길 5 (Onion 安国)",
+    "url": "https://www.openstreetmap.org/node/12192243654",
+    "platform": "OpenStreetMap contributors (ODbL 1.0)",
+    "retrievedAt": "2026-12-07",
+    "supports": [
+      "坐标参考点",
+      "门牌"
+    ]
+  },
+  {
+    "id": "osm-oldies-taco-euljiro",
+    "title": "OpenStreetMap · 충무로9길 12",
+    "url": "https://www.openstreetmap.org/node/11493807153",
+    "platform": "OpenStreetMap contributors (ODbL 1.0)",
+    "retrievedAt": "2026-12-07",
+    "supports": [
+      "坐标参考点",
+      "门牌"
+    ]
+  },
+  {
+    "id": "osm-myeongdong-kyoja",
+    "title": "OpenStreetMap · 명동10길 29 (明洞饺子)",
+    "url": "https://www.openstreetmap.org/way/355625109",
+    "platform": "OpenStreetMap contributors (ODbL 1.0)",
+    "retrievedAt": "2026-12-07",
+    "supports": [
+      "坐标参考点",
+      "建筑轮廓"
+    ]
+  },
+  {
+    "id": "osm-tosokchon-samgyetang",
+    "title": "OpenStreetMap · 자하문로5길",
+    "url": "https://www.openstreetmap.org/way/223165010",
+    "platform": "OpenStreetMap contributors (ODbL 1.0)",
+    "retrievedAt": "2026-12-07",
+    "supports": [
+      "街巷坐标参考点"
+    ]
+  },
+  {
+    "id": "xhs-hyundai-xmas-2026",
+    "title": "小红书 · 2026 汝矣岛现代百货圣诞村预约与线下排队攻略",
+    "url": "https://www.xiaohongshu.com/explore/6b0e76a8000000002402c952",
+    "platform": "小红书",
+    "retrievedAt": "2026-12-07",
+    "supports": [
+      "外国游客预约与候补方式",
+      "2026纽约主题亮点",
+      "12月18日停办提示"
+    ]
+  },
+  {
+    "id": "xhs-apgujeong-16-shops",
+    "title": "小红书 · 狎鸥亭 16 家必逛潮牌店清单",
+    "url": "https://www.xiaohongshu.com/explore/6a9e3300000000002802cc3a",
+    "platform": "小红书",
+    "retrievedAt": "2026-12-07",
+    "supports": [
+      "岛山公园潮牌分布",
+      "热门门店地址"
+    ]
+  },
+  {
+    "id": "xhs-apgujeong-19-brands",
+    "title": "小红书 · 狎鸥亭 19 家品牌简介与逛街攻略",
+    "url": "https://www.xiaohongshu.com/explore/6a943940000000001e017650",
+    "platform": "小红书",
+    "retrievedAt": "2026-12-07",
+    "supports": [
+      "HAUS DOSAN",
+      "Stüssy/Supreme/Alo 排队提示"
+    ]
+  },
+  {
+    "id": "web-hyundai-xmas-2026",
+    "title": "韩国媒体 · 2026 The Hyundai Seoul H Village 纽约圣诞村日程",
+    "url": "https://www.ehyundai.com/",
+    "platform": "现代百货/韩媒资讯",
+    "retrievedAt": "2026-12-07",
+    "supports": [
+      "2026-11-10至2026-12-31展期",
+      "10:30–19:30时间",
+      "停办日11/26与12/18"
+    ]
+  },
+  {
+    "id": "osm-the-hyundai-seoul",
+    "title": "OpenStreetMap · 더현대 서울",
+    "url": "https://www.openstreetmap.org/way/874639191",
+    "platform": "OpenStreetMap contributors (ODbL 1.0)",
+    "retrievedAt": "2026-12-07",
+    "supports": [
+      "坐标参考点",
+      "建筑轮廓"
+    ]
+  },
+  {
+    "id": "osm-yeouido-hangang",
+    "title": "OpenStreetMap · 여의도한강공원",
+    "url": "https://www.openstreetmap.org/relation/7550666",
+    "platform": "OpenStreetMap contributors (ODbL 1.0)",
+    "retrievedAt": "2026-12-07",
+    "supports": [
+      "坐标参考点"
+    ]
+  },
+  {
+    "id": "osm-kstar-road",
+    "title": "OpenStreetMap · 압구정로데오역 (K-Star Road 起点)",
+    "url": "https://www.openstreetmap.org/node/12372982981",
+    "platform": "OpenStreetMap contributors (ODbL 1.0)",
+    "retrievedAt": "2026-12-07",
+    "supports": [
+      "坐标参考点"
+    ]
+  },
+  {
+    "id": "osm-wiggle-wiggle-dosan",
+    "title": "OpenStreetMap · 언주로168길",
+    "url": "https://www.openstreetmap.org/way/804841085",
+    "platform": "OpenStreetMap contributors (ODbL 1.0)",
+    "retrievedAt": "2026-12-07",
+    "supports": [
+      "街巷坐标参考点"
+    ]
+  },
+  {
+    "id": "osm-minute-papillon",
+    "title": "OpenStreetMap · 도산대로51길 37",
+    "url": "https://www.openstreetmap.org/node/13946798351",
+    "platform": "OpenStreetMap contributors (ODbL 1.0)",
+    "retrievedAt": "2026-12-07",
+    "supports": [
+      "坐标参考点",
+      "门牌"
+    ]
+  },
+  {
+    "id": "osm-apgujeongro46",
+    "title": "OpenStreetMap · 압구정로46길 (HAUS DOSAN / Stüssy)",
+    "url": "https://www.openstreetmap.org/way/417420148",
+    "platform": "OpenStreetMap contributors (ODbL 1.0)",
+    "retrievedAt": "2026-12-07",
+    "supports": [
+      "街巷坐标参考点"
+    ]
+  },
+  {
+    "id": "osm-supreme-seoul",
+    "title": "OpenStreetMap · 도산대로45길 18-10",
+    "url": "https://www.openstreetmap.org/node/13946799276",
+    "platform": "OpenStreetMap contributors (ODbL 1.0)",
+    "retrievedAt": "2026-12-07",
+    "supports": [
+      "坐标参考点",
+      "门牌"
+    ]
+  },
+  {
+    "id": "osm-dosandaero45",
+    "title": "OpenStreetMap · 도산대로45길",
+    "url": "https://www.openstreetmap.org/way/117824446",
+    "platform": "OpenStreetMap contributors (ODbL 1.0)",
+    "retrievedAt": "2026-12-07",
+    "supports": [
+      "街巷坐标参考点"
+    ]
+  },
+  {
+    "id": "osm-boon-the-shop",
+    "title": "OpenStreetMap · 압구정로60길",
+    "url": "https://www.openstreetmap.org/way/46707749",
+    "platform": "OpenStreetMap contributors (ODbL 1.0)",
+    "retrievedAt": "2026-12-07",
+    "supports": [
+      "街巷坐标参考点"
+    ]
+  },
+  {
+    "id": "osm-tamburins-sinsa",
+    "title": "OpenStreetMap · Tamburins 신사",
+    "url": "https://www.openstreetmap.org/node/10794771105",
+    "platform": "OpenStreetMap contributors (ODbL 1.0)",
+    "retrievedAt": "2026-12-07",
+    "supports": [
+      "坐标参考点",
+      "店铺名称"
+    ]
+  },
+  {
+    "id": "osm-london-bagel-dosan",
+    "title": "OpenStreetMap · 언주로168길 (London Bagel 岛山)",
+    "url": "https://www.openstreetmap.org/way/117824445",
+    "platform": "OpenStreetMap contributors (ODbL 1.0)",
+    "retrievedAt": "2026-12-07",
+    "supports": [
+      "街巷坐标参考点"
+    ]
+  },
+  {
+    "id": "osm-knotted-cheongdam",
+    "title": "OpenStreetMap · 도산대로53길",
+    "url": "https://www.openstreetmap.org/way/117824452",
+    "platform": "OpenStreetMap contributors (ODbL 1.0)",
+    "retrievedAt": "2026-12-07",
+    "supports": [
+      "街巷坐标参考点"
+    ]
+  },
+  {
+    "id": "osm-gangnam-myeonok",
+    "title": "OpenStreetMap · 논현로152길",
+    "url": "https://www.openstreetmap.org/way/166607608",
+    "platform": "OpenStreetMap contributors (ODbL 1.0)",
+    "retrievedAt": "2026-12-07",
+    "supports": [
+      "街巷坐标参考点"
+    ]
+  },
+  {
+    "id": "osm-sinsa-garosugil",
+    "title": "OpenStreetMap · 신사동 가로수길",
+    "url": "https://www.openstreetmap.org/way/803282771",
+    "platform": "OpenStreetMap contributors (ODbL 1.0)",
+    "retrievedAt": "2026-12-07",
+    "supports": [
+      "街巷坐标参考点"
+    ]
+  },
+  {
+    "id": "web-ddp-seoullight-2026",
+    "title": "서울디자인재단 · 서울라이트 DDP 2026 겨울 및 새해맞이 카운트다운",
+    "url": "https://ddp.or.kr/",
+    "platform": "DDP 官网 / 首尔设计财团",
+    "retrievedAt": "2026-12-07",
+    "supports": [
+      "2026-12-17至2026-12-31冬季灯光秀",
+      "12/31跨年倒计时与烟花",
+      "免费入场与开放时间"
+    ]
+  },
+  {
+    "id": "xhs-ddp-winter-2026",
+    "title": "小红书 · 东大门 DDP 2026 冬季灯光秀与跨年夜观演实拍",
+    "url": "https://www.xiaohongshu.com/explore/6b110a17000000001901e83e",
+    "platform": "小红书",
+    "retrievedAt": "2026-12-07",
+    "supports": [
+      "冬季夜景打卡体验",
+      "跨年现场人流提示"
+    ]
+  },
+  {
+    "id": "web-nyunyu-dongdaemun",
+    "title": "Visit Seoul / 公开营业资料 · NYUNYU 东大门总店",
+    "url": "https://english.visitseoul.net/",
+    "platform": "首尔旅游官方 / 公开营业资料",
+    "retrievedAt": "2026-12-07",
+    "supports": [
+      "地址 마장로 34",
+      "11:00–次日05:00营业时间与退税"
+    ]
+  },
+  {
+    "id": "web-doota-mall",
+    "title": "두타몰 DOOTA Mall 官方网站 · 营业时间与楼层导览",
+    "url": "https://www.doota-mall.com/",
+    "platform": "DOOTA Mall 官网",
+    "retrievedAt": "2026-12-07",
+    "supports": [
+      "地址 장충단로 275",
+      "10:30–24:00商场及B2美食广场时间"
+    ]
+  },
+  {
+    "id": "web-jinokhwa-dakhanmari",
+    "title": "VisitKorea / 公开资料 · 진옥화할매원조닭한마리",
+    "url": "https://english.visitkorea.or.kr/",
+    "platform": "韩国观光公社 / 公开营业资料",
+    "retrievedAt": "2026-12-07",
+    "supports": [
+      "地址 종로40가길 18",
+      "10:30–次日01:00营业与现场排队规则"
+    ]
+  },
+  {
+    "id": "web-heunginjimun-cha",
+    "title": "국가유산청 · 흥인지문(동대문) 文化遗产公开资料",
+    "url": "https://www.khs.go.kr/",
+    "platform": "韩国国家遗产厅",
+    "retrievedAt": "2026-12-07",
+    "supports": [
+      "韩国宝物第1号",
+      "地址 종로 288 与城郭公园起点"
+    ]
+  },
+  {
+    "id": "web-ku-hwajeong",
+    "title": "고려대학교 · 화정체육관 校内场馆公开资料",
+    "url": "https://www.korea.ac.kr/",
+    "platform": "高丽大学官网",
+    "retrievedAt": "2026-12-07",
+    "supports": [
+      "地址 개운사2길 48",
+      "校内演出场馆位置"
+    ]
+  },
+  {
+    "id": "xhs-ku-anam-food-2026",
+    "title": "小红书 · 高丽大安岩周边美食与咖啡合集（含评论区核验）",
+    "url": "https://www.xiaohongshu.com/explore/6a40d4ee000000001101c2ce",
+    "platform": "小红书",
+    "retrievedAt": "2026-12-07",
+    "supports": [
+      "安岩参沙里美食街",
+      "高丽大站旁 Cafe Kiso 水果三明治口碑"
+    ]
+  },
+  {
+    "id": "xhs-anam-local-2026",
+    "title": "小红书 · 高丽大留学生安岩周边烘焙与宵夜探店",
+    "url": "https://www.xiaohongshu.com/explore/6aa157ff0000000026014ab9",
+    "platform": "小红书",
+    "retrievedAt": "2026-12-07",
+    "supports": [
+      "高丽大学生宵夜推荐",
+      "Dear Bread 与三通炸鸡口碑"
+    ]
+  },
+  {
+    "id": "web-dear-bread-anam",
+    "title": "디어브레드 고대점 · 公开门店地址与营业时间",
+    "url": "https://www.menupan.com/",
+    "platform": "韩国美食平台公开信息",
+    "retrievedAt": "2026-12-07",
+    "supports": [
+      "地址 개운사1길 29",
+      "周一至周六09:00–22:00，周日休"
+    ]
+  },
+  {
+    "id": "web-samtong-chicken-anam",
+    "title": "삼통치킨 안암점 · 公开门店地址与营业时间",
+    "url": "https://www.siksinhot.com/",
+    "platform": "韩国美食平台公开信息",
+    "retrievedAt": "2026-12-07",
+    "supports": [
+      "地址 고려대로 92",
+      "11:00–次日01:00宵夜时间"
+    ]
+  },
+  {
+    "id": "web-cafe-kiso-ku",
+    "title": "기쁜소식 (Cafe Kiso) · 公开地址与招牌菜单信息",
+    "url": "https://www.siksinhot.com/",
+    "platform": "韩国美食平台公开信息",
+    "retrievedAt": "2026-12-07",
+    "supports": [
+      "地址 종암로10길 26",
+      "招牌水果三明治与拿铁"
+    ]
+  },
+  {
+    "id": "kakao-local-api-2026",
+    "title": "Kakao Local REST API · 首尔官方门牌坐标与场所 ID 核验",
+    "url": "https://map.kakao.com/",
+    "platform": "Kakao Map / Local API",
+    "retrievedAt": "2026-12-07",
+    "supports": [
+      "门牌级坐标",
+      "韩国官方道路名地址",
+      "Kakao Map 场所直达 ID"
+    ]
+  },
+  {
+    "id": "web-hours-official-2026",
+    "title": "品牌官网 / Visit Seoul / VisitKorea 等公开渠道 · 常规营业时间与公休日核验",
+    "url": "https://english.visitseoul.net/",
+    "platform": "品牌官网与首尔旅游公开信息",
+    "retrievedAt": "2026-12-07",
+    "supports": [
+      "常规营业时间",
+      "固定公休日与午休时段",
+      "门店搬迁或闭店状态核验"
+    ]
   }
 ]

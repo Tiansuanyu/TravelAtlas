@@ -203,6 +203,10 @@ export function categoryIcon(category: string): string {
     food: 'shop',
     indoor: 'home',
     market: 'shop',
+    kpop: 'star',
+    popup: 'gift',
+    exhibition: 'sparkles',
+    boutique: 'shopping-bag',
   };
   return icons[category] ?? 'map-marker';
 }
