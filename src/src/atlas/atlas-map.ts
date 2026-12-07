@@ -171,7 +171,7 @@ export class AtlasMap implements AfterViewInit {
   private regionsLayer = L.layerGroup();
   private labelsLayer = L.layerGroup();
   private stationsLayer = L.layerGroup();
-  private markers = createClusterGroup(16);
+  private markers = createClusterGroup(15);
   private vectorBasemap?: VectorBasemapController;
   private lastTier: 1 | 2 | 3 | null = null;
   private lastMarkerState: {
@@ -219,6 +219,12 @@ export class AtlasMap implements AfterViewInit {
     return L.latLngBounds(latLng(bounds[0]), latLng(bounds[1]));
   }
 
+  private panBounds(): L.LatLngBounds {
+    const [[w, s], [e, n]] = this.data().city.bounds;
+    // Give extra southern pan room so mobile full-bleed maps can center Seoul cleanly above the bottom sheet.
+    return L.latLngBounds([s - 0.16, w - 0.05], [n + 0.06, e + 0.05]);
+  }
+
   private computeHomeView(map: L.Map): { center: L.LatLngExpression; zoom: number } {
     const d = this.data();
     const cityBounds = this.cityBounds();
@@ -251,7 +257,7 @@ export class AtlasMap implements AfterViewInit {
       }));
       map.options.maxZoom = 18;
       map.options.maxBoundsViscosity = 1.0;
-      map.setMaxBounds(this.cityBounds());
+      map.setMaxBounds(this.panBounds());
       map.attributionControl.setPrefix(false);
       map.attributionControl.addAttribution(
         '<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>',
@@ -439,7 +445,7 @@ export class AtlasMap implements AfterViewInit {
     }
 
     this.regionsLayer.clearLayers();
-    if (showRegions && tier === 1)
+    if (showRegions && tier === 1 && !regionId && !placeId && !filtering)
       for (const f of data.regions) {
         const r = f.properties;
         const style = data.city.regionStyles[r.id] ?? { icon: 'map-marker', color: '#0071e3' };
@@ -537,6 +543,7 @@ export class AtlasMap implements AfterViewInit {
           p.name,
           L.divIcon({ html: badge, className: 'place-anchor', iconSize: [30, 30], iconAnchor: [15, 15] }),
         );
+        marker.setZIndexOffset(placeId === p.id ? 800 : accent ? 300 : 0);
         if (canHover) marker.bindTooltip(textNode(p.name, 'place-name'), { direction: 'top', offset: [0, -14] });
         marker.on('click', () => this.zone.run(() => this.placePick.emit(p)));
         return marker;
@@ -554,23 +561,39 @@ export class AtlasMap implements AfterViewInit {
     const map = this.map;
     if (!map || !this.active()) return;
     const view = this.syncMinZoom(map);
-    map.setView(view.center, view.zoom, { animate: false });
-    if (typeof window !== 'undefined' && window.innerWidth > 760) {
-      map.panBy([-185, 0], { animate: false });
+    const desktop = typeof window !== 'undefined' && window.innerWidth > 760;
+    if (!desktop) {
+      // Shift Seoul center south on mobile so all 6 region pins sit cleanly above the 42dvh sheet.
+      const c = L.latLng(view.center);
+      map.setView([c.lat - 0.055, c.lng], view.zoom, { animate: false });
+      return;
     }
+    map.setView(view.center, view.zoom, { animate: false });
+    map.panBy([-185, 0], { animate: false });
   }
 
   focusRegion(f: RegionFeature) {
-    if (!this.active()) return;
+    if (!this.active() || !this.map) return;
     const bounds = L.geoJSON(f).getBounds();
     const desktop = typeof window !== 'undefined' && window.innerWidth > 760;
     const mobileBottom = typeof window !== 'undefined' ? Math.round(window.innerHeight * 0.45) : 340;
-    this.map?.fitBounds(bounds, {
+    this.map.fitBounds(bounds, {
       paddingTopLeft: desktop ? [430, 84] : [24, 56],
       paddingBottomRight: desktop ? [26, 26] : [24, mobileBottom],
       maxZoom: 15,
       animate: false,
     });
+    // Wide multi-lobe regions (e.g. Gangnam + Yeouido) can fit at overview zoom on narrow phones;
+    // ensure entering a region always transitions cleanly into region/street exploration (zoom >= 13).
+    if (this.map.getZoom() < 13) {
+      const center = latLng(f.properties.center);
+      this.map.setView(center, 13, { animate: false });
+      if (desktop) {
+        this.map.panBy([-185, 0], { animate: false });
+      } else {
+        this.map.panBy([0, Math.round(window.innerHeight * 0.16)], { animate: false });
+      }
+    }
   }
 
   focusPlace(p: AtlasPlace) {

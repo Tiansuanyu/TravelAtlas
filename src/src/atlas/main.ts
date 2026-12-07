@@ -98,6 +98,13 @@ class AtlasApp {
     return px !== null ? `${px}px` : null;
   });
 
+  readonly sheetHigh = computed(() => {
+    if (this.sheet() === 'full') return true;
+    const px = this.sheetPx();
+    if (px === null || typeof window === 'undefined') return false;
+    return px > window.innerHeight * 0.54;
+  });
+
   readonly filterState = computed<FilterState>(() => {
     const vp = this.viewportOnly();
     const b = vp ? this.bounds() : null;
@@ -481,6 +488,7 @@ class AtlasApp {
       const el = this.mainEl()?.nativeElement;
       if (el && this.dragCurrentPx !== null) {
         el.style.setProperty('--sheet-h', `${this.dragCurrentPx}px`);
+        el.classList.toggle('sheet-high', this.dragCurrentPx > window.innerHeight * 0.54);
       }
     });
   }

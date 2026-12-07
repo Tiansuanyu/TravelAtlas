@@ -2008,9 +2008,16 @@ input[type='checkbox'] {
   }
   .map-controls {
     right: 10px;
-    bottom: calc(min(var(--sheet-h, 44dvh), 58dvh) + 14px);
+    bottom: calc(var(--sheet-h, 42dvh) + 14px);
     gap: 6px;
-    transition: bottom 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+    transition:
+      bottom 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.16s ease;
+  }
+  main.sheet-high .map-controls,
+  main.sheet-high .leaflet-bottom {
+    opacity: 0;
+    pointer-events: none;
   }
   .map-tool,
   .zoom-buttons button {
@@ -2022,10 +2029,12 @@ input[type='checkbox'] {
   }
   .leaflet-bottom.leaflet-left {
     left: 6px;
-    bottom: calc(min(var(--sheet-h, 42dvh), 58dvh) + 4px);
+    bottom: calc(var(--sheet-h, 42dvh) + 4px);
+    transition: opacity 0.16s ease;
   }
   .leaflet-bottom.leaflet-right {
-    bottom: min(var(--sheet-h, 42dvh), 58dvh);
+    bottom: var(--sheet-h, 42dvh);
+    transition: opacity 0.16s ease;
   }
   .leaflet-container .leaflet-control-attribution {
     font-size: 9px;
