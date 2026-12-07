@@ -25,13 +25,13 @@ export interface BackdropData {
 }
 
 const contextStyles: Record<string, L.PathOptions> = {
-  forest: { fillColor: '#ccd9c1' },
-  park: { fillColor: '#bdd3b3' },
-  water: { fillColor: '#abd2d9' },
-  street: { color: '#fffdf6', weight: 1.4 },
-  primary: { color: '#fffdf6', weight: 2.8 },
-  highway: { color: '#dec99e', weight: 2.5 },
-  rail: { color: '#9cafa0', weight: 1, dashArray: '4 5' },
+  forest: { fillColor: '#d7ebd8' },
+  park: { fillColor: '#cce8ce' },
+  water: { fillColor: '#b9defb' },
+  street: { color: '#ffffff', weight: 1.3 },
+  primary: { color: '#ffffff', weight: 2.6 },
+  highway: { color: '#fde39a', weight: 2.4 },
+  rail: { color: '#c4cdd9', weight: 1.1, dashArray: '4 5' },
 };
 
 function textNode(text: string, className: string) {
@@ -89,8 +89,11 @@ function supportsHover(): boolean {
         <i aria-hidden="true" class="pi pi-expand"></i>
       </button>
       <div class="zoom-buttons">
-        <button aria-label="放大地图" (click)="zoom(1)"><i aria-hidden="true" class="pi pi-plus"></i></button
-        ><button aria-label="缩小地图" (click)="zoom(-1)"><i aria-hidden="true" class="pi pi-minus"></i></button>
+        <button aria-label="放大地图" [disabled]="zoomValue() >= 18" (click)="zoom(1)">
+          <i aria-hidden="true" class="pi pi-plus"></i></button
+        ><button aria-label="缩小地图" [disabled]="zoomValue() <= minZoomValue()" (click)="zoom(-1)">
+          <i aria-hidden="true" class="pi pi-minus"></i>
+        </button>
       </div>
     </div>
     @if (tileError()) {
@@ -121,6 +124,7 @@ export class AtlasMap implements AfterViewInit {
   readonly streetsOn = signal(true);
   readonly tileError = signal(false);
   readonly zoomValue = signal(12);
+  readonly minZoomValue = signal(11);
   readonly canvas = viewChild.required<ElementRef<HTMLDivElement>>('canvas');
 
   private readonly ready = signal(false);
@@ -138,7 +142,8 @@ export class AtlasMap implements AfterViewInit {
 
   zoomTier(): 1 | 2 | 3 {
     const z = this.zoomValue();
-    return z < 13 ? 1 : z < 15 ? 2 : 3;
+    const overview = Math.max(12, this.minZoomValue());
+    return z <= overview ? 1 : z < 15 ? 2 : 3;
   }
 
   constructor() {
@@ -162,6 +167,31 @@ export class AtlasMap implements AfterViewInit {
     });
   }
 
+  private cityBounds(): L.LatLngBounds {
+    const { bounds } = this.data().city;
+    return L.latLngBounds(latLng(bounds[0]), latLng(bounds[1]));
+  }
+
+  private computeHomeView(map: L.Map): { center: L.LatLngExpression; zoom: number } {
+    const d = this.data();
+    const cityBounds = this.cityBounds();
+    const regionBounds = L.latLngBounds(d.regions.map((f) => latLng(f.properties.center)));
+    // Guarantee the viewport stays completely inside Seoul bounds so no blank borders ever appear.
+    const coverZoom = Math.max(11, map.getBoundsZoom(cityBounds, true));
+    const fitRegionsZoom = Math.min(d.city.zoom, map.getBoundsZoom(regionBounds, false, L.point(80, 65)));
+    const zoom = Math.min(18, Math.max(coverZoom, fitRegionsZoom));
+    const center = zoom < d.city.zoom ? regionBounds.getCenter() : latLng(d.city.center);
+    return { center, zoom };
+  }
+
+  private syncMinZoom(map: L.Map): { center: L.LatLngExpression; zoom: number } {
+    const view = this.computeHomeView(map);
+    this.minZoomValue.set(view.zoom);
+    map.setMinZoom(view.zoom);
+    if (map.getZoom() < view.zoom) map.setZoom(view.zoom, { animate: false });
+    return view;
+  }
+
   ngAfterViewInit() {
     const { city } = this.data();
     const map = (this.map = createMap([], null, undefined, {
@@ -169,9 +199,9 @@ export class AtlasMap implements AfterViewInit {
       zoom: city.zoom,
       readOnly: true,
     }));
-    map.options.minZoom = 10;
     map.options.maxZoom = 18;
-    map.setMaxBounds(L.latLngBounds(latLng(city.bounds[0]), latLng(city.bounds[1])).pad(0.6));
+    map.options.maxBoundsViscosity = 1.0;
+    map.setMaxBounds(this.cityBounds());
     map.attributionControl.setPrefix(false);
     map.attributionControl.addAttribution(
       '<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>',
@@ -211,8 +241,10 @@ export class AtlasMap implements AfterViewInit {
     map.on('zoomend moveend', move);
     this.home();
     const observer = new ResizeObserver(() => {
-      if (this.canvas().nativeElement.clientWidth) {
+      const el = this.canvas().nativeElement;
+      if (el.clientWidth && el.clientHeight) {
         map.invalidateSize({ pan: false });
+        this.syncMinZoom(map);
         move();
       }
     });
@@ -240,8 +272,8 @@ export class AtlasMap implements AfterViewInit {
         if (feature.geometry.type === 'Point' && kind === 'station') {
           const point = L.circleMarker(L.latLng(feature.geometry.coordinates[1], feature.geometry.coordinates[0]), {
             radius: 3,
-            color: '#526569',
-            fillColor: '#fff',
+            color: '#64748b',
+            fillColor: '#ffffff',
             fillOpacity: 1,
             weight: 1.5,
           });
@@ -270,7 +302,7 @@ export class AtlasMap implements AfterViewInit {
       for (const f of districts.features) {
         const layer = L.geoJSON(f, {
           interactive: false,
-          style: { fill: false, color: '#98a799', weight: 1, dashArray: '3 5', opacity: 0.72 },
+          style: { fill: false, color: '#cbd5e1', weight: 1, dashArray: '3 4', opacity: 0.85 },
         }).addTo(this.districtsLayer);
         const label = L.marker(layer.getBounds().getCenter(), {
           interactive: false,
@@ -327,14 +359,14 @@ export class AtlasMap implements AfterViewInit {
     if (showRegions)
       for (const f of data.regions) {
         const r = f.properties;
-        const style = data.city.regionStyles[r.id] ?? { icon: 'map-marker', color: '#1c4037' };
+        const style = data.city.regionStyles[r.id] ?? { icon: 'map-marker', color: '#0071e3' };
         const selected = r.id === regionId;
         const shape = L.geoJSON(f, {
           style: {
             color: style.color,
-            weight: selected ? 3 : 2,
+            weight: selected ? 2.8 : 1.8,
             fillColor: style.color,
-            fillOpacity: selected ? 0.19 : 0.12,
+            fillOpacity: selected ? 0.16 : 0.09,
             dashArray: selected ? undefined : '5 4',
           },
         });
@@ -360,7 +392,7 @@ export class AtlasMap implements AfterViewInit {
     this.markers.clearLayers();
     this.markers.addLayers(
       places.map((p) => {
-        const regionColor = data.city.regionStyles[p.regionId]?.color ?? '#1c4037';
+        const regionColor = data.city.regionStyles[p.regionId]?.color ?? '#0071e3';
         const badge = document.createElement('span');
         badge.className =
           'place-pin' + (tier === 1 && !filtering ? ' small' : '') + (placeId === p.id ? ' chosen' : '');
@@ -379,17 +411,16 @@ export class AtlasMap implements AfterViewInit {
   }
 
   zoom(step: number) {
-    this.map?.setZoom(this.map.getZoom() + step);
+    if (!this.map) return;
+    const next = Math.max(this.minZoomValue(), Math.min(18, this.map.getZoom() + step));
+    this.map.setZoom(next);
   }
 
   home() {
     const map = this.map;
     if (!map || !this.active()) return;
-    const d = this.data();
-    const bounds = L.latLngBounds(d.regions.map((f) => latLng(f.properties.center)));
-    // Include the exploration areas on small screens and preserve the configured city context on desktop.
-    const z = Math.min(d.city.zoom, map.getBoundsZoom(bounds, false, L.point(80, 65)));
-    map.setView(z < d.city.zoom ? bounds.getCenter() : latLng(d.city.center), z, { animate: false });
+    const view = this.syncMinZoom(map);
+    map.setView(view.center, view.zoom, { animate: false });
   }
 
   focusRegion(f: RegionFeature) {

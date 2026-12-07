@@ -76,3 +76,12 @@ test('events tab displays window filters and empty state without routes', async 
   await page.getByRole('button', { name: '今天', exact: true }).click();
   await expect(page.getByText('当前时间窗口内暂无已核实的限时活动。')).toBeVisible();
 });
+
+test('overview map locks zoom-out at Seoul bounds', async ({ page }) => {
+  await page.goto('./');
+  await expect(page.locator('.region-pin')).toHaveCount(4);
+  const zoomOut = page.getByRole('button', { name: '缩小地图' });
+  await expect(zoomOut).toBeDisabled();
+  await page.getByRole('button', { name: '放大地图' }).click();
+  await expect(zoomOut).toBeEnabled();
+});
