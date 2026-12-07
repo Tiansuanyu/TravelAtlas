@@ -917,17 +917,15 @@ input[type='checkbox'] {
   display: grid;
   place-items: center;
   border: 2px solid #ffffff;
-  background: rgba(30, 41, 59, 0.82);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  background: rgba(30, 41, 59, 0.88);
   color: #ffffff;
   border-radius: 50%;
   font-size: 0.8rem;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   box-shadow:
-    0 4px 14px rgba(15, 23, 42, 0.22),
-    0 1px 3px rgba(15, 23, 42, 0.14);
+    0 3px 10px rgba(15, 23, 42, 0.22),
+    0 1px 2px rgba(15, 23, 42, 0.14);
 }
 .region-anchor:focus-visible .pin-title {
   outline: 2px solid var(--accent);
@@ -1039,6 +1037,8 @@ input[type='checkbox'] {
   text-align: left;
   border-radius: 14px;
   padding: 10px 8px;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 58px;
 }
 .place-row + .place-row {
   margin-top: 2px;
@@ -1269,8 +1269,49 @@ input[type='checkbox'] {
 .guide-toggle:hover {
   background: rgba(15, 23, 42, 0.08);
 }
+.markdown {
+  margin-top: 12px;
+  padding: 12px 0 4px;
+  border-top: 1px solid var(--rule);
+}
+.markdown blockquote {
+  margin: 0 0 12px;
+  padding: 10px 13px;
+  border-left: 2.5px solid var(--ink);
+  border-radius: 0 11px 11px 0;
+  background: rgba(15, 23, 42, 0.038);
+}
+.markdown blockquote p {
+  margin: 0;
+  font-size: 0.86rem;
+  line-height: 1.62;
+  color: var(--ink);
+}
+.markdown h2 {
+  font-size: 0.9rem;
+  font-weight: 650;
+  color: var(--ink);
+  margin: 14px 0 6px;
+}
 .markdown p {
-  margin-top: 10px;
+  margin-top: 8px;
+  font-size: 0.88rem;
+  line-height: 1.68;
+  color: #374151;
+}
+.markdown ul {
+  margin: 6px 0 4px;
+  padding-left: 1.1rem;
+}
+.markdown li {
+  margin: 5px 0;
+  font-size: 0.87rem;
+  line-height: 1.62;
+  color: #374151;
+}
+.markdown strong {
+  color: var(--ink);
+  font-weight: 600;
 }
 
 /* Info dialog */
@@ -1784,9 +1825,9 @@ input[type='checkbox'] {
     min-height: 52px;
     gap: 8px;
     padding: env(safe-area-inset-top) 12px 0;
-    background: var(--glass);
-    backdrop-filter: blur(18px) saturate(180%);
-    -webkit-backdrop-filter: blur(18px) saturate(180%);
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
     border-bottom: 1px solid var(--rule);
   }
   .brand,
@@ -1863,15 +1904,24 @@ input[type='checkbox'] {
     border: 0;
     border-top: 1px solid rgba(15, 23, 42, 0.08);
     border-radius: 22px 22px 0 0;
-    background: rgba(255, 255, 255, 0.96);
-    backdrop-filter: blur(22px) saturate(180%);
-    -webkit-backdrop-filter: blur(22px) saturate(180%);
-    box-shadow: 0 -8px 28px rgba(15, 23, 42, 0.14);
+    background: rgba(255, 255, 255, 0.98);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    box-shadow: 0 -6px 24px rgba(15, 23, 42, 0.12);
     margin-top: 0;
     padding-bottom: env(safe-area-inset-bottom);
-    transition: height 0.26s cubic-bezier(0.22, 1, 0.36, 1);
-    will-change: height;
+    transition: height 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    contain: layout style;
     z-index: 660;
+  }
+  .map-caption,
+  .map-tool,
+  .zoom-buttons,
+  .tile-error,
+  .layer-menu {
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
   }
   .guide-panel.dragging {
     transition: none;

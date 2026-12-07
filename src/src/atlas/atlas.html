@@ -20,7 +20,7 @@
   </button>
 </header>
 @if(data();as d){
-<main [class.list-view]="view()==='list'" [attr.data-sheet]="sheet()" [style.--sheet-h]="sheetHeightCss()">
+<main #mainEl [class.list-view]="view()==='list'" [attr.data-sheet]="sheet()" [style.--sheet-h]="sheetHeightCss()">
   <aside class="guide-panel" #panel [class.dragging]="sheetDragging()">
     <button
       class="sheet-handle"

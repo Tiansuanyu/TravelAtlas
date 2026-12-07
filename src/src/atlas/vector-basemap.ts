@@ -385,7 +385,8 @@ export class VectorBasemapController {
           zoom: initial.zoom,
           interactive: false,
           attributionControl: false,
-          fadeDuration: 150,
+          fadeDuration: 120,
+          pixelRatio: Math.min(typeof window !== 'undefined' ? window.devicePixelRatio || 1 : 1, 2),
           localIdeographFontFamily:
             "'PingFang SC', 'Apple SD Gothic Neo', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Noto Sans CJK KR', sans-serif",
         });

@@ -61,6 +61,7 @@ class AtlasApp {
   readonly privateRecords = signal<PrivateIndex>(new Map());
 
   readonly map = viewChild(AtlasMap);
+  readonly mainEl = viewChild<ElementRef<HTMLElement>>('mainEl');
   readonly scroll = viewChild<ElementRef<HTMLElement>>('scroll');
   readonly panel = viewChild<ElementRef<HTMLElement>>('panel');
   readonly icon = categoryIcon;
@@ -89,6 +90,8 @@ class AtlasApp {
     dragging: boolean;
   } | null = null;
   private suppressHandleClick = false;
+  private dragCurrentPx: number | null = null;
+  private dragRafId: number | null = null;
 
   readonly sheetHeightCss = computed(() => {
     const px = this.sheetPx();
@@ -458,6 +461,7 @@ class AtlasApp {
   }
 
   private setSheetPreset(preset: 'peek' | 'half' | 'full') {
+    this.mainEl()?.nativeElement.style.removeProperty('--sheet-h');
     this.sheetPx.set(null);
     this.sheet.set(preset);
   }
@@ -469,7 +473,24 @@ class AtlasApp {
     return Math.round(Math.max(minH, Math.min(maxH, height)));
   }
 
+  private scheduleDragHeight(height: number) {
+    this.dragCurrentPx = this.clampSheetHeight(height);
+    if (this.dragRafId !== null) return;
+    this.dragRafId = requestAnimationFrame(() => {
+      this.dragRafId = null;
+      const el = this.mainEl()?.nativeElement;
+      if (el && this.dragCurrentPx !== null) {
+        el.style.setProperty('--sheet-h', `${this.dragCurrentPx}px`);
+      }
+    });
+  }
+
   private finishSheetDrag(height: number, velocity: number) {
+    if (this.dragRafId !== null) {
+      cancelAnimationFrame(this.dragRafId);
+      this.dragRafId = null;
+    }
+    this.dragCurrentPx = null;
     const vh = typeof window !== 'undefined' ? window.innerHeight : 844;
     this.sheetDragging.set(false);
     // Brisk flick snaps to full/half/peek; gentle drag parks freely at any height.
@@ -523,7 +544,7 @@ class AtlasApp {
     drag.velocity = (drag.lastY - ev.clientY) / dt;
     drag.lastY = ev.clientY;
     drag.lastTime = now;
-    this.sheetPx.set(this.clampSheetHeight(drag.startHeight + dy));
+    this.scheduleDragHeight(drag.startHeight + dy);
   }
 
   onHandlePointerUp(ev: PointerEvent) {
@@ -532,7 +553,7 @@ class AtlasApp {
     this.dragState = null;
     if (!drag.moved) return;
     this.suppressHandleClick = true;
-    const current = this.sheetPx() ?? drag.startHeight;
+    const current = this.dragCurrentPx ?? this.sheetPx() ?? drag.startHeight;
     this.finishSheetDrag(current, drag.velocity);
   }
 
@@ -577,14 +598,14 @@ class AtlasApp {
     t.velocity = (t.lastY - y) / dt;
     t.lastY = y;
     t.lastTime = now;
-    this.sheetPx.set(this.clampSheetHeight(t.startHeight + dy));
+    this.scheduleDragHeight(t.startHeight + dy);
   }
 
   onPaneTouchEnd() {
     const t = this.paneTouch;
     this.paneTouch = null;
     if (!t || !t.dragging) return;
-    const current = this.sheetPx() ?? t.startHeight;
+    const current = this.dragCurrentPx ?? this.sheetPx() ?? t.startHeight;
     this.finishSheetDrag(current, t.velocity);
   }
 

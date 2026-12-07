@@ -3,6 +3,7 @@ import {
   Component,
   DestroyRef,
   ElementRef,
+  NgZone,
   effect,
   inject,
   input,
@@ -173,7 +174,14 @@ export class AtlasMap implements AfterViewInit {
   private markers = createClusterGroup(16);
   private vectorBasemap?: VectorBasemapController;
   private lastTier: 1 | 2 | 3 | null = null;
+  private lastMarkerState: {
+    places: AtlasPlace[];
+    show: boolean;
+    placeId: string | null;
+    small: boolean;
+  } | null = null;
   private readonly destroy = inject(DestroyRef);
+  private readonly zone = inject(NgZone);
 
   vectorVisible(): boolean {
     return this.active() && this.streetsOn() && this.zoomTier() >= 2 && this.vectorReady();
@@ -235,76 +243,82 @@ export class AtlasMap implements AfterViewInit {
 
   ngAfterViewInit() {
     const { city } = this.data();
-    const map = (this.map = createMap([], null, undefined, {
-      center: latLng(city.center),
-      zoom: city.zoom,
-      readOnly: true,
-    }));
-    map.options.maxZoom = 18;
-    map.options.maxBoundsViscosity = 1.0;
-    map.setMaxBounds(this.cityBounds());
-    map.attributionControl.setPrefix(false);
-    map.attributionControl.addAttribution(
-      '<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>',
-    );
-    const credit = document.createElement('a');
-    credit.textContent = city.districtCredit;
-    credit.href = 'MAP-DATA.md';
-    credit.target = '_blank';
-    credit.rel = 'noopener';
-    map.attributionControl.addAttribution(credit.outerHTML);
-    L.control.scale({ imperial: false, position: 'bottomleft', maxWidth: 90 }).addTo(map);
-    map.createPane('atlasDistricts').style.zIndex = '170';
-    map.createPane('atlasBackdrop').style.zIndex = '180';
+    this.zone.runOutsideAngular(() => {
+      const map = (this.map = createMap([], null, undefined, {
+        center: latLng(city.center),
+        zoom: city.zoom,
+        readOnly: true,
+      }));
+      map.options.maxZoom = 18;
+      map.options.maxBoundsViscosity = 1.0;
+      map.setMaxBounds(this.cityBounds());
+      map.attributionControl.setPrefix(false);
+      map.attributionControl.addAttribution(
+        '<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>',
+      );
+      const credit = document.createElement('a');
+      credit.textContent = city.districtCredit;
+      credit.href = 'MAP-DATA.md';
+      credit.target = '_blank';
+      credit.rel = 'noopener';
+      map.attributionControl.addAttribution(credit.outerHTML);
+      L.control.scale({ imperial: false, position: 'bottomleft', maxWidth: 90 }).addTo(map);
+      map.createPane('atlasDistricts').style.zIndex = '170';
+      map.createPane('atlasBackdrop').style.zIndex = '180';
 
-    this.backdropLayer.addTo(map);
-    this.regionsLayer.addTo(map);
-    this.markers.addTo(map);
+      this.backdropLayer.addTo(map);
+      this.regionsLayer.addTo(map);
+      this.markers.addTo(map);
 
-    this.vectorBasemap = new VectorBasemapController(this.vectorHost().nativeElement, city.tileUrl, {
-      onReady: (ok) => this.vectorReady.set(ok),
-      onError: (err) => this.tileError.set(err),
-    });
+      this.vectorBasemap = new VectorBasemapController(this.vectorHost().nativeElement, city.tileUrl, {
+        onReady: (ok) => this.zone.run(() => this.vectorReady.set(ok)),
+        onError: (err) => this.zone.run(() => this.tileError.set(err)),
+      });
 
-    const syncVector = () => {
-      if (!this.vectorBasemap) return;
-      const c = map.getCenter();
-      this.vectorBasemap.sync(c.lng, c.lat, map.getZoom());
-    };
+      const syncVector = () => {
+        if (!this.vectorBasemap) return;
+        const c = map.getCenter();
+        this.vectorBasemap.sync(c.lng, c.lat, map.getZoom());
+      };
 
-    const move = () => {
-      this.zoomValue.set(map.getZoom());
-      syncVector();
-      const tier = this.zoomTier();
-      if (tier !== this.lastTier) {
-        this.lastTier = tier;
-        this.tierChange.emit(tier);
-      }
-      this.viewport.emit(map.getBounds());
-    };
-    map.on('zoomanim', (ev: L.ZoomAnimEvent) => {
-      this.vectorBasemap?.animateTo(ev.center.lng, ev.center.lat, ev.zoom);
+      const move = () => {
+        syncVector();
+        const zoom = map.getZoom();
+        const bounds = map.getBounds();
+        this.zone.run(() => {
+          this.zoomValue.set(zoom);
+          const tier = this.zoomTier();
+          if (tier !== this.lastTier) {
+            this.lastTier = tier;
+            this.tierChange.emit(tier);
+          }
+          this.viewport.emit(bounds);
+        });
+      };
+      map.on('zoomanim', (ev: L.ZoomAnimEvent) => {
+        this.vectorBasemap?.animateTo(ev.center.lng, ev.center.lat, ev.zoom);
+      });
+      map.on('move zoom viewreset', syncVector);
+      map.on('zoomend moveend', move);
+      this.home();
+      const observer = new ResizeObserver(() => {
+        const el = this.canvas().nativeElement;
+        if (el.clientWidth && el.clientHeight) {
+          map.invalidateSize({ pan: false });
+          this.vectorBasemap?.resize();
+          this.syncMinZoom(map);
+          move();
+        }
+      });
+      observer.observe(this.canvas().nativeElement);
+      this.destroy.onDestroy(() => {
+        observer.disconnect();
+        this.vectorBasemap?.destroy();
+        map.remove();
+      });
+      move();
+      this.zone.run(() => this.ready.set(true));
     });
-    map.on('move zoom viewreset', syncVector);
-    map.on('zoomend moveend', move);
-    this.home();
-    const observer = new ResizeObserver(() => {
-      const el = this.canvas().nativeElement;
-      if (el.clientWidth && el.clientHeight) {
-        map.invalidateSize({ pan: false });
-        this.vectorBasemap?.resize();
-        this.syncMinZoom(map);
-        move();
-      }
-    });
-    observer.observe(this.canvas().nativeElement);
-    this.destroy.onDestroy(() => {
-      observer.disconnect();
-      this.vectorBasemap?.destroy();
-      map.remove();
-    });
-    move();
-    this.ready.set(true);
   }
 
   private renderBackdrop(data: Catalog, loaded: BackdropData | null) {
@@ -410,7 +424,8 @@ export class AtlasMap implements AfterViewInit {
     const online = this.active() && tier >= 2 && streets;
     if (online && this.map) {
       const c = this.map.getCenter();
-      this.vectorBasemap?.ensure(c.lng, c.lat, this.map.getZoom());
+      const z = this.map.getZoom();
+      this.zone.runOutsideAngular(() => this.vectorBasemap?.ensure(c.lng, c.lat, z));
     }
     if (!online) this.tileError.set(false);
     this.toggle(this.districtsLayer, showDistricts && tier <= 2);
@@ -458,7 +473,7 @@ export class AtlasMap implements AfterViewInit {
           zIndexOffset: selected ? 950 : 900,
           icon: L.divIcon({ className: 'region-anchor', html: pin, iconSize: [1, 1], iconAnchor: [0, 0] }),
         });
-        marker.on('click', () => this.regionPick.emit(r.id)).addTo(this.regionsLayer);
+        marker.on('click', () => this.zone.run(() => this.regionPick.emit(r.id))).addTo(this.regionsLayer);
 
         for (const sub of subRegionLabels[r.id] ?? []) {
           const subGlow = document.createElement('div');
@@ -483,13 +498,25 @@ export class AtlasMap implements AfterViewInit {
             zIndexOffset: 840,
             icon: L.divIcon({ className: 'region-anchor', html: subPin, iconSize: [1, 1], iconAnchor: [0, 0] }),
           });
-          subMarker.on('click', () => this.regionPick.emit(r.id)).addTo(this.regionsLayer);
+          subMarker.on('click', () => this.zone.run(() => this.regionPick.emit(r.id))).addTo(this.regionsLayer);
         }
       }
 
     // Keep the city overview crisp and editorial: show individual POI dots/clusters once a region,
-    // filter, place, or deeper zoom level is active.
+    // filter, place, or deeper zoom level is active. Skip redundant marker rebuilds when inputs match.
     const showPlacePins = tier >= 2 || filtering || regionId !== null || placeId !== null;
+    const smallDots = tier === 1 && !filtering;
+    const prev = this.lastMarkerState;
+    if (
+      prev &&
+      prev.show === showPlacePins &&
+      prev.places === places &&
+      prev.placeId === placeId &&
+      prev.small === smallDots
+    ) {
+      return;
+    }
+    this.lastMarkerState = { places, show: showPlacePins, placeId, small: smallDots };
     this.markers.clearLayers();
     if (!showPlacePins) return;
     this.markers.addLayers(
@@ -500,7 +527,7 @@ export class AtlasMap implements AfterViewInit {
         const badge = document.createElement('span');
         badge.className =
           'place-pin' +
-          (tier === 1 && !filtering ? ' small' : '') +
+          (smallDots ? ' small' : '') +
           (accent ? ' accent-pin' : '') +
           (placeId === p.id ? ' chosen' : '');
         badge.style.setProperty('--pin', pinColor);
@@ -511,7 +538,7 @@ export class AtlasMap implements AfterViewInit {
           L.divIcon({ html: badge, className: 'place-anchor', iconSize: [30, 30], iconAnchor: [15, 15] }),
         );
         if (canHover) marker.bindTooltip(textNode(p.name, 'place-name'), { direction: 'top', offset: [0, -14] });
-        marker.on('click', () => this.placePick.emit(p));
+        marker.on('click', () => this.zone.run(() => this.placePick.emit(p)));
         return marker;
       }),
     );
