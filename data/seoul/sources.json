@@ -593,17 +593,6 @@
     ]
   },
   {
-    "id": "osm-kwangya-seoul",
-    "title": "OpenStreetMap · 왕십리로 83-21 (Acro Seoul Forest)",
-    "url": "https://www.openstreetmap.org/node/12074412716",
-    "platform": "OpenStreetMap contributors (ODbL 1.0)",
-    "retrievedAt": "2026-12-07",
-    "supports": [
-      "坐标参考点",
-      "门牌"
-    ]
-  },
-  {
     "id": "osm-dior-seongsu",
     "title": "OpenStreetMap · 디올 성수",
     "url": "https://www.openstreetmap.org/way/583441839",
@@ -702,28 +691,6 @@
     ]
   },
   {
-    "id": "osm-withmuu-hongdae",
-    "title": "OpenStreetMap · 양화로 188 (AK Plaza 弘大)",
-    "url": "https://www.openstreetmap.org/node/6586943205",
-    "platform": "OpenStreetMap contributors (ODbL 1.0)",
-    "retrievedAt": "2026-12-07",
-    "supports": [
-      "坐标参考点",
-      "大楼门牌"
-    ]
-  },
-  {
-    "id": "osm-the-samee-yg",
-    "title": "OpenStreetMap · 희우정로1길 6-3 (The SameE)",
-    "url": "https://www.openstreetmap.org/way/311477614",
-    "platform": "OpenStreetMap contributors (ODbL 1.0)",
-    "retrievedAt": "2026-12-07",
-    "supports": [
-      "坐标参考点",
-      "建筑位置"
-    ]
-  },
-  {
     "id": "osm-hongdae-busking",
     "title": "OpenStreetMap · 어울마당로 112 (弘大步行街)",
     "url": "https://www.openstreetmap.org/way/299767146",
@@ -731,17 +698,6 @@
     "retrievedAt": "2026-12-07",
     "supports": [
       "坐标参考点"
-    ]
-  },
-  {
-    "id": "osm-hottracks-hapjeong",
-    "title": "OpenStreetMap · 월드컵로3길 14 (合井教保大楼)",
-    "url": "https://www.openstreetmap.org/node/12074634446",
-    "platform": "OpenStreetMap contributors (ODbL 1.0)",
-    "retrievedAt": "2026-12-07",
-    "supports": [
-      "坐标参考点",
-      "门牌"
     ]
   },
   {
@@ -971,17 +927,6 @@
     ]
   },
   {
-    "id": "osm-platform-place-hannam",
-    "title": "OpenStreetMap · 이태원로 247",
-    "url": "https://www.openstreetmap.org/node/8441122529",
-    "platform": "OpenStreetMap contributors (ODbL 1.0)",
-    "retrievedAt": "2026-12-07",
-    "supports": [
-      "坐标参考点",
-      "门牌"
-    ]
-  },
-  {
     "id": "osm-leeum-museum",
     "title": "OpenStreetMap · 이태원로55길 (Leeum 美术馆)",
     "url": "https://www.openstreetmap.org/way/350284520",
@@ -1136,26 +1081,6 @@
     ]
   },
   {
-    "id": "osm-music-korea-myeongdong",
-    "title": "OpenStreetMap · 명동8길",
-    "url": "https://www.openstreetmap.org/way/198691092",
-    "platform": "OpenStreetMap contributors (ODbL 1.0)",
-    "retrievedAt": "2026-12-07",
-    "supports": [
-      "街巷坐标参考点"
-    ]
-  },
-  {
-    "id": "osm-myeongdong-underground",
-    "title": "OpenStreetMap · 명동역 地下购物中心周边",
-    "url": "https://www.openstreetmap.org/node/13851759532",
-    "platform": "OpenStreetMap contributors (ODbL 1.0)",
-    "retrievedAt": "2026-12-07",
-    "supports": [
-      "坐标参考点"
-    ]
-  },
-  {
     "id": "osm-olive-young-myeongdong",
     "title": "OpenStreetMap · 명동길 53 (Olive Young 明洞镇)",
     "url": "https://www.openstreetmap.org/way/1010216722",
@@ -1297,16 +1222,6 @@
     ]
   },
   {
-    "id": "osm-kstar-road",
-    "title": "OpenStreetMap · 압구정로데오역 (K-Star Road 起点)",
-    "url": "https://www.openstreetmap.org/node/12372982981",
-    "platform": "OpenStreetMap contributors (ODbL 1.0)",
-    "retrievedAt": "2026-12-07",
-    "supports": [
-      "坐标参考点"
-    ]
-  },
-  {
     "id": "osm-wiggle-wiggle-dosan",
     "title": "OpenStreetMap · 언주로168길",
     "url": "https://www.openstreetmap.org/way/804841085",
@@ -1314,17 +1229,6 @@
     "retrievedAt": "2026-12-07",
     "supports": [
       "街巷坐标参考点"
-    ]
-  },
-  {
-    "id": "osm-minute-papillon",
-    "title": "OpenStreetMap · 도산대로51길 37",
-    "url": "https://www.openstreetmap.org/node/13946798351",
-    "platform": "OpenStreetMap contributors (ODbL 1.0)",
-    "retrievedAt": "2026-12-07",
-    "supports": [
-      "坐标参考点",
-      "门牌"
     ]
   },
   {
@@ -1487,17 +1391,6 @@
     ]
   },
   {
-    "id": "web-ku-hwajeong",
-    "title": "고려대학교 · 화정체육관 校内场馆公开资料",
-    "url": "https://www.korea.ac.kr/",
-    "platform": "高丽大学官网",
-    "retrievedAt": "2026-12-07",
-    "supports": [
-      "地址 개운사2길 48",
-      "校内演出场馆位置"
-    ]
-  },
-  {
     "id": "xhs-ku-anam-food-2026",
     "title": "小红书 · 高丽大安岩周边美食与咖啡合集（含评论区核验）",
     "url": "https://www.xiaohongshu.com/explore/6a40d4ee000000001101c2ce",
@@ -1574,6 +1467,157 @@
       "常规营业时间",
       "固定公休日与午休时段",
       "门店搬迁或闭店状态核验"
+    ]
+  },
+  {
+    "id": "xhs-kpop-free-dec-2026",
+    "title": "小红书收藏笔记 · 整理下首尔12月免费的Kpop活动（仅导入12/21–1/9期间项）",
+    "url": "https://www.xiaohongshu.com/explore/6b0292af000000001f01516a",
+    "platform": "小红书",
+    "retrievedAt": "2026-12-07",
+    "supports": [
+      "12/24–12/25 SBS歌谣大战接下班",
+      "12/24–12/31 奥林匹克公园与KINTEX年末拼盘接下班"
+    ]
+  },
+  {
+    "id": "web-sbs-gayo-2026",
+    "title": "SBS / 韩媒公开日程 · 2026 SBS 가요대전 30周年（一山 KINTEX）",
+    "url": "https://www.sbs.co.kr/",
+    "platform": "SBS / 韩国媒体",
+    "retrievedAt": "2026-12-07",
+    "supports": [
+      "2026-12-24至12-25举办日期",
+      "一山KINTEX场地"
+    ]
+  },
+  {
+    "id": "web-zofriends-myeongdong-2026",
+    "title": "LINE FRIENDS SQUARE / Popply · G-DRAGON ZO&FRIENDS 明洞假日限定快闪",
+    "url": "https://www.linefriends.com/",
+    "platform": "LINE FRIENDS / 快闪资讯",
+    "retrievedAt": "2026-12-07",
+    "supports": [
+      "2026-11-23至2026-12-31展期",
+      "명동길 43 地点与11:00–22:00营业"
+    ]
+  },
+  {
+    "id": "web-coex-winter-2026",
+    "title": "COEX 官方 · 2026 星空图书馆圣诞季与江南之眼 K-POP 广场冬季媒体节",
+    "url": "https://www.coex.co.kr/",
+    "platform": "COEX 官网",
+    "retrievedAt": "2026-12-07",
+    "supports": [
+      "星空图书馆圣诞季至2027-01-31",
+      "K-POP广场冬季媒体节12/3–12/27"
+    ]
+  },
+  {
+    "id": "web-lotte-christmas-2026",
+    "title": "롯데월드타워 官方 · 2026 乐天小镇圣诞市集（蚕室）",
+    "url": "https://www.lwt.co.kr/",
+    "platform": "乐天世界塔官网",
+    "retrievedAt": "2026-12-07",
+    "supports": [
+      "2026-11-19至2027-01-03展期",
+      "每日11:30–22:00开放"
+    ]
+  },
+  {
+    "id": "web-mmca-2026",
+    "title": "국립현대미술관 MMCA 官网 · 首尔馆《徐道获个展》与德寿宫馆《巴黎的异乡人》",
+    "url": "https://www.mmca.go.kr/",
+    "platform": "韩国国立现代美术馆官网",
+    "retrievedAt": "2026-12-07",
+    "supports": [
+      "首尔馆与德寿宫馆开放时间及周一休馆",
+      "2026–2027冬季特展展期"
+    ]
+  },
+  {
+    "id": "web-songeun-2026",
+    "title": "송은 SONGEUN 公开信息 · 第26届松隐美术大赏展（清潭）",
+    "url": "https://www.songeun.or.kr/",
+    "platform": "松隐文化财团 / 艺术资讯",
+    "retrievedAt": "2026-12-07",
+    "supports": [
+      "2026-12-16至2027-02-20免费展期",
+      "周一至周六11:00–18:30，周日休"
+    ]
+  },
+  {
+    "id": "web-nmk-2026",
+    "title": "국립중앙박물관 / VisitKorea · V&A 特展《玛丽·安托瓦内特风格》与开放时间",
+    "url": "https://www.museum.go.kr/",
+    "platform": "韩国国立中央博物馆 / VisitKorea",
+    "retrievedAt": "2026-12-07",
+    "supports": [
+      "2026-12-18至2027-03-31特展展期",
+      "09:30–17:30及周三六夜场至21:00"
+    ]
+  },
+  {
+    "id": "web-apma-2026",
+    "title": "아모레퍼시픽미술관 APMA 官网 · 《Sol LeWitt: Open Structure》",
+    "url": "https://apma.amorepacific.com/",
+    "platform": "爱茉莉太平洋美术馆官网",
+    "retrievedAt": "2026-12-07",
+    "supports": [
+      "2026-09-30至2027-02-28展期",
+      "周二至周日10:00–18:00，周一休"
+    ]
+  },
+  {
+    "id": "web-daelim-2026",
+    "title": "대림미술관 官网 · 30周年免费馆藏展《DCF COLLECTION》",
+    "url": "https://www.daelimmuseum.org/",
+    "platform": "大林美术馆官网",
+    "retrievedAt": "2026-12-07",
+    "supports": [
+      "2026-10-30至2027-05-30免费展期",
+      "周二至周日开放，周一休"
+    ]
+  },
+  {
+    "id": "web-arko-2026",
+    "title": "아르코미술관 官网 · 免费展《2026 ARKO LEAP》",
+    "url": "https://www.arko.or.kr/",
+    "platform": "韩国文化艺术委员会官网",
+    "retrievedAt": "2026-12-07",
+    "supports": [
+      "2026-12-18至2027-02-14免费展期",
+      "周二至周日开放，周一休"
+    ]
+  },
+  {
+    "id": "web-seochon-curated-2026",
+    "title": "Visit Seoul / 品牌官网 · 西村三清洞、汉南与圣水香氛文创及慢逛名店公开信息",
+    "url": "https://english.visitseoul.net/",
+    "platform": "Visit Seoul / 品牌官网",
+    "retrievedAt": "2026-12-07",
+    "supports": [
+      "GRANHAND、Pesade、Ofr、保安书房、大悟书店、Archivist、Scoff、Blue Bottle、piknic、LCDC 地址与营业时间"
+    ]
+  },
+  {
+    "id": "xhs-seochon-slowwalk-2026",
+    "title": "小红书 · 首尔西村三清洞独立书店与文创杂货慢逛合集交叉核验",
+    "url": "https://www.xiaohongshu.com/explore/69d76e1c000000001b021b9b",
+    "platform": "小红书",
+    "retrievedAt": "2026-12-07",
+    "supports": [
+      "西村文艺慢逛画风与人气小店筛选"
+    ]
+  },
+  {
+    "id": "web-fashion-flagships-2026",
+    "title": "品牌官网 / Visit Seoul · 圣水·汉南·岛山韩国本土设计师服饰旗舰店公开信息",
+    "url": "https://english.visitseoul.net/",
+    "platform": "品牌官网 / Visit Seoul",
+    "retrievedAt": "2026-12-07",
+    "supports": [
+      "MUSINSA STORE 圣水、ADER ERROR 圣水、GROVE、Depound、RECTO、Sinoon 地址与营业时间"
     ]
   }
 ]

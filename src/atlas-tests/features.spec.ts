@@ -73,7 +73,7 @@ test('events tab displays trip window events without routes', async ({ page }) =
   await page.getByRole('button', { name: '限时活动' }).click();
   await expect(page.locator('.events-section h2')).toHaveText('限时活动');
   await expect(page.locator('.route-card')).toHaveCount(0);
-  await expect(page.locator('.event-card')).toHaveCount(7);
+  await expect(page.locator('.event-card')).toHaveCount(23);
   await page.locator('.event-card .mini-action').first().click();
   await expect(page.locator('.details')).toBeVisible();
 });

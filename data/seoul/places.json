@@ -878,7 +878,6 @@
     "categories": [
       "fashion",
       "shopping",
-      "kpop",
       "indoor"
     ],
     "tags": [
@@ -1090,13 +1089,13 @@
     "cityId": "seoul",
     "regionId": "seongsu",
     "name": "SATUR 圣水旗舰店（Satur House）",
-    "nameKo": "세터 하우스 성수",
+    "nameKo": "SATUR HOUSE (세터하우스 성수)",
     "nameEn": "SATUR House Seongsu",
     "coordinates": [
-      127.04091,
-      37.547951
+      127.061272,
+      37.541357
     ],
-    "addressKo": "서울특별시 성동구 서울숲길 50",
+    "addressKo": "서울특별시 성동구 연무장17길 6",
     "categories": [
       "fashion",
       "shopping",
@@ -1112,15 +1111,16 @@
       "在首尔林一带逛咖啡店时顺路进来试穿当季针织和冬季外套。"
     ],
     "cautions": [
-      "圣水站周边与首尔林各有门店，导航时请确认门牌地址。"
+      "圣水站周边与首尔林各有门店，导航时请确认门牌地址。",
+      "首尔林西侧另设有 세터하우스 서울숲점（상원1길 5），可按当天动线二选一。"
     ],
     "transit": [
       {
-        "station": "纛岛站",
-        "stationKo": "뚝섬",
+        "station": "圣水站",
+        "stationKo": "성수",
         "line": "2",
-        "exit": "8",
-        "walkMinutes": 6
+        "exit": "3",
+        "walkMinutes": 8
       }
     ],
     "hours": {
@@ -1130,12 +1130,14 @@
     "sourceIds": [
       "xhs-seongsu-guide-18",
       "osm-satur-seongsu",
-      "web-hours-official-2026"
+      "web-hours-official-2026",
+      "kakao-local-api-2026"
     ],
     "verifiedAt": "2026-12-07",
     "verification": "cross_checked",
     "landmark": false,
-    "coordinateNote": "坐标取自 OpenStreetMap 所在街巷参考点，具体门牌入口请用 Naver/Kakao 导航核对。"
+    "coordinateNote": "坐标经 Kakao Local API 核验（SATUR HOUSE 연무장17길 6）。",
+    "kakaoPlaceId": "996343563"
   },
   {
     "id": "emis-seongsu",
@@ -1152,7 +1154,6 @@
     "categories": [
       "fashion",
       "shopping",
-      "kpop",
       "indoor"
     ],
     "tags": [
@@ -1247,60 +1248,6 @@
     "landmark": false,
     "coordinateNote": "坐标取自 OpenStreetMap Point Of View 节点。",
     "kakaoPlaceId": "1353841922"
-  },
-  {
-    "id": "kwangya-seoul",
-    "cityId": "seoul",
-    "regionId": "seongsu",
-    "name": "KWANGYA@SEOUL（SM 娱乐官方周边旗舰店）",
-    "nameKo": "광야 서울",
-    "nameEn": "KWANGYA@SEOUL",
-    "coordinates": [
-      127.044301,
-      37.544455
-    ],
-    "addressKo": "서울특별시 성동구 왕십리로 83-21 아크로서울포레스트 디타워 지하 1층",
-    "categories": [
-      "kpop",
-      "shopping",
-      "indoor"
-    ],
-    "tags": [
-      "SM娱乐",
-      "专辑",
-      "应援棒",
-      "追星必去"
-    ],
-    "summary": "SM 娱乐官方线下旗舰空间，位于首尔林站直连大楼地下 1 层，集中发售旗下艺人专辑、应援棒与限定周边。",
-    "experiences": [
-      "打卡大型 LED 艺术墙与艺人签名展柜，现场入手最新专辑、随机卡与冬季限定周边。"
-    ],
-    "cautions": [
-      "回归期或限定周边首发日可能实行现场叫号/预约，出发前留意官方 SNS 公告。"
-    ],
-    "transit": [
-      {
-        "station": "首尔林站",
-        "stationKo": "서울숲",
-        "line": "水仁盆唐线",
-        "exit": "5",
-        "walkMinutes": 1
-      }
-    ],
-    "hours": {
-      "note": "10:30–20:00",
-      "verifiedAt": "2026-12-07"
-    },
-    "sourceIds": [
-      "osm-kwangya-seoul",
-      "kakao-local-api-2026",
-      "web-hours-official-2026"
-    ],
-    "verifiedAt": "2026-12-07",
-    "verification": "cross_checked",
-    "landmark": true,
-    "coordinateNote": "坐标经 Kakao Local API 核验（KWANGYA SEOUL，距原参考点 81 米）。",
-    "kakaoPlaceId": "673687562"
   },
   {
     "id": "dior-seongsu",
@@ -1639,117 +1586,6 @@
     "kakaoPlaceId": "1028436825"
   },
   {
-    "id": "withmuu-hongdae",
-    "cityId": "seoul",
-    "regionId": "hongdae",
-    "name": "WithMuu 弘大 AK Plaza 店（K-pop 专辑与应援棒）",
-    "nameKo": "위드뮤 홍대 AK플라자점",
-    "nameEn": "WithMuu Hongdae AK Plaza",
-    "coordinates": [
-      126.926135,
-      37.55792
-    ],
-    "addressKo": "서울특별시 마포구 양화로 188 애경타워 2층",
-    "categories": [
-      "kpop",
-      "shopping",
-      "indoor"
-    ],
-    "tags": [
-      "专辑店",
-      "应援棒墙",
-      "签名专",
-      "弘大追星"
-    ],
-    "summary": "弘大入口站直连 AK Plaza 2 楼的大型 K-pop 实体旗舰店，整面应援棒墙与当季回归新专非常齐全。",
-    "experiences": [
-      "逛完专辑和应援棒可顺路在同栋楼逛 Animate 与谷子周边店。"
-    ],
-    "cautions": [
-      "热门团体特典或线下快闪期间可能发号码牌限流，建议先确认当天库存。"
-    ],
-    "transit": [
-      {
-        "station": "弘大入口站",
-        "stationKo": "홍대입구",
-        "line": "2",
-        "exit": "4",
-        "walkMinutes": 1
-      }
-    ],
-    "hours": {
-      "note": "周一至周五 11:00–22:00；周末 10:30–22:00",
-      "verifiedAt": "2026-12-07"
-    },
-    "sourceIds": [
-      "xhs-hongdae-kpop-guide",
-      "osm-withmuu-hongdae",
-      "kakao-local-api-2026",
-      "web-hours-official-2026"
-    ],
-    "verifiedAt": "2026-12-07",
-    "verification": "cross_checked",
-    "landmark": true,
-    "coordinateNote": "坐标取自 OpenStreetMap 애경타워(양화로 188) 建筑位置。",
-    "kakaoPlaceId": "50787517"
-  },
-  {
-    "id": "the-samee-yg",
-    "cityId": "seoul",
-    "regionId": "hongdae",
-    "name": "The SameE 合井（YG 官方周边咖啡空间）",
-    "nameKo": "더세임 합정점",
-    "nameEn": "the SameE Hapjeong (YG)",
-    "coordinates": [
-      126.907728,
-      37.549259
-    ],
-    "addressKo": "서울특별시 마포구 희우정로1길 6-3",
-    "categories": [
-      "kpop",
-      "cafe",
-      "shopping",
-      "indoor"
-    ],
-    "tags": [
-      "YG娱乐",
-      "BLACKPINK",
-      "BABYMONSTER",
-      "TREASURE"
-    ],
-    "summary": "正对 YG Entertainment 总部大楼的官方粉丝周边与咖啡空间，地下一层可买官方专辑、应援棒与画报周边。",
-    "experiences": [
-      "在一楼点杯咖啡看对面 YG 大楼打卡，再去地下周边区挑团专与限定小物。"
-    ],
-    "cautions": [
-      "位于合井站西侧步行约 8 分钟，周边多居民区，户外拍照请保持安静。"
-    ],
-    "transit": [
-      {
-        "station": "合井站",
-        "stationKo": "합정",
-        "line": "2",
-        "exit": "8",
-        "walkMinutes": 8
-      }
-    ],
-    "hours": {
-      "note": "10:30–20:00",
-      "verifiedAt": "2026-12-07"
-    },
-    "sourceIds": [
-      "xhs-hongdae-kpop-guide",
-      "osm-the-samee-yg",
-      "kakao-local-api-2026",
-      "web-hours-official-2026"
-    ],
-    "verifiedAt": "2026-12-07",
-    "verification": "cross_checked",
-    "landmark": false,
-    "coordinateNote": "坐标取自 OpenStreetMap 희우정로1길 6-3 建筑轮廓。",
-    "kakaoPlaceId": "1232122741"
-  },
-  {
     "id": "hongdae-busking-street",
     "cityId": "seoul",
     "regionId": "hongdae",
@@ -1762,7 +1598,6 @@
     ],
     "addressKo": "서울특별시 마포구 어울마당로 112 일대",
     "categories": [
-      "kpop",
       "night",
       "entertainment",
       "outdoor"
@@ -1806,61 +1641,6 @@
     "verification": "cross_checked",
     "landmark": true,
     "coordinateNote": "坐标取自 OpenStreetMap 어울마당로 112 步行街核心段。"
-  },
-  {
-    "id": "hottracks-hapjeong",
-    "cityId": "seoul",
-    "regionId": "hongdae",
-    "name": "Hottracks 唱片文创 · 合井教保文库店",
-    "nameKo": "핫트랙스 합정점",
-    "nameEn": "Hottracks Hapjeong",
-    "coordinates": [
-      126.912103,
-      37.549694
-    ],
-    "addressKo": "서울특별시 마포구 월드컵로3길 14 마포한강푸르지오 2차 지하 1층",
-    "categories": [
-      "kpop",
-      "bookstore",
-      "shopping",
-      "indoor"
-    ],
-    "tags": [
-      "专辑",
-      "黑胶",
-      "文创",
-      "合井站直连"
-    ],
-    "summary": "合井站直连教保文库内的唱片与文创区，相比明洞更宽敞安静，适合慢慢挑 K-pop 专辑、黑胶与韩系文具。",
-    "experiences": [
-      "逛完合井/YG 顺路从地下通道进店吹暖气，一次性买齐专辑和新年文具。"
-    ],
-    "cautions": [
-      "唱片区在教保文库合井店 B1 内部，具体营业与节假日安排以现场公告为准。"
-    ],
-    "transit": [
-      {
-        "station": "合井站",
-        "stationKo": "합정",
-        "line": "2",
-        "exit": "8",
-        "walkMinutes": 2
-      }
-    ],
-    "hours": {
-      "note": "10:30–22:00",
-      "verifiedAt": "2026-12-07"
-    },
-    "sourceIds": [
-      "osm-hottracks-hapjeong",
-      "kakao-local-api-2026",
-      "web-hours-official-2026"
-    ],
-    "verifiedAt": "2026-12-07",
-    "verification": "cross_checked",
-    "landmark": false,
-    "coordinateNote": "坐标经 Kakao Local API 核验（핫트랙스 합정점，距原参考点 153 米）。",
-    "kakaoPlaceId": "2116363596"
   },
   {
     "id": "ader-error-hongdae",
@@ -2357,13 +2137,13 @@
     "cityId": "seoul",
     "regionId": "hongdae",
     "name": "Butter Bakery 延南洞（小花黄油烘焙）",
-    "nameKo": "버터베이커리 연남",
+    "nameKo": "버터베이커리",
     "nameEn": "Butter Bakery Yeonnam",
     "coordinates": [
-      126.925088,
-      37.564563
+      126.924022,
+      37.55997
     ],
-    "addressKo": "서울특별시 마포구 성미산로 167",
+    "addressKo": "서울특별시 마포구 동교로 226",
     "categories": [
       "dessert",
       "cafe",
@@ -2385,9 +2165,9 @@
       {
         "station": "弘大入口站",
         "stationKo": "홍대입구",
-        "line": "2",
+        "line": "2/机场铁路/京义中央线",
         "exit": "3",
-        "walkMinutes": 10
+        "walkMinutes": 4
       }
     ],
     "hours": {
@@ -2397,12 +2177,14 @@
     "sourceIds": [
       "xhs-cafe-layered-yeonnam",
       "osm-butter-bakery-yeonnam",
-      "web-hours-official-2026"
+      "web-hours-official-2026",
+      "kakao-local-api-2026"
     ],
     "verifiedAt": "2026-12-07",
     "verification": "cross_checked",
     "landmark": false,
-    "coordinateNote": "坐标取自 OpenStreetMap 성미산로 167 附近门牌点。"
+    "coordinateNote": "坐标经 Kakao Local API 核验（버터베이커리 동교로 226）。",
+    "kakaoPlaceId": "1091899376"
   },
   {
     "id": "baeknyeon-samgyetang-hongdae",
@@ -2633,7 +2415,6 @@
     "categories": [
       "fashion",
       "shopping",
-      "kpop",
       "indoor"
     ],
     "tags": [
@@ -2689,7 +2470,6 @@
     "categories": [
       "fashion",
       "shopping",
-      "kpop",
       "indoor"
     ],
     "tags": [
@@ -2896,58 +2676,6 @@
     "kakaoPlaceId": "1832003484"
   },
   {
-    "id": "platform-place-hannam",
-    "cityId": "seoul",
-    "regionId": "hannam",
-    "name": "Platform Place 汉南买手店",
-    "nameKo": "플랫폼플레이스 한남점",
-    "nameEn": "Platform Place Hannam",
-    "coordinates": [
-      127.000289,
-      37.536904
-    ],
-    "addressKo": "서울특별시 용산구 이태원로 247",
-    "categories": [
-      "boutique",
-      "fashion",
-      "lifestyle",
-      "shopping",
-      "indoor"
-    ],
-    "tags": [
-      "买手集合店",
-      "50+品牌",
-      "服饰生活小物"
-    ],
-    "summary": "汇集 50 多个韩国本土与海外潮流生活品牌的集合买手店，服饰、鞋包、香氛和设计日用品一站式查漏补缺。",
-    "experiences": [
-      "适合不想东奔西跑时进来按风格挑单品，选品偏向耐看实穿。"
-    ],
-    "cautions": [
-      "【营业状态预警】经 Kakao Map 与韩媒公开资料交叉核验，该汉南门店疑似已闭店/撤店，行前请确认是否仍营业或改逛周边买手店。",
-      "紧邻汉江镇主街，逛完可直接回地铁 1 号或 3 号口。"
-    ],
-    "transit": [
-      {
-        "station": "汉江镇站",
-        "stationKo": "한강진",
-        "line": "6",
-        "exit": "1",
-        "walkMinutes": 4
-      }
-    ],
-    "hours": "unknown",
-    "sourceIds": [
-      "xhs-hannam-shopping-route",
-      "osm-platform-place-hannam",
-      "kakao-local-api-2026"
-    ],
-    "verifiedAt": "2026-12-07",
-    "verification": "stale",
-    "landmark": false,
-    "coordinateNote": "坐标取自 OpenStreetMap 이태원로 247 门牌点。"
-  },
-  {
     "id": "leeum-museum",
     "cityId": "seoul",
     "regionId": "hannam",
@@ -3019,7 +2747,6 @@
     "addressKo": "서울특별시 용산구 이태원로 246",
     "categories": [
       "design",
-      "kpop",
       "photography",
       "indoor"
     ],
@@ -3574,115 +3301,6 @@
     "kakaoPlaceId": "10327558"
   },
   {
-    "id": "music-korea-myeongdong",
-    "cityId": "seoul",
-    "regionId": "jongno",
-    "name": "Music Korea 明洞总店（K-pop 专辑老店）",
-    "nameKo": "뮤직코리아 2호점",
-    "nameEn": "Music Korea Myeongdong",
-    "coordinates": [
-      126.986577,
-      37.560717
-    ],
-    "addressKo": "서울특별시 중구 퇴계로 134",
-    "categories": [
-      "kpop",
-      "shopping",
-      "indoor"
-    ],
-    "tags": [
-      "K-pop专辑",
-      "Hanteo销量",
-      "应援棒",
-      "明洞追星"
-    ],
-    "summary": "明洞最具知名度的老牌 K-pop 实体专辑店，位于 Nature Republic 楼上 3 层，新专、官方应援棒与画报周边非常全。",
-    "experiences": [
-      "逛明洞时顺路上楼挑本命新专和官周，买完还常附赠店面小礼或海报。"
-    ],
-    "cautions": [
-      "原明洞 1 号店（명동8길 52）已闭店，已同步更新为现营业的明洞 2 号店（퇴계로 134，明洞站旁）。",
-      "入口在美妆店旁的楼梯/电梯间，注意抬头看 3 楼招牌。"
-    ],
-    "transit": [
-      {
-        "station": "明洞站",
-        "stationKo": "명동",
-        "line": "4",
-        "exit": "6",
-        "walkMinutes": 2
-      }
-    ],
-    "hours": {
-      "note": "10:00–22:00",
-      "verifiedAt": "2026-12-07"
-    },
-    "sourceIds": [
-      "osm-music-korea-myeongdong",
-      "kakao-local-api-2026",
-      "web-hours-official-2026"
-    ],
-    "verifiedAt": "2026-12-07",
-    "verification": "cross_checked",
-    "landmark": false,
-    "coordinateNote": "坐标经 Kakao Local API 核验（뮤직코리아 2호점，距原参考点 330 米）。",
-    "kakaoPlaceId": "1299430940"
-  },
-  {
-    "id": "myeongdong-underground-kpop",
-    "cityId": "seoul",
-    "regionId": "jongno",
-    "name": "明洞站地下购物中心（K-pop 唱片与小卡区）",
-    "nameKo": "명동역 지하쇼핑센터",
-    "nameEn": "Myeongdong Underground Shopping Center",
-    "coordinates": [
-      126.98537,
-      37.560858
-    ],
-    "addressKo": "서울특별시 중구 퇴계로 지하 124",
-    "categories": [
-      "kpop",
-      "shopping",
-      "indoor"
-    ],
-    "tags": [
-      "平价专辑",
-      "旧专淘货",
-      "地下避寒",
-      "Buruttrak"
-    ],
-    "summary": "明洞站地下连廊里聚集多家老牌平价唱片摊（如 Buruttrak 等），除了当季新专，还能淘到不少绝版旧专与明星周边。",
-    "experiences": [
-      "冬天怕冷可以直接在地下通道货比两三家，买完专辑再出站逛街。"
-    ],
-    "cautions": [
-      "部分小摊现金和刷卡价格可能不同，结账前先问清是否含海报及退税。"
-    ],
-    "transit": [
-      {
-        "station": "明洞站",
-        "stationKo": "명동",
-        "line": "4",
-        "exit": "6",
-        "walkMinutes": 1
-      }
-    ],
-    "hours": {
-      "note": "10:00–23:00（各商铺营业与公休略有差异）",
-      "verifiedAt": "2026-12-07"
-    },
-    "sourceIds": [
-      "osm-myeongdong-underground",
-      "kakao-local-api-2026",
-      "web-hours-official-2026"
-    ],
-    "verifiedAt": "2026-12-07",
-    "verification": "cross_checked",
-    "landmark": false,
-    "coordinateNote": "坐标经 Kakao Local API 核验（명동역지하쇼핑센터，距原参考点 52 米）。",
-    "kakaoPlaceId": "18525454"
-  },
-  {
     "id": "olive-young-myeongdong-town",
     "cityId": "seoul",
     "regionId": "jongno",
@@ -4077,7 +3695,6 @@
       "mall",
       "popup",
       "fashion",
-      "kpop",
       "dessert",
       "indoor"
     ],
@@ -4186,62 +3803,6 @@
     "kakaoPlaceId": "10952963"
   },
   {
-    "id": "k-star-road-cheongdam",
-    "cityId": "seoul",
-    "regionId": "gangnam",
-    "name": "清潭 K-Star Road（韩流明星街）",
-    "nameKo": "한류스타거리",
-    "nameEn": "K-Star Road Cheongdam",
-    "coordinates": [
-      127.040428,
-      37.527454
-    ],
-    "addressKo": "서울특별시 강남구 압구정로 407 일대",
-    "categories": [
-      "kpop",
-      "photography",
-      "outdoor"
-    ],
-    "tags": [
-      "江南熊",
-      "K-pop朝圣",
-      "清潭名品街"
-    ],
-    "summary": "从狎鸥亭罗德奥站出发向清潭洞延伸的韩流主题大道，沿街排列 EXO、BTS、SHINee、少女时代等 K-pop 团体彩绘江南熊雕塑。",
-    "experiences": [
-      "找本命团体的专属彩绘熊合影，顺路逛清潭奢侈品旗舰街区与周边买手店。"
-    ],
-    "cautions": [
-      "为开放式城市街道，冬季拍照注意路边车辆。"
-    ],
-    "transit": [
-      {
-        "station": "狎鸥亭罗德奥站",
-        "stationKo": "압구정로데오",
-        "line": "水仁盆唐线",
-        "exit": "2",
-        "walkMinutes": 1
-      }
-    ],
-    "hours": {
-      "note": "00:00–24:00（开放式街区全天可逛）",
-      "verifiedAt": "2026-12-07"
-    },
-    "priceKrw": {
-      "min": 0,
-      "max": 0,
-      "per": "entry"
-    },
-    "sourceIds": [
-      "osm-kstar-road",
-      "web-hours-official-2026"
-    ],
-    "verifiedAt": "2026-12-07",
-    "verification": "cross_checked",
-    "landmark": false,
-    "coordinateNote": "坐标取自 OpenStreetMap 狎鸥亭罗德奥站起点参考点。"
-  },
-  {
     "id": "wiggle-wiggle-dosan",
     "cityId": "seoul",
     "regionId": "gangnam",
@@ -4257,7 +3818,6 @@
       "design",
       "photography",
       "shopping",
-      "kpop",
       "indoor"
     ],
     "tags": [
@@ -4296,58 +3856,6 @@
     "landmark": false,
     "coordinateNote": "坐标经 Kakao Local API 核验（위글위글집 도산，距原参考点 203 米）。",
     "kakaoPlaceId": "45465990"
-  },
-  {
-    "id": "minute-papillon-cheongdam",
-    "cityId": "seoul",
-    "regionId": "gangnam",
-    "name": "Minute Papillon 清潭吉拿棒咖啡馆",
-    "nameKo": "미뉴트빠삐용 청담",
-    "nameEn": "Minute Papillon Cheongdam",
-    "coordinates": [
-      127.038034,
-      37.525725
-    ],
-    "addressKo": "서울특별시 강남구 도산대로51길 37",
-    "categories": [
-      "dessert",
-      "cafe",
-      "photography",
-      "indoor"
-    ],
-    "tags": [
-      "法式剧院风",
-      "吉拿棒",
-      "蘸酱甜品",
-      "狎鸥亭甜品"
-    ],
-    "summary": "复古巴黎剧院风格的现炸吉拿棒专门店，热乎酥脆的吉拿棒搭配浓郁巧克力/花生酱/蘸料，冬天吃幸福感拉满。",
-    "experiences": [
-      "点一份 5 根装原味吉拿棒配深巧克力蘸酱和热美式，外带通常比堂食快。"
-    ],
-    "cautions": [
-      "【营业状态预警】经 Kakao Map 与公开百科交叉核验，清潭店据报已停业（폐업），建议改去岛山周边其他甜品店。",
-      "人气很高，周末下午可能需通过现场机器或 CatchTable 候位。"
-    ],
-    "transit": [
-      {
-        "station": "狎鸥亭罗德奥站",
-        "stationKo": "압구정로데오",
-        "line": "水仁盆唐线",
-        "exit": "5",
-        "walkMinutes": 5
-      }
-    ],
-    "hours": "unknown",
-    "reservation": "recommended",
-    "sourceIds": [
-      "osm-minute-papillon",
-      "kakao-local-api-2026"
-    ],
-    "verifiedAt": "2026-12-07",
-    "verification": "stale",
-    "landmark": false,
-    "coordinateNote": "坐标取自 OpenStreetMap 도산대로51길 37 门牌点。"
   },
   {
     "id": "haus-dosan",
@@ -5183,57 +4691,6 @@
     "kakaoPlaceId": "8638884"
   },
   {
-    "id": "ku-hwajeong-gym",
-    "cityId": "seoul",
-    "regionId": "anam",
-    "name": "高丽大学化汀体育馆",
-    "nameKo": "고려대학교 화정체육관",
-    "nameEn": "Korea University Hwajeong Gymnasium",
-    "coordinates": [
-      127.024901,
-      37.592539
-    ],
-    "addressKo": "서울특별시 성북구 안암로 145",
-    "categories": [
-      "kpop",
-      "campus",
-      "entertainment",
-      "indoor"
-    ],
-    "tags": [
-      "K-pop演出场馆",
-      "粉丝见面会",
-      "高丽大校内"
-    ],
-    "summary": "首尔高频举办 K-pop 粉丝见面会、年末拼盘与小型演唱会的经典室内场馆，就在高丽大住宿区坡顶；冬季上坡风大建议穿防风外套。",
-    "experiences": [
-      "如有年末或 1 月初本命演出/FM，从安岩住宿区步行或搭校内循环巴即可轻松往返，免去跨区散场打车难。"
-    ],
-    "cautions": [
-      "非演出日仅可外观；上坡路较陡且冬季易结冰，演出现场需凭官方票务入场。"
-    ],
-    "transit": [
-      {
-        "station": "安岩站",
-        "stationKo": "안암",
-        "line": "6",
-        "exit": "1",
-        "walkMinutes": 12
-      }
-    ],
-    "hours": "unknown",
-    "reservation": "required",
-    "sourceIds": [
-      "web-ku-hwajeong",
-      "kakao-local-api-2026"
-    ],
-    "verifiedAt": "2026-12-07",
-    "verification": "cross_checked",
-    "landmark": true,
-    "coordinateNote": "坐标取自 OpenStreetMap 화정체육관 精确建筑轮廓（way/172672467）。",
-    "kakaoPlaceId": "13314631"
-  },
-  {
     "id": "anam-chamsari-street",
     "cityId": "seoul",
     "regionId": "anam",
@@ -5461,5 +4918,1304 @@
     "landmark": false,
     "coordinateNote": "坐标经 Kakao Local API 核验（고대삼성 삼통치킨 고대본점，距原参考点 23 米）。",
     "kakaoPlaceId": "12274642"
+  },
+  {
+    "id": "mmca-seoul",
+    "cityId": "seoul",
+    "regionId": "jongno",
+    "name": "国立现代美术馆 首尔馆（MMCA Seoul）",
+    "nameKo": "국립현대미술관 서울",
+    "nameEn": "MMCA Seoul",
+    "coordinates": [
+      126.980098,
+      37.578627
+    ],
+    "addressKo": "서울특별시 종로구 삼청로 30",
+    "categories": [
+      "museum",
+      "exhibition",
+      "design",
+      "photography",
+      "indoor"
+    ],
+    "tags": [
+      "徐道获个展",
+      "当代艺术",
+      "零下避寒看展"
+    ],
+    "summary": "景福宫东侧三清洞必去当代美术馆，红砖与通透玻璃中庭极出片；2026 冬季主打《徐道获个展》（至 2027/2/9），周三/六 18:00–21:00 夜场免费。",
+    "experiences": [
+      "寒潮天或下午逛完三清洞直接进馆慢看徐道获大型空间织物装置，馆内设计商店与咖啡厅也很耐逛。",
+      "周三或周六 18:00 后可享夜场免费观展（最后入场 20:00）。"
+    ],
+    "cautions": [
+      "每周一与 1 月 1 日闭馆；周日/平日 17:00 停止入场，别卡点压线。"
+    ],
+    "transit": [
+      {
+        "station": "安国站",
+        "stationKo": "안국",
+        "line": "3",
+        "exit": "1",
+        "walkMinutes": 10
+      }
+    ],
+    "hours": {
+      "note": "周二/四/五/日 10:00–18:00；周三/六 10:00–21:00（周一与元旦闭馆）",
+      "closedDays": [
+        "mon"
+      ],
+      "verifiedAt": "2026-12-07"
+    },
+    "priceKrw": {
+      "min": 2000,
+      "max": 7000,
+      "per": "entry"
+    },
+    "reservation": "none",
+    "kakaoPlaceId": "17952661",
+    "sourceIds": [
+      "web-mmca-2026",
+      "kakao-local-api-2026"
+    ],
+    "verifiedAt": "2026-12-07",
+    "verification": "cross_checked",
+    "landmark": true,
+    "coordinateNote": "坐标经 Kakao Local API 核验（국립현대미술관 서울）。"
+  },
+  {
+    "id": "songeun-art-space",
+    "cityId": "seoul",
+    "regionId": "gangnam",
+    "name": "松隐艺术空间（SongEun Art Space）",
+    "nameKo": "송은",
+    "nameEn": "SONGEUN",
+    "coordinates": [
+      127.04412,
+      37.524163
+    ],
+    "addressKo": "서울특별시 강남구 도산대로 441",
+    "categories": [
+      "museum",
+      "exhibition",
+      "design",
+      "photography",
+      "indoor"
+    ],
+    "tags": [
+      "赫尔佐格建筑",
+      "免费当代展",
+      "清潭必去"
+    ],
+    "summary": "瑞士建筑大师赫尔佐格与德梅隆操刀的极简三角清水混凝土美术馆；2026/12/16–2027/2/20 举办免费《第 26 届松隐美术大赏展》。",
+    "experiences": [
+      "即便不为特定艺术家，单是旋转楼梯、混凝土光影大厅与地下展厅的建筑动线就值回专程一趟。",
+      "逛完清潭/岛山街区顺路进来暖和看展，空间安静高级。"
+    ],
+    "cautions": [
+      "每周日及韩国法定公休日闭馆（12/25、1/1 休馆），且常需官网免费预约时段。"
+    ],
+    "transit": [
+      {
+        "station": "清潭站",
+        "stationKo": "청담",
+        "line": "7",
+        "exit": "9",
+        "walkMinutes": 10
+      }
+    ],
+    "hours": {
+      "note": "周一至周六 11:00–18:30（最后入场 18:10；周日与法定假日闭馆）",
+      "closedDays": [
+        "sun",
+        "holiday"
+      ],
+      "verifiedAt": "2026-12-07"
+    },
+    "priceKrw": {
+      "min": 0,
+      "max": 0,
+      "per": "entry"
+    },
+    "reservation": "recommended",
+    "kakaoPlaceId": "12964941",
+    "sourceIds": [
+      "web-songeun-2026",
+      "kakao-local-api-2026"
+    ],
+    "verifiedAt": "2026-12-07",
+    "verification": "cross_checked",
+    "landmark": true,
+    "coordinateNote": "坐标经 Kakao Local API 核验（송은）。"
+  },
+  {
+    "id": "national-museum-korea",
+    "cityId": "seoul",
+    "regionId": "hannam",
+    "name": "韩国国立中央博物馆",
+    "nameKo": "국립중앙박물관",
+    "nameEn": "National Museum of Korea",
+    "coordinates": [
+      126.980187,
+      37.523922
+    ],
+    "addressKo": "서울특별시 용산구 서빙고로 137",
+    "categories": [
+      "museum",
+      "exhibition",
+      "history",
+      "design",
+      "indoor"
+    ],
+    "tags": [
+      "思惟之室",
+      "V&A玛丽安托瓦内特展",
+      "博物馆文创"
+    ],
+    "summary": "常设展免费、空间宏大且文创店（MU:DS）极好买；2026/12/18 起举办 V&A 联合特展《玛丽·安托瓦内特风格》，大堂框景直望南山塔。",
+    "experiences": [
+      "必去 2 楼静谧震撼的《思惟之室》（两尊国宝半跏思惟像），再去 1 楼 MU:DS 文创店淘高颜值青瓷/螺钿周边。",
+      "2026/12/18 后可看 V&A 联合特展《玛丽·安托瓦内特风格》，零下寒潮天泡半天最舒服。"
+    ],
+    "cautions": [
+      "常设展免费免预约，V&A 特展需提前线上购票；1 月 1 日闭馆，周三/六延长开放至 21:00。"
+    ],
+    "transit": [
+      {
+        "station": "二村站",
+        "stationKo": "이촌",
+        "line": "4/京义中央线",
+        "exit": "2",
+        "walkMinutes": 4
+      }
+    ],
+    "hours": {
+      "note": "周日/一/二/四/五 09:30–17:30；周三/六 09:30–21:00（元旦闭馆）",
+      "verifiedAt": "2026-12-07"
+    },
+    "priceKrw": {
+      "min": 0,
+      "max": 20000,
+      "per": "entry"
+    },
+    "reservation": "recommended",
+    "kakaoPlaceId": "8830150",
+    "sourceIds": [
+      "web-nmk-2026",
+      "kakao-local-api-2026"
+    ],
+    "verifiedAt": "2026-12-07",
+    "verification": "cross_checked",
+    "landmark": true,
+    "coordinateNote": "坐标经 Kakao Local API 核验（국립중앙박물관）。"
+  },
+  {
+    "id": "mmca-deoksugung",
+    "cityId": "seoul",
+    "regionId": "jongno",
+    "name": "国立现代美术馆 德寿宫馆（MMCA Deoksugung）",
+    "nameKo": "국립현대미술관 덕수궁",
+    "nameEn": "MMCA Deoksugung",
+    "coordinates": [
+      126.97374,
+      37.565938
+    ],
+    "addressKo": "서울특별시 중구 세종대로 99",
+    "categories": [
+      "museum",
+      "exhibition",
+      "history",
+      "photography",
+      "indoor"
+    ],
+    "tags": [
+      "石造殿古建",
+      "巴黎的异乡人特展",
+      "德寿宫石墙路"
+    ],
+    "summary": "藏在德寿宫百年新古典石造殿内的美术馆，红砖冬雪配洋馆极其浪漫；2026/12/17 重开并推出韩法建交 140 周年大展《巴黎的异乡人》。",
+    "experiences": [
+      "先沿德寿宫石墙路散步进大汉门，在古典穹顶展厅里看二战后旅法韩国艺术家特展，傍晚顺路去清溪川/明洞看灯。"
+    ],
+    "cautions": [
+      "每周一与 1 月 1 日闭馆；进入美术馆需先购德寿宫门票（约 1,000 KRW），周三/六夜场注意大汉门 20:00 停止入宫。"
+    ],
+    "transit": [
+      {
+        "station": "市厅站",
+        "stationKo": "시청",
+        "line": "1/2",
+        "exit": "2",
+        "walkMinutes": 3
+      }
+    ],
+    "hours": {
+      "note": "周二/四/五/日 10:00–18:00；周三/六 10:00–21:00（周一与元旦闭馆）",
+      "closedDays": [
+        "mon"
+      ],
+      "verifiedAt": "2026-12-07"
+    },
+    "priceKrw": {
+      "min": 2000,
+      "max": 5000,
+      "per": "entry"
+    },
+    "reservation": "none",
+    "kakaoPlaceId": "7836503",
+    "sourceIds": [
+      "web-mmca-2026",
+      "kakao-local-api-2026"
+    ],
+    "verifiedAt": "2026-12-07",
+    "verification": "cross_checked",
+    "landmark": true,
+    "coordinateNote": "坐标经 Kakao Local API 核验（국립현대미술관 덕수궁）。"
+  },
+  {
+    "id": "apma-yongsan",
+    "cityId": "seoul",
+    "regionId": "hannam",
+    "name": "爱茉莉太平洋美术馆（APMA）",
+    "nameKo": "아모레퍼시픽미술관",
+    "nameEn": "Amorepacific Museum of Art",
+    "coordinates": [
+      126.968458,
+      37.529124
+    ],
+    "addressKo": "서울특별시 용산구 한강대로 100",
+    "categories": [
+      "museum",
+      "exhibition",
+      "design",
+      "photography",
+      "indoor"
+    ],
+    "tags": [
+      "Sol LeWitt大展",
+      "奇普菲尔德建筑",
+      "龙山看展"
+    ],
+    "summary": "大卫·奇普菲尔德设计的极简建筑总部地下 1 层美术馆；2026 冬季展出概念艺术大师《Sol LeWitt: Open Structure》（至 2027/2/28），出片又震撼。",
+    "experiences": [
+      "看完 Sol LeWitt 巨幅几何墙绘，上楼顺便逛建筑中庭、OSULLOC 茶室与 B1 美妆选品空间，全程室内不怕寒风。"
+    ],
+    "cautions": [
+      "每周一与 1 月 1 日闭馆；热门特展周末建议提前在官网预约入场时段，17:30 停止入场。"
+    ],
+    "transit": [
+      {
+        "station": "新龙山站",
+        "stationKo": "신용산",
+        "line": "4",
+        "exit": "2",
+        "walkMinutes": 2
+      }
+    ],
+    "hours": {
+      "note": "周二至周日 10:00–18:00（最后入场 17:30；周一与元旦闭馆）",
+      "closedDays": [
+        "mon"
+      ],
+      "verifiedAt": "2026-12-07"
+    },
+    "priceKrw": {
+      "min": 15000,
+      "max": 18000,
+      "per": "entry"
+    },
+    "reservation": "recommended",
+    "kakaoPlaceId": "12099818",
+    "sourceIds": [
+      "web-apma-2026",
+      "kakao-local-api-2026"
+    ],
+    "verifiedAt": "2026-12-07",
+    "verification": "cross_checked",
+    "landmark": true,
+    "coordinateNote": "坐标经 Kakao Local API 核验（아모레퍼시픽미술관）。"
+  },
+  {
+    "id": "daelim-museum",
+    "cityId": "seoul",
+    "regionId": "jongno",
+    "name": "大林美术馆（Daelim Museum）",
+    "nameKo": "대림미술관",
+    "nameEn": "Daelim Museum",
+    "coordinates": [
+      126.973362,
+      37.577545
+    ],
+    "addressKo": "서울특별시 종로구 자하문로4길 21",
+    "categories": [
+      "museum",
+      "exhibition",
+      "photography",
+      "design",
+      "indoor"
+    ],
+    "tags": [
+      "30周年免费展",
+      "西村起点",
+      "当代艺术"
+    ],
+    "summary": "坐落西村静巷的小体量潮流设计美术馆；2026/10/30–2027/5/30 推出 30 周年免费《DCF COLLECTION》馆藏展（含毕加索、白南准等名作），隔壁就是 GRANHAND。",
+    "experiences": [
+      "免费看展 40 分钟刚刚好，出门走两步就能连逛 GRANHAND 西村、保安书房和西村咖啡巷。"
+    ],
+    "cautions": [
+      "每周一与 1 月 1 日闭馆；免费展亦建议提前在官网/现场扫码登记入场。"
+    ],
+    "transit": [
+      {
+        "station": "景福宫站",
+        "stationKo": "경복궁",
+        "line": "3",
+        "exit": "3",
+        "walkMinutes": 4
+      }
+    ],
+    "hours": {
+      "note": "周二至周五及周日 11:00–18:00；周六 11:00–20:00（周一与元旦闭馆）",
+      "closedDays": [
+        "mon"
+      ],
+      "verifiedAt": "2026-12-07"
+    },
+    "priceKrw": {
+      "min": 0,
+      "max": 0,
+      "per": "entry"
+    },
+    "reservation": "recommended",
+    "kakaoPlaceId": "8299285",
+    "sourceIds": [
+      "web-daelim-2026",
+      "kakao-local-api-2026"
+    ],
+    "verifiedAt": "2026-12-07",
+    "verification": "cross_checked",
+    "landmark": false,
+    "coordinateNote": "坐标经 Kakao Local API 核验（대림미술관）。"
+  },
+  {
+    "id": "arko-art-center",
+    "cityId": "seoul",
+    "regionId": "anam",
+    "name": "Arko 美术馆（大学路 / 惠化）",
+    "nameKo": "아르코미술관",
+    "nameEn": "Arko Art Center",
+    "coordinates": [
+      127.003238,
+      37.580462
+    ],
+    "addressKo": "서울특별시 종로구 동숭길 3",
+    "categories": [
+      "museum",
+      "exhibition",
+      "design",
+      "indoor"
+    ],
+    "tags": [
+      "金寿根红砖建筑",
+      "免费展",
+      "近高丽大"
+    ],
+    "summary": "韩国建筑大师金寿根打造的红砖地标美术馆，距高丽大/安岩住宿区仅十几分钟车程；2026/12/18–2027/2/14 免费展出《2026 ARKO LEAP》。",
+    "experiences": [
+      "住高丽大不想跑远时，搭公交直达惠化马罗尼埃公园，免费看展再顺路逛大学路独立小剧场街与咖啡店。"
+    ],
+    "cautions": [
+      "每周一与 1 月 1 日闭馆；周三延长开放至 21:00。"
+    ],
+    "transit": [
+      {
+        "station": "惠化站",
+        "stationKo": "혜화",
+        "line": "4",
+        "exit": "2",
+        "walkMinutes": 2
+      }
+    ],
+    "hours": {
+      "note": "周二/四/五/六/日 11:00–19:00；周三 11:00–21:00（周一与元旦闭馆）",
+      "closedDays": [
+        "mon"
+      ],
+      "verifiedAt": "2026-12-07"
+    },
+    "priceKrw": {
+      "min": 0,
+      "max": 0,
+      "per": "entry"
+    },
+    "reservation": "none",
+    "kakaoPlaceId": "7991363",
+    "sourceIds": [
+      "web-arko-2026",
+      "kakao-local-api-2026"
+    ],
+    "verifiedAt": "2026-12-07",
+    "verification": "cross_checked",
+    "landmark": true,
+    "coordinateNote": "坐标经 Kakao Local API 核验（아르코미술관）。"
+  },
+  {
+    "id": "granhand-seochon",
+    "cityId": "seoul",
+    "regionId": "jongno",
+    "name": "GRANHAND 西村香氛店",
+    "nameKo": "그랑핸드 서촌",
+    "nameEn": "GRANHAND Seochon",
+    "coordinates": [
+      126.973023,
+      37.57723
+    ],
+    "addressKo": "서울특별시 종로구 자하문로4길 14-2",
+    "categories": [
+      "beauty",
+      "lifestyle",
+      "design",
+      "shopping",
+      "indoor"
+    ],
+    "tags": [
+      "小众韩系香氛",
+      "免费定制印字",
+      "西村必逛"
+    ],
+    "summary": "韩国口碑极高的本土香氛品牌西村门店，老宅木质空间里可慢慢试闻多款木质/茶香/草本调，购买可享免费现场英文印字服务。",
+    "experiences": [
+      "试闻人气款 Susie Salmon、Marine Orchid 或 Kyoto 线香，印上名字当首尔伴手礼极有质感。"
+    ],
+    "cautions": [
+      "门店小巧，周末午后可能需门外稍候限流进入。"
+    ],
+    "transit": [
+      {
+        "station": "景福宫站",
+        "stationKo": "경복궁",
+        "line": "3",
+        "exit": "3",
+        "walkMinutes": 4
+      }
+    ],
+    "hours": {
+      "note": "11:30–20:30",
+      "verifiedAt": "2026-12-07"
+    },
+    "priceKrw": {
+      "min": 25000,
+      "max": 60000,
+      "per": "item"
+    },
+    "reservation": "none",
+    "kakaoPlaceId": "1738151085",
+    "sourceIds": [
+      "web-seochon-curated-2026",
+      "xhs-seochon-slowwalk-2026",
+      "kakao-local-api-2026"
+    ],
+    "verifiedAt": "2026-12-07",
+    "verification": "cross_checked",
+    "landmark": false,
+    "coordinateNote": "坐标经 Kakao Local API 核验（그랑핸드 서촌）。"
+  },
+  {
+    "id": "pesade-hannam",
+    "cityId": "seoul",
+    "regionId": "hannam",
+    "name": "Pesade 汉南香氛旗舰店",
+    "nameKo": "페사드 한남",
+    "nameEn": "pesade Hannam",
+    "coordinates": [
+      126.999621,
+      37.537161
+    ],
+    "addressKo": "서울특별시 용산구 이태원로49길 16",
+    "categories": [
+      "beauty",
+      "design",
+      "shopping",
+      "indoor"
+    ],
+    "tags": [
+      "极简设计师香氛",
+      "汉南选物",
+      "试香体验"
+    ],
+    "summary": "由韩国平面设计师主理的小众质感香氛品牌，建筑与瓶身极简克制，木质玫瑰与红茶调口碑极佳，就在 hince 汉南隔壁。",
+    "experiences": [
+      "试闻招牌 In Hindsight、Mid Mountain 香水与护手霜，店员试香节奏舒缓无推销压力。"
+    ],
+    "cautions": [
+      "在汉南洞坡道巷内，建议与 hince、NONFICTION 同片区顺路慢逛。"
+    ],
+    "transit": [
+      {
+        "station": "汉江镇站",
+        "stationKo": "한강진",
+        "line": "6",
+        "exit": "3",
+        "walkMinutes": 7
+      }
+    ],
+    "hours": {
+      "note": "11:00–20:00",
+      "verifiedAt": "2026-12-07"
+    },
+    "priceKrw": {
+      "min": 30000,
+      "max": 120000,
+      "per": "item"
+    },
+    "reservation": "none",
+    "sourceIds": [
+      "web-seochon-curated-2026",
+      "kakao-local-api-2026"
+    ],
+    "verifiedAt": "2026-12-07",
+    "verification": "cross_checked",
+    "landmark": false,
+    "coordinateNote": "坐标经 Kakao Local API 道路名地址门牌核验（이태원로49길 16）。"
+  },
+  {
+    "id": "archivist-seochon",
+    "cityId": "seoul",
+    "regionId": "jongno",
+    "name": "Cafe Archivist 西村（维也纳奶油拿铁）",
+    "nameKo": "아키비스트 서촌",
+    "nameEn": "Cafe Archivist Seochon",
+    "coordinates": [
+      126.97267,
+      37.582212
+    ],
+    "addressKo": "서울특별시 종로구 효자로13길 52",
+    "categories": [
+      "cafe",
+      "dessert",
+      "indoor"
+    ],
+    "tags": [
+      "奶油拿铁名店",
+      "西村早咖",
+      "极简白墙"
+    ],
+    "summary": "西村极高口碑的精品咖啡馆，招牌厚奶盖 Einspänner 维也纳奶油拿铁香浓顺滑，早上 8 点即开门，极适合西村慢逛第一站。",
+    "experiences": [
+      "点招牌 Einspänner 奶油拿铁配手工费南雪或磅蛋糕，坐在纯白极简吧台开启西村上午。"
+    ],
+    "cautions": [
+      "室内座位不多，周末午后常满座，建议上午 11 点前或外带边走边喝。"
+    ],
+    "transit": [
+      {
+        "station": "景福宫站",
+        "stationKo": "경복궁",
+        "line": "3",
+        "exit": "3",
+        "walkMinutes": 10
+      }
+    ],
+    "hours": {
+      "note": "08:00–20:00",
+      "verifiedAt": "2026-12-07"
+    },
+    "priceKrw": {
+      "min": 5500,
+      "max": 9000,
+      "per": "person"
+    },
+    "reservation": "none",
+    "kakaoPlaceId": "1429224581",
+    "sourceIds": [
+      "web-seochon-curated-2026",
+      "xhs-seochon-slowwalk-2026",
+      "kakao-local-api-2026"
+    ],
+    "verifiedAt": "2026-12-07",
+    "verification": "cross_checked",
+    "landmark": false,
+    "coordinateNote": "坐标经 Kakao Local API 核验（아키비스트）。"
+  },
+  {
+    "id": "scoff-seochon",
+    "cityId": "seoul",
+    "regionId": "jongno",
+    "name": "Scoff Bakehouse 西村英式司康",
+    "nameKo": "스코프 서촌점",
+    "nameEn": "Scoff Bakehouse Seochon",
+    "coordinates": [
+      126.967477,
+      37.580364
+    ],
+    "addressKo": "서울특별시 종로구 필운대로5가길 31",
+    "categories": [
+      "dessert",
+      "cafe",
+      "indoor"
+    ],
+    "tags": [
+      "英式司康",
+      "柠檬糖霜蛋糕",
+      "西村烘焙"
+    ],
+    "summary": "英国烘焙师主理的西村老牌人气面包房，扎实的原味/无花果司康、柠檬蛋糕与布朗尼香气四溢，适合外带配咖啡。",
+    "experiences": [
+      "买招牌黄油司康（버터 스콘）和柠檬蛋糕当下午茶点心，分量很扎实。"
+    ],
+    "cautions": [
+      "热门烘焙品类下午较快售罄，1 号店以外带为主。"
+    ],
+    "transit": [
+      {
+        "station": "景福宫站",
+        "stationKo": "경복궁",
+        "line": "3",
+        "exit": "2",
+        "walkMinutes": 10
+      }
+    ],
+    "hours": {
+      "note": "08:30–20:00",
+      "verifiedAt": "2026-12-07"
+    },
+    "priceKrw": {
+      "min": 4500,
+      "max": 9000,
+      "per": "item"
+    },
+    "reservation": "none",
+    "kakaoPlaceId": "223924532",
+    "sourceIds": [
+      "web-seochon-curated-2026",
+      "xhs-seochon-slowwalk-2026",
+      "kakao-local-api-2026"
+    ],
+    "verifiedAt": "2026-12-07",
+    "verification": "cross_checked",
+    "landmark": false,
+    "coordinateNote": "坐标经 Kakao Local API 核验（스코프 서촌점）。"
+  },
+  {
+    "id": "blue-bottle-samcheong",
+    "cityId": "seoul",
+    "regionId": "jongno",
+    "name": "Blue Bottle 三清洞韩屋景咖啡馆",
+    "nameKo": "블루보틀 삼청 카페",
+    "nameEn": "Blue Bottle Samcheong Cafe",
+    "coordinates": [
+      126.980845,
+      37.58015
+    ],
+    "addressKo": "서울특별시 종로구 북촌로5길 76",
+    "categories": [
+      "cafe",
+      "design",
+      "photography",
+      "indoor"
+    ],
+    "tags": [
+      "韩屋瓦顶窗景",
+      "MMCA隔壁",
+      "三清洞歇脚"
+    ],
+    "summary": "紧邻 MMCA 首尔馆的红砖三层极简咖啡馆，2–3 楼巨幅落地窗直望北村韩屋黑瓦与北岳山，下雪天或看展间隙喝热拿铁体验拉满。",
+    "experiences": [
+      "看完国立现代美术馆首尔馆步行 2 分钟上 2 楼窗边位，点热新奥尔良拿铁（NOLA）看三清洞瓦顶景。"
+    ],
+    "cautions": [
+      "周末午后窗边位抢手，建议上午 10 点前或平日前往。"
+    ],
+    "transit": [
+      {
+        "station": "安国站",
+        "stationKo": "안국",
+        "line": "3",
+        "exit": "1",
+        "walkMinutes": 11
+      }
+    ],
+    "hours": {
+      "note": "09:00–19:00",
+      "verifiedAt": "2026-12-07"
+    },
+    "priceKrw": {
+      "min": 6000,
+      "max": 10000,
+      "per": "person"
+    },
+    "reservation": "none",
+    "kakaoPlaceId": "353512935",
+    "sourceIds": [
+      "web-seochon-curated-2026",
+      "kakao-local-api-2026"
+    ],
+    "verifiedAt": "2026-12-07",
+    "verification": "cross_checked",
+    "landmark": false,
+    "coordinateNote": "坐标经 Kakao Local API 核验（블루보틀 삼청 카페）。"
+  },
+  {
+    "id": "piknic-hoehyeon",
+    "cityId": "seoul",
+    "regionId": "jongno",
+    "name": "piknic 会贤复合艺术空间",
+    "nameKo": "피크닉",
+    "nameEn": "piknic",
+    "coordinates": [
+      126.978129,
+      37.556947
+    ],
+    "addressKo": "서울특별시 중구 퇴계로6가길 30",
+    "categories": [
+      "museum",
+      "exhibition",
+      "bookstore",
+      "cafe",
+      "design",
+      "indoor"
+    ],
+    "tags": [
+      "南山脚红砖艺文",
+      "高审美策展",
+      "独立选书商店"
+    ],
+    "summary": "藏在南山北坡会贤洞老制药厂里的精品艺文空间，以高质感主题展、1 楼选物书店、Cafe piknic 与望南山露台闻名。",
+    "experiences": [
+      "就算不买特展票也可以免费逛 1 楼高审美选物店与书区，在明洞/新世界百货看圣诞灯光前顺路慢逛很舒服。"
+    ],
+    "cautions": [
+      "每周一公休；部分特展需提前线上购票，建议行前在 piknic.kr 查看当期展览。"
+    ],
+    "transit": [
+      {
+        "station": "会贤站",
+        "stationKo": "회현",
+        "line": "4",
+        "exit": "3",
+        "walkMinutes": 6
+      }
+    ],
+    "hours": {
+      "note": "周二至周日 10:00–18:00（周一公休）",
+      "closedDays": [
+        "mon"
+      ],
+      "verifiedAt": "2026-12-07"
+    },
+    "priceKrw": {
+      "min": 0,
+      "max": 18000,
+      "per": "entry"
+    },
+    "reservation": "recommended",
+    "kakaoPlaceId": "225473638",
+    "sourceIds": [
+      "web-seochon-curated-2026",
+      "kakao-local-api-2026"
+    ],
+    "verifiedAt": "2026-12-07",
+    "verification": "cross_checked",
+    "landmark": false,
+    "coordinateNote": "坐标经 Kakao Local API 核验（피크닉）。"
+  },
+  {
+    "id": "lcdc-seoul-seongsu",
+    "cityId": "seoul",
+    "regionId": "seongsu",
+    "name": "LCDC SEOUL 圣水复合选物空间",
+    "nameKo": "LCDC 서울",
+    "nameEn": "LCDC SEOUL",
+    "coordinates": [
+      127.061546,
+      37.541735
+    ],
+    "addressKo": "서울특별시 성동구 연무장17길 10",
+    "categories": [
+      "design",
+      "boutique",
+      "cafe",
+      "shopping",
+      "indoor"
+    ],
+    "tags": [
+      "文创杂货",
+      "多品牌独立房间",
+      "圣水必逛"
+    ],
+    "summary": "旧汽车修理厂改建的 4 层设计美学复合体：1 楼 Ephemera 咖啡、2 楼 SHOP LCDC 生活选物、3 楼多间独立文创/香氛/饰品小室，零下天室内一站逛个够。",
+    "experiences": [
+      "重点逛 2 楼设计生活杂货与 3 楼的独立香氛/文具/陶瓷小室，中庭红砖结构拍照极有氛围。"
+    ],
+    "cautions": [
+      "3 楼部分独立商户周一公休且 19:00 打烊，建议周二至周日下午前往。"
+    ],
+    "transit": [
+      {
+        "station": "圣水站",
+        "stationKo": "성수",
+        "line": "2",
+        "exit": "3",
+        "walkMinutes": 8
+      }
+    ],
+    "hours": {
+      "note": "1F 咖啡 10:00–20:00；2F 选物 11:00–20:00；3F 独立店 12:00–19:00（部分周一休）",
+      "verifiedAt": "2026-12-07"
+    },
+    "reservation": "none",
+    "kakaoPlaceId": "1565540182",
+    "sourceIds": [
+      "web-seochon-curated-2026",
+      "kakao-local-api-2026"
+    ],
+    "verifiedAt": "2026-12-07",
+    "verification": "cross_checked",
+    "landmark": false,
+    "coordinateNote": "坐标经 Kakao Local API 核验（LCDC SEOUL）。"
+  },
+  {
+    "id": "coex-starfield-library",
+    "cityId": "seoul",
+    "regionId": "gangnam",
+    "name": "COEX 星空图书馆与 K-POP 广场",
+    "nameKo": "별마당 도서관 · 코엑스",
+    "nameEn": "Starfield Library COEX",
+    "coordinates": [
+      127.059987,
+      37.510751
+    ],
+    "addressKo": "서울특별시 강남구 영동대로 513",
+    "categories": [
+      "mall",
+      "bookstore",
+      "popup",
+      "photography",
+      "indoor"
+    ],
+    "tags": [
+      "巨型圣诞树",
+      "2026圣诞季",
+      "零下全室内"
+    ],
+    "summary": "三成站直连的巨型室内中庭图书馆，2026/11/13–2027/1/31 打造《鬼怪圣诞老人》圣诞树灯光秀；室外广场 12/3–12/27 同步举办 COEX 冬季媒体节。",
+    "experiences": [
+      "寒潮大风天坐 2 号线直达地下免吹风，搭扶梯上 2 楼俯拍巨型金色圣诞树与 13 米高书墙，傍晚亮灯更梦幻。"
+    ],
+    "cautions": [
+      "圣诞周与周末扶梯拍照排队较长，工作日早上或晚间 20:00 后清静很多。"
+    ],
+    "transit": [
+      {
+        "station": "三成站",
+        "stationKo": "삼성",
+        "line": "2",
+        "exit": "6",
+        "walkMinutes": 4
+      }
+    ],
+    "hours": {
+      "note": "10:30–22:00",
+      "verifiedAt": "2026-12-07"
+    },
+    "priceKrw": {
+      "min": 0,
+      "max": 0,
+      "per": "entry"
+    },
+    "reservation": "none",
+    "kakaoPlaceId": "27405270",
+    "sourceIds": [
+      "web-coex-winter-2026",
+      "kakao-local-api-2026"
+    ],
+    "verifiedAt": "2026-12-07",
+    "verification": "cross_checked",
+    "landmark": true,
+    "coordinateNote": "坐标经 Kakao Local API 核验（캘리포니아피자키친 코엑스점，距原参考点 64 米）。"
+  },
+  {
+    "id": "lotte-world-tower-jamsil",
+    "cityId": "seoul",
+    "regionId": "gangnam",
+    "name": "乐天世界塔与圣诞市集（蚕室）",
+    "nameKo": "롯데월드타워 · 크리스마스 마켓",
+    "nameEn": "Lotte World Tower & Christmas Market",
+    "coordinates": [
+      127.102556,
+      37.512604
+    ],
+    "addressKo": "서울특별시 송파구 올림픽로 300",
+    "categories": [
+      "mall",
+      "popup",
+      "market",
+      "night",
+      "photography",
+      "indoor"
+    ],
+    "tags": [
+      "乐天圣诞市集",
+      "旋转木马夜景",
+      "蚕室全室内商场"
+    ],
+    "summary": "首尔最高地标与超大室内商场；2026/11/19–2027/1/3 在草坪广场举办《乐天小镇圣诞市集》（巨型圣诞树、旋转木马与热红酒木屋），逛冷随时退回室内。",
+    "experiences": [
+      "下午先逛蚕室乐天世界 Mall 室内潮流店与餐厅，17:00 亮灯后去室外草坪逛圣诞市集拍旋转木马夜景。"
+    ],
+    "cautions": [
+      "圣诞市集 21:30 停止入场；周末与圣诞夜可能需现场排队或分流购快速通道票。"
+    ],
+    "transit": [
+      {
+        "station": "蚕室站",
+        "stationKo": "잠실",
+        "line": "2/8",
+        "exit": "11",
+        "walkMinutes": 2
+      }
+    ],
+    "hours": {
+      "note": "商场 10:30–22:00；圣诞市集 11:30–22:00（21:30 停止入场）",
+      "verifiedAt": "2026-12-07"
+    },
+    "reservation": "none",
+    "kakaoPlaceId": "23444676",
+    "sourceIds": [
+      "web-lotte-christmas-2026",
+      "kakao-local-api-2026"
+    ],
+    "verifiedAt": "2026-12-07",
+    "verification": "cross_checked",
+    "landmark": true,
+    "coordinateNote": "坐标经 Kakao Local API 核验（롯데월드타워）。"
+  },
+  {
+    "id": "musinsa-store-seongsu",
+    "cityId": "seoul",
+    "regionId": "seongsu",
+    "name": "MUSINSA STORE 圣水旗舰店",
+    "nameKo": "무신사 스토어 성수",
+    "nameEn": "MUSINSA STORE Seongsu",
+    "coordinates": [
+      127.056461,
+      37.541486
+    ],
+    "addressKo": "서울특별시 성동구 성수이로 74",
+    "categories": [
+      "fashion",
+      "shopping",
+      "boutique",
+      "indoor"
+    ],
+    "tags": [
+      "韩国潮牌集合",
+      "试穿退税",
+      "圣水必逛服饰"
+    ],
+    "summary": "圣水核心大型韩国本土服饰集合旗舰店，一站式试穿几十家热门设计师品牌、球鞋与联名快闪，营业到 22:00 且支持现场退税。",
+    "experiences": [
+      "时间不够逐家跑独立店时，先来这里把热门韩国设计师品牌和当季冬季外套一次试齐。"
+    ],
+    "cautions": [
+      "周末试衣间排队较长，建议工作日下午或晚间 20:00 后逛，带护照便于退税。"
+    ],
+    "transit": [
+      {
+        "station": "圣水站",
+        "stationKo": "성수",
+        "line": "2",
+        "exit": "3",
+        "walkMinutes": 5
+      }
+    ],
+    "hours": {
+      "note": "11:00–22:00",
+      "verifiedAt": "2026-12-07"
+    },
+    "reservation": "none",
+    "kakaoPlaceId": "472114233",
+    "sourceIds": [
+      "web-fashion-flagships-2026",
+      "kakao-local-api-2026"
+    ],
+    "verifiedAt": "2026-12-07",
+    "verification": "cross_checked",
+    "landmark": true,
+    "coordinateNote": "坐标经 Kakao Local API 核验（무신사 스토어 성수）。"
+  },
+  {
+    "id": "ader-error-seongsu",
+    "cityId": "seoul",
+    "regionId": "seongsu",
+    "name": "ADER ERROR 圣水旗舰空间",
+    "nameKo": "아더에러 성수스페이스",
+    "nameEn": "ADER ERROR Seongsu Space",
+    "coordinates": [
+      127.056543,
+      37.54226
+    ],
+    "addressKo": "서울특별시 성동구 성수이로 82",
+    "categories": [
+      "fashion",
+      "design",
+      "shopping",
+      "photography",
+      "indoor"
+    ],
+    "tags": [
+      "先锋潮牌",
+      "科幻空间装置",
+      "圣水服饰"
+    ],
+    "summary": "ADER ERROR 在圣水打造的未来太空舱主题旗舰空间，空间装置震撼、廓形卫衣与冬季大衣版型极具辨识度，紧邻 MUSINSA STORE 圣水。",
+    "experiences": [
+      "逛完 MUSINSA STORE 圣水步行 1 分钟顺路打卡，冬季针织、围巾与帽款质感在线。"
+    ],
+    "cautions": [
+      "热门联名发售期入口可能短暂排队限流。"
+    ],
+    "transit": [
+      {
+        "station": "圣水站",
+        "stationKo": "성수",
+        "line": "2",
+        "exit": "3",
+        "walkMinutes": 4
+      }
+    ],
+    "hours": {
+      "note": "11:00–21:00",
+      "verifiedAt": "2026-12-07"
+    },
+    "reservation": "none",
+    "kakaoPlaceId": "1566011164",
+    "sourceIds": [
+      "web-fashion-flagships-2026",
+      "kakao-local-api-2026"
+    ],
+    "verifiedAt": "2026-12-07",
+    "verification": "cross_checked",
+    "landmark": false,
+    "coordinateNote": "坐标经 Kakao Local API 核验（아더에러 성수스페이스）。"
+  },
+  {
+    "id": "grove-hannam",
+    "cityId": "seoul",
+    "regionId": "hannam",
+    "name": "GROVE 汉南旗舰店",
+    "nameKo": "그로브 한남플래그십스토어",
+    "nameEn": "GROVE Hannam Flagship",
+    "coordinates": [
+      127.003047,
+      37.538069
+    ],
+    "addressKo": "서울특별시 용산구 한남대로27길 31",
+    "categories": [
+      "fashion",
+      "shopping",
+      "boutique",
+      "indoor"
+    ],
+    "tags": [
+      "复古学院风",
+      "冬季针织外套",
+      "汉南必逛女装"
+    ],
+    "summary": "小红书热度极高的韩国复古学院风女装旗舰店，羊绒开衫、毛呢大衣与格纹围巾配色高级耐穿，整栋洋房陈列舒适好逛。",
+    "experiences": [
+      "冬季重点试穿毛衣开衫、短款呢外套与棒球帽，同条巷子往前走几十米还有 GROVE 汉南奥莱店可捡漏。"
+    ],
+    "cautions": [
+      "周末下午试衣间易排队，建议上午 11:00 开门后不久先逛。"
+    ],
+    "transit": [
+      {
+        "station": "汉江镇站",
+        "stationKo": "한강진",
+        "line": "6",
+        "exit": "3",
+        "walkMinutes": 7
+      }
+    ],
+    "hours": {
+      "note": "11:00–20:00",
+      "verifiedAt": "2026-12-07"
+    },
+    "reservation": "none",
+    "kakaoPlaceId": "99151162",
+    "sourceIds": [
+      "web-fashion-flagships-2026",
+      "kakao-local-api-2026"
+    ],
+    "verifiedAt": "2026-12-07",
+    "verification": "cross_checked",
+    "landmark": false,
+    "coordinateNote": "坐标经 Kakao Local API 核验（그로브 한남플래그십스토어）。"
+  },
+  {
+    "id": "depound-hannam",
+    "cityId": "seoul",
+    "regionId": "hannam",
+    "name": "Depound 汉南展厅旗舰店",
+    "nameKo": "드파운드 쇼룸 한남점",
+    "nameEn": "Depound Showroom Hannam",
+    "coordinates": [
+      127.000837,
+      37.53494
+    ],
+    "addressKo": "서울특별시 용산구 대사관로5길 14",
+    "categories": [
+      "fashion",
+      "shopping",
+      "boutique",
+      "indoor"
+    ],
+    "tags": [
+      "法式松弛感",
+      "极简女装包袋",
+      "汉南展厅"
+    ],
+    "summary": "主打日常法式松弛感的韩国人气服饰品牌汉南独栋展厅，羊绒针织、冬季长外套与招牌质感帆布/皮质托特包极受欢迎。",
+    "experiences": [
+      "重点逛 1–2 楼秋冬大衣与针织衫，顺手挑一只日常通勤好搭的 Depound 包袋。"
+    ],
+    "cautions": [
+      "位于汉南洞坡道中段，穿平底好走鞋串联 Mardi Mercredi 与 EPT 更省力。"
+    ],
+    "transit": [
+      {
+        "station": "汉江镇站",
+        "stationKo": "한강진",
+        "line": "6",
+        "exit": "3",
+        "walkMinutes": 8
+      }
+    ],
+    "hours": {
+      "note": "12:00–20:00",
+      "verifiedAt": "2026-12-07"
+    },
+    "reservation": "none",
+    "kakaoPlaceId": "568564474",
+    "sourceIds": [
+      "web-fashion-flagships-2026",
+      "kakao-local-api-2026"
+    ],
+    "verifiedAt": "2026-12-07",
+    "verification": "cross_checked",
+    "landmark": false,
+    "coordinateNote": "坐标经 Kakao Local API 核验（드파운드 쇼룸 한남점）。"
+  },
+  {
+    "id": "recto-hannam",
+    "cityId": "seoul",
+    "regionId": "hannam",
+    "name": "RECTO 汉南旗舰店",
+    "nameKo": "렉토",
+    "nameEn": "RECTO Hannam Flagship",
+    "coordinates": [
+      127.003276,
+      37.542215
+    ],
+    "addressKo": "서울특별시 용산구 한남대로40길 8",
+    "categories": [
+      "fashion",
+      "design",
+      "shopping",
+      "boutique",
+      "indoor"
+    ],
+    "tags": [
+      "韩国一线设计师",
+      "极简剪裁",
+      "质感大衣"
+    ],
+    "summary": "韩国最具代表性的高端极简设计师服饰品牌旗舰店，建筑与空间如画廊般克制，冬季羊毛大衣、西装与皮具剪裁利落考究。",
+    "experiences": [
+      "男女装皆有，非常适合想淘高质感基础款大衣、针织与极简配饰的慢逛行程。"
+    ],
+    "cautions": [
+      "单价偏中高（设计师正价线），支持游客退税记得带护照。"
+    ],
+    "transit": [
+      {
+        "station": "汉江镇站",
+        "stationKo": "한강진",
+        "line": "6",
+        "exit": "1",
+        "walkMinutes": 5
+      }
+    ],
+    "hours": {
+      "note": "11:00–20:00",
+      "verifiedAt": "2026-12-07"
+    },
+    "reservation": "none",
+    "kakaoPlaceId": "1388499081",
+    "sourceIds": [
+      "web-fashion-flagships-2026",
+      "kakao-local-api-2026"
+    ],
+    "verifiedAt": "2026-12-07",
+    "verification": "cross_checked",
+    "landmark": false,
+    "coordinateNote": "坐标经 Kakao Local API 核验（렉토）。"
+  },
+  {
+    "id": "sinoon-dosan",
+    "cityId": "seoul",
+    "regionId": "gangnam",
+    "name": "Sinoon 岛山旗舰店",
+    "nameKo": "시눈 도산 플래그쉽 스토어",
+    "nameEn": "Sinoon Dosan Flagship",
+    "coordinates": [
+      127.034608,
+      37.52579
+    ],
+    "addressKo": "서울특별시 강남구 압구정로42길 47",
+    "categories": [
+      "fashion",
+      "shopping",
+      "boutique",
+      "photography",
+      "indoor"
+    ],
+    "tags": [
+      "韩系少女设计师",
+      "毛衣针织",
+      "岛山必逛服饰"
+    ],
+    "summary": "岛山公园片区超人气的韩国本土设计师女装独栋旗舰店，温柔奶油色调的蝴蝶结针织、羽绒服与毛茸配件极适合冬季穿搭。",
+    "experiences": [
+      "逛完岛山伦敦贝果、HAUS DOSAN 顺路走 2 分钟过来试当季毛衣和围巾帽饰。"
+    ],
+    "cautions": [
+      "周末试衣间较抢手，支持现场退税。"
+    ],
+    "transit": [
+      {
+        "station": "狎鸥亭罗德奥站",
+        "stationKo": "압구정로데오",
+        "line": "水仁盆唐线",
+        "exit": "5",
+        "walkMinutes": 7
+      }
+    ],
+    "hours": {
+      "note": "12:00–20:00",
+      "verifiedAt": "2026-12-07"
+    },
+    "reservation": "none",
+    "kakaoPlaceId": "1979308945",
+    "sourceIds": [
+      "web-fashion-flagships-2026",
+      "kakao-local-api-2026"
+    ],
+    "verifiedAt": "2026-12-07",
+    "verification": "cross_checked",
+    "landmark": false,
+    "coordinateNote": "坐标经 Kakao Local API 核验（시눈 도산 플래그쉽 스토어）。"
   }
 ]

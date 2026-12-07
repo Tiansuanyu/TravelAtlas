@@ -191,5 +191,444 @@
     ],
     "verifiedAt": "2026-12-07",
     "year": 2026
+  },
+  {
+    "id": "gd-zofriends-myeongdong-2026",
+    "cityId": "seoul",
+    "regionId": "jongno",
+    "name": "G-DRAGON ZO&FRIENDS 圣诞限定快闪（LINE FRIENDS 明洞）",
+    "nameKo": "조앤프렌즈 홀리데이 에디션 팝업 (라인프렌즈 스퀘어 명동)",
+    "nameEn": "G-DRAGON ZO&FRIENDS Holiday Pop-up Myeongdong",
+    "coordinates": [
+      126.984737,
+      37.563998
+    ],
+    "sessions": [
+      {
+        "start": "2026-11-23T11:00:00+09:00",
+        "end": "2026-12-31T22:00:00+09:00"
+      }
+    ],
+    "status": "confirmed",
+    "sourceIds": [
+      "web-zofriends-myeongdong-2026",
+      "kakao-local-api-2026"
+    ],
+    "verifiedAt": "2026-12-07",
+    "year": 2026
+  },
+  {
+    "id": "coex-kpop-winter-festa-2026",
+    "cityId": "seoul",
+    "placeId": "coex-starfield-library",
+    "regionId": "gangnam",
+    "name": "2026 COEX K-POP 广场冬季媒体节（江南之眼）",
+    "nameKo": "2026 강남아이즈 미디어 윈터페스타 (코엑스 K-POP 광장)",
+    "nameEn": "2026 Gangnam Eyes Media Winter Festa",
+    "coordinates": [
+      127.060159,
+      37.510193
+    ],
+    "sessions": [
+      {
+        "start": "2026-12-03T17:00:00+09:00",
+        "end": "2026-12-27T22:00:00+09:00"
+      }
+    ],
+    "status": "confirmed",
+    "sourceIds": [
+      "web-coex-winter-2026"
+    ],
+    "verifiedAt": "2026-12-07",
+    "year": 2026
+  },
+  {
+    "id": "sbs-gayo-daejeon-2026",
+    "cityId": "seoul",
+    "name": "2026 SBS 歌谣大战 30 周年 DAY1 & DAY2（一山 KINTEX · 拼盘接下班参考）",
+    "nameKo": "2026 SBS 가요대전 (일산 킨텍스)",
+    "nameEn": "2026 SBS Gayo Daejeon (KINTEX)",
+    "sessions": [
+      {
+        "start": "2026-12-24T17:00:00+09:00",
+        "end": "2026-12-24T23:00:00+09:00"
+      },
+      {
+        "start": "2026-12-25T17:00:00+09:00",
+        "end": "2026-12-25T23:00:00+09:00"
+      }
+    ],
+    "status": "confirmed",
+    "sourceIds": [
+      "web-sbs-gayo-2026",
+      "xhs-kpop-free-dec-2026"
+    ],
+    "verifiedAt": "2026-12-07",
+    "year": 2026
+  },
+  {
+    "id": "jyp-concert-exit-2026",
+    "cityId": "seoul",
+    "regionId": "gangnam",
+    "name": "朴振英 J.Y. Park 演唱会接下班（奥林匹克公园 Olympic Hall · 待现场核实）",
+    "nameKo": "박진영 콘서트 퇴근길 (올림픽홀)",
+    "nameEn": "J.Y. Park Concert Exit (Olympic Hall)",
+    "coordinates": [
+      127.127532,
+      37.514742
+    ],
+    "sessions": [
+      {
+        "start": "2026-12-24T18:00:00+09:00",
+        "end": "2026-12-26T22:30:00+09:00"
+      }
+    ],
+    "status": "tentative",
+    "sourceIds": [
+      "xhs-kpop-free-dec-2026",
+      "kakao-local-api-2026"
+    ],
+    "verifiedAt": "2026-12-07",
+    "year": 2026
+  },
+  {
+    "id": "theboyz-concert-exit-2026",
+    "cityId": "seoul",
+    "regionId": "gangnam",
+    "name": "THE BOYZ 演唱会接下班（奥林匹克公园 KSPO Dome · 待现场核实）",
+    "nameKo": "더보이즈 콘서트 퇴근길 (KSPO DOME)",
+    "nameEn": "THE BOYZ Concert Exit (KSPO Dome)",
+    "coordinates": [
+      127.1274,
+      37.519261
+    ],
+    "sessions": [
+      {
+        "start": "2026-12-24T18:00:00+09:00",
+        "end": "2026-12-27T22:30:00+09:00"
+      }
+    ],
+    "status": "tentative",
+    "sourceIds": [
+      "xhs-kpop-free-dec-2026",
+      "kakao-local-api-2026"
+    ],
+    "verifiedAt": "2026-12-07",
+    "year": 2026
+  },
+  {
+    "id": "sungsikyung-concert-exit-2026",
+    "cityId": "seoul",
+    "regionId": "gangnam",
+    "name": "成始璄跨年演唱会接下班（KSPO Dome · 待现场核实）",
+    "nameKo": "성시경 연말 콘서트 퇴근길 (KSPO DOME)",
+    "nameEn": "Sung Si-kyung Year-End Concert Exit (KSPO Dome)",
+    "coordinates": [
+      127.1274,
+      37.519261
+    ],
+    "sessions": [
+      {
+        "start": "2026-12-31T18:00:00+09:00",
+        "end": "2026-12-31T23:30:00+09:00"
+      }
+    ],
+    "status": "tentative",
+    "sourceIds": [
+      "xhs-kpop-free-dec-2026",
+      "kakao-local-api-2026"
+    ],
+    "verifiedAt": "2026-12-07",
+    "year": 2026
+  },
+  {
+    "id": "countdown-fantasy-2026",
+    "cityId": "seoul",
+    "name": "Countdown Fantasy 跨年音乐节拼盘接下班（一山 KINTEX · 待现场核实）",
+    "nameKo": "카운트다운 판타지 2026–2027 (일산 킨텍스)",
+    "nameEn": "Countdown Fantasy 2026-2027 (KINTEX)",
+    "sessions": [
+      {
+        "start": "2026-12-31T16:00:00+09:00",
+        "end": "2027-01-01T02:00:00+09:00"
+      }
+    ],
+    "status": "tentative",
+    "sourceIds": [
+      "xhs-kpop-free-dec-2026"
+    ],
+    "verifiedAt": "2026-12-07",
+    "year": 2026
+  },
+  {
+    "id": "songeun-art-award-2026",
+    "cityId": "seoul",
+    "placeId": "songeun-art-space",
+    "regionId": "gangnam",
+    "name": "第 26 届松隐美术大赏展（清潭 SongEun · 免费观展）",
+    "nameKo": "제26회 송은미술대상전",
+    "nameEn": "The 26th SongEun Art Award Exhibition",
+    "coordinates": [
+      127.04412,
+      37.524163
+    ],
+    "sessions": [
+      {
+        "start": "2026-12-16T11:00:00+09:00",
+        "end": "2027-02-20T18:30:00+09:00"
+      }
+    ],
+    "exceptions": [
+      {
+        "date": "2026-12-25",
+        "note": "圣诞节法定公休日闭馆"
+      },
+      {
+        "date": "2027-01-01",
+        "note": "元旦法定公休日闭馆"
+      }
+    ],
+    "status": "confirmed",
+    "sourceIds": [
+      "web-songeun-2026"
+    ],
+    "verifiedAt": "2026-12-07",
+    "year": 2026
+  },
+  {
+    "id": "nmk-marie-antoinette-2026",
+    "cityId": "seoul",
+    "placeId": "national-museum-korea",
+    "regionId": "hannam",
+    "name": "国立中央博物馆 × V&A 特展《玛丽·安托瓦内特风格》",
+    "nameKo": "국립중앙박물관 특별전 《마리 앙투아네트 스타일》",
+    "nameEn": "Marie Antoinette Style (NMK × V&A)",
+    "coordinates": [
+      126.980187,
+      37.523922
+    ],
+    "sessions": [
+      {
+        "start": "2026-12-18T09:30:00+09:00",
+        "end": "2027-03-31T17:30:00+09:00"
+      }
+    ],
+    "exceptions": [
+      {
+        "date": "2027-01-01",
+        "note": "元旦闭馆"
+      }
+    ],
+    "status": "confirmed",
+    "sourceIds": [
+      "web-nmk-2026"
+    ],
+    "verifiedAt": "2026-12-07",
+    "year": 2026
+  },
+  {
+    "id": "mmca-seoul-do-ho-suh-2026",
+    "cityId": "seoul",
+    "placeId": "mmca-seoul",
+    "regionId": "jongno",
+    "name": "MMCA 首尔馆《徐道获个展》（周三/六夜场免费）",
+    "nameKo": "국립현대미술관 서울 《서도호》",
+    "nameEn": "MMCA Seoul: Do Ho Suh",
+    "coordinates": [
+      126.980098,
+      37.578627
+    ],
+    "sessions": [
+      {
+        "start": "2026-08-27T10:00:00+09:00",
+        "end": "2027-02-09T18:00:00+09:00"
+      }
+    ],
+    "exceptions": [
+      {
+        "date": "2027-01-01",
+        "note": "元旦闭馆（另每周一常规闭馆）"
+      }
+    ],
+    "status": "confirmed",
+    "sourceIds": [
+      "web-mmca-2026"
+    ],
+    "verifiedAt": "2026-12-07",
+    "year": 2026
+  },
+  {
+    "id": "mmca-deoksugung-paris-2026",
+    "cityId": "seoul",
+    "placeId": "mmca-deoksugung",
+    "regionId": "jongno",
+    "name": "MMCA 德寿宫馆《巴黎的异乡人》（韩法建交 140 周年特展）",
+    "nameKo": "국립현대미술관 덕수궁 《파리의 이방인》",
+    "nameEn": "MMCA Deoksugung: Strangers in Paris",
+    "coordinates": [
+      126.97374,
+      37.565938
+    ],
+    "sessions": [
+      {
+        "start": "2026-12-17T10:00:00+09:00",
+        "end": "2027-05-09T18:00:00+09:00"
+      }
+    ],
+    "exceptions": [
+      {
+        "date": "2027-01-01",
+        "note": "元旦闭馆（另每周一常规闭馆）"
+      }
+    ],
+    "status": "confirmed",
+    "sourceIds": [
+      "web-mmca-2026"
+    ],
+    "verifiedAt": "2026-12-07",
+    "year": 2026
+  },
+  {
+    "id": "arko-leap-2026",
+    "cityId": "seoul",
+    "placeId": "arko-art-center",
+    "regionId": "anam",
+    "name": "Arko 美术馆免费展《2026 ARKO LEAP》（大学路 · 近高丽大）",
+    "nameKo": "아르코미술관 《2026 ARKO LEAP》",
+    "nameEn": "Arko Art Center: 2026 ARKO LEAP",
+    "coordinates": [
+      127.003238,
+      37.580462
+    ],
+    "sessions": [
+      {
+        "start": "2026-12-18T11:00:00+09:00",
+        "end": "2027-02-14T19:00:00+09:00"
+      }
+    ],
+    "exceptions": [
+      {
+        "date": "2027-01-01",
+        "note": "元旦闭馆（另每周一常规闭馆）"
+      }
+    ],
+    "status": "confirmed",
+    "sourceIds": [
+      "web-arko-2026"
+    ],
+    "verifiedAt": "2026-12-07",
+    "year": 2026
+  },
+  {
+    "id": "apma-sol-lewitt-2026",
+    "cityId": "seoul",
+    "placeId": "apma-yongsan",
+    "regionId": "hannam",
+    "name": "爱茉莉太平洋美术馆《Sol LeWitt: Open Structure》",
+    "nameKo": "아모레퍼시픽미술관 《솔 르윗: 열린 구조》",
+    "nameEn": "APMA: Sol LeWitt: Open Structure",
+    "coordinates": [
+      126.968458,
+      37.529124
+    ],
+    "sessions": [
+      {
+        "start": "2026-09-30T10:00:00+09:00",
+        "end": "2027-02-28T18:00:00+09:00"
+      }
+    ],
+    "exceptions": [
+      {
+        "date": "2027-01-01",
+        "note": "元旦闭馆（另每周一常规闭馆）"
+      }
+    ],
+    "status": "confirmed",
+    "sourceIds": [
+      "web-apma-2026"
+    ],
+    "verifiedAt": "2026-12-07",
+    "year": 2026
+  },
+  {
+    "id": "daelim-dcf-collection-2026",
+    "cityId": "seoul",
+    "placeId": "daelim-museum",
+    "regionId": "jongno",
+    "name": "大林美术馆 30 周年免费馆藏展《DCF COLLECTION》（西村）",
+    "nameKo": "대림미술관 《DCF COLLECTION: 대림문화재단 소장품전》",
+    "nameEn": "Daelim Museum: DCF COLLECTION (Free)",
+    "coordinates": [
+      126.973362,
+      37.577545
+    ],
+    "sessions": [
+      {
+        "start": "2026-10-30T11:00:00+09:00",
+        "end": "2027-05-30T18:00:00+09:00"
+      }
+    ],
+    "exceptions": [
+      {
+        "date": "2027-01-01",
+        "note": "元旦闭馆（另每周一常规闭馆）"
+      }
+    ],
+    "status": "confirmed",
+    "sourceIds": [
+      "web-daelim-2026"
+    ],
+    "verifiedAt": "2026-12-07",
+    "year": 2026
+  },
+  {
+    "id": "coex-starfield-christmas-2026",
+    "cityId": "seoul",
+    "placeId": "coex-starfield-library",
+    "regionId": "gangnam",
+    "name": "2026 COEX 星空图书馆圣诞季（鬼怪圣诞老人 · 免费室内）",
+    "nameKo": "2026 별마당 도서관 크리스마스 (도깨비 산타와 크리스마스)",
+    "nameEn": "Starfield Library Christmas 2026",
+    "coordinates": [
+      127.060159,
+      37.510193
+    ],
+    "sessions": [
+      {
+        "start": "2026-11-13T10:30:00+09:00",
+        "end": "2027-01-31T22:00:00+09:00"
+      }
+    ],
+    "status": "confirmed",
+    "sourceIds": [
+      "web-coex-winter-2026"
+    ],
+    "verifiedAt": "2026-12-07",
+    "year": 2026
+  },
+  {
+    "id": "lotte-christmas-market-2026",
+    "cityId": "seoul",
+    "placeId": "lotte-world-tower-jamsil",
+    "regionId": "gangnam",
+    "name": "2026 乐天世界塔圣诞市集（蚕室乐天小镇）",
+    "nameKo": "2026 롯데타운 크리스마스 마켓",
+    "nameEn": "2026 Lotte Town Christmas Market",
+    "coordinates": [
+      127.102556,
+      37.512604
+    ],
+    "sessions": [
+      {
+        "start": "2026-11-19T11:30:00+09:00",
+        "end": "2027-01-03T22:00:00+09:00"
+      }
+    ],
+    "status": "confirmed",
+    "sourceIds": [
+      "web-lotte-christmas-2026"
+    ],
+    "verifiedAt": "2026-12-07",
+    "year": 2026
   }
 ]

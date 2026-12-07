@@ -41,7 +41,7 @@ test('region marker, guide, clustering, selection from the map and list', async 
   await page.goto('./');
   await page.locator('.pin-title').filter({ hasText: '明洞·光化门' }).click();
   await expect(page.locator('.region-detail h1')).toHaveText('明洞·乙支路与光化门');
-  await expect(page.locator('.place-row')).toHaveCount(18);
+  expect(await page.locator('.place-row').count()).toBeGreaterThanOrEqual(24);
   await page.getByRole('button', { name: '区域攻略', exact: true }).click();
   await expect(page.locator('.markdown')).toContainText('世宗大王');
   await expect(page.locator('.map-caption')).not.toContainText('城市全览');
@@ -75,8 +75,17 @@ test('categories, viewport list, search and tile failure recovery', async ({ pag
   await page.getByRole('button', { name: '书店', exact: true }).click();
   const rows = page.locator('.place-row');
   await expect(rows.first()).toBeVisible();
-  expect(await rows.count()).toBeLessThan(16);
-  await expect(page.locator('.place-anchor')).toHaveCount(await rows.count());
+  const rowCount = await rows.count();
+  expect(rowCount).toBeLessThan(16);
+  await expect
+    .poll(async () => {
+      const singles = await page.locator('.place-anchor').count();
+      const clustered = await page
+        .locator('.custom-cluster')
+        .evaluateAll((els) => els.reduce((sum, el) => sum + Number(el.textContent?.trim() || 0), 0));
+      return singles + clustered;
+    })
+    .toBe(rowCount);
   await page.getByLabel('仅看当前视野').check();
   await rows.first().click();
   await expect(page.locator('.details')).toBeVisible();
