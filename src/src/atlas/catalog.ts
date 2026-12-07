@@ -134,13 +134,13 @@ export interface Catalog {
 export function readAsset(url: string, asText: true): Promise<string>;
 export function readAsset<T>(url: string): Promise<T>;
 export async function readAsset(url: string, asText = false): Promise<unknown> {
-  const response = await fetch(url);
+  const response = await fetch(url, { cache: 'no-cache' });
   if (!response.ok) throw new Error(`${url} (HTTP ${response.status})`);
   return asText ? await response.text() : await response.json();
 }
 
 async function readOptionalList<T>(url: string): Promise<T[]> {
-  const response = await fetch(url);
+  const response = await fetch(url, { cache: 'no-cache' });
   if (response.status === 404) return [];
   if (!response.ok) throw new Error(`${url} (HTTP ${response.status})`);
   const rows: unknown = await response.json();

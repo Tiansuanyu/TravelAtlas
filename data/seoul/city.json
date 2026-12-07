@@ -24,8 +24,8 @@
   ],
   "tripStart": "2026-12-21",
   "tripEnd": "2027-01-09",
-  "dataVersion": "2026-12-04",
-  "tileUrl": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+  "dataVersion": "2026-12-07",
+  "tileUrl": "https://tiles.openfreemap.org/planet",
   "districtCredit": "geoBoundaries / City Population · 2020",
   "regionOrder": [
     "jongno",

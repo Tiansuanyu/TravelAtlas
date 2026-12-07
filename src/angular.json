@@ -122,6 +122,11 @@
                   "glob": "MAP-DATA.md",
                   "input": "../docs",
                   "output": "/"
+                },
+                {
+                  "glob": "maplibre-gl-worker.mjs",
+                  "input": "node_modules/maplibre-gl/dist",
+                  "output": "/"
                 }
               ],
               "budgets": [

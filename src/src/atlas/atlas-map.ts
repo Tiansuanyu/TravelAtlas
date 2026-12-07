@@ -23,6 +23,7 @@ import {
   isAccentCategory,
   primaryCategory,
 } from './catalog';
+import { MONOCLE_PALETTE, VectorBasemapController } from './vector-basemap';
 
 export function latLng([longitude, latitude]: Coordinates): L.LatLngTuple {
   return [latitude, longitude];
@@ -34,13 +35,13 @@ export interface BackdropData {
 }
 
 const contextStyles: Record<string, L.PathOptions> = {
-  forest: { fillColor: '#d9eed9' },
-  park: { fillColor: '#cfe9d2' },
-  water: { fillColor: '#aadaff' },
-  street: { color: '#ffffff', weight: 0.9, opacity: 0.72 },
-  primary: { color: '#ffffff', weight: 1.9, opacity: 0.9 },
-  highway: { color: '#f7e5b7', weight: 1.8, opacity: 0.85 },
-  rail: { color: '#cbd5e1', weight: 0.9, dashArray: '3 5', opacity: 0.5 },
+  forest: { fillColor: MONOCLE_PALETTE.wood },
+  park: { fillColor: MONOCLE_PALETTE.park },
+  water: { fillColor: MONOCLE_PALETTE.water },
+  street: { color: MONOCLE_PALETTE.minorInner, weight: 0.9, opacity: 0.78 },
+  primary: { color: MONOCLE_PALETTE.majorInner, weight: 2, opacity: 0.94 },
+  highway: { color: MONOCLE_PALETTE.highwayInner, weight: 2, opacity: 0.92 },
+  rail: { color: MONOCLE_PALETTE.rail, weight: 1, dashArray: '4 4', opacity: 0.65 },
 };
 
 const districtTones = ['#f8f9fb', '#eef2f6', '#f4f6f2', '#f1f3f8'];
@@ -85,9 +86,10 @@ function supportsHover(): boolean {
   selector: 'atlas-map',
   standalone: true,
   template: `
-    <div id="map" #canvas aria-label="交互式城市地图"></div>
+    <div class="vector-stage" [class.visible]="vectorVisible()" #vectorHost aria-hidden="true"></div>
+    <div id="map" #canvas [class.vector-active]="vectorVisible()" aria-label="交互式城市地图"></div>
     <div class="map-caption">
-      <span class="live-dot"></span>{{ zoomTier() === 1 ? '城市全览' : zoomTier() === 2 ? '区域探索' : '街区探索' }}
+      {{ zoomTier() === 1 ? '城市全览' : zoomTier() === 2 ? '区域探索' : '街区探索' }}
     </div>
     <button
       type="button"
@@ -126,10 +128,12 @@ function supportsHover(): boolean {
     @if (tileError()) {
       <button class="tile-error" (click)="list.emit()">街道底图暂不可用 · 查看攻略列表</button>
     }
-    <div class="map-key">
-      <span class="district-key"></span>行政区 <span class="boundary-key"></span>核心商圈
-      <span class="poi-key"></span>攻略地点
-    </div>
+    @if (zoomTier() === 1) {
+      <div class="map-key">
+        <span class="district-key"></span>行政区 <span class="boundary-key"></span>核心商圈
+        <span class="poi-key"></span>攻略地点
+      </div>
+    }
   `,
 })
 export class AtlasMap implements AfterViewInit {
@@ -153,9 +157,11 @@ export class AtlasMap implements AfterViewInit {
   readonly regionsOn = signal(true);
   readonly streetsOn = signal(true);
   readonly tileError = signal(false);
+  readonly vectorReady = signal(false);
   readonly zoomValue = signal(12);
   readonly minZoomValue = signal(11);
   readonly canvas = viewChild.required<ElementRef<HTMLDivElement>>('canvas');
+  readonly vectorHost = viewChild.required<ElementRef<HTMLDivElement>>('vectorHost');
 
   private readonly ready = signal(false);
   private map?: L.Map;
@@ -165,10 +171,13 @@ export class AtlasMap implements AfterViewInit {
   private labelsLayer = L.layerGroup();
   private stationsLayer = L.layerGroup();
   private markers = createClusterGroup(16);
-  private tiles?: L.TileLayer;
-  private failedTiles = 0;
+  private vectorBasemap?: VectorBasemapController;
   private lastTier: 1 | 2 | 3 | null = null;
   private readonly destroy = inject(DestroyRef);
+
+  vectorVisible(): boolean {
+    return this.active() && this.streetsOn() && this.zoomTier() >= 2 && this.vectorReady();
+  }
 
   zoomTier(): 1 | 2 | 3 {
     const z = this.zoomValue();
@@ -252,18 +261,20 @@ export class AtlasMap implements AfterViewInit {
     this.regionsLayer.addTo(map);
     this.markers.addTo(map);
 
-    this.tiles = L.tileLayer(city.tileUrl, { maxZoom: 19, updateWhenIdle: true, keepBuffer: 0 })
-      .on('loading', () => (this.failedTiles = 0))
-      .on('tileerror', () => {
-        this.failedTiles++;
-        this.tileError.set(true);
-      })
-      .on('load', () => {
-        if (!this.failedTiles) this.tileError.set(false);
-      });
+    this.vectorBasemap = new VectorBasemapController(this.vectorHost().nativeElement, city.tileUrl, {
+      onReady: (ok) => this.vectorReady.set(ok),
+      onError: (err) => this.tileError.set(err),
+    });
+
+    const syncVector = () => {
+      if (!this.vectorBasemap) return;
+      const c = map.getCenter();
+      this.vectorBasemap.sync(c.lng, c.lat, map.getZoom());
+    };
 
     const move = () => {
       this.zoomValue.set(map.getZoom());
+      syncVector();
       const tier = this.zoomTier();
       if (tier !== this.lastTier) {
         this.lastTier = tier;
@@ -271,12 +282,14 @@ export class AtlasMap implements AfterViewInit {
       }
       this.viewport.emit(map.getBounds());
     };
+    map.on('move zoom viewreset', syncVector);
     map.on('zoomend moveend', move);
     this.home();
     const observer = new ResizeObserver(() => {
       const el = this.canvas().nativeElement;
       if (el.clientWidth && el.clientHeight) {
         map.invalidateSize({ pan: false });
+        this.vectorBasemap?.resize();
         this.syncMinZoom(map);
         move();
       }
@@ -284,6 +297,7 @@ export class AtlasMap implements AfterViewInit {
     observer.observe(this.canvas().nativeElement);
     this.destroy.onDestroy(() => {
       observer.disconnect();
+      this.vectorBasemap?.destroy();
       map.remove();
     });
     move();
@@ -391,7 +405,10 @@ export class AtlasMap implements AfterViewInit {
     streets: boolean,
   ) {
     const online = this.active() && tier >= 2 && streets;
-    if (this.tiles) this.toggle(this.tiles, online);
+    if (online && this.map) {
+      const c = this.map.getCenter();
+      this.vectorBasemap?.ensure(c.lng, c.lat, this.map.getZoom());
+    }
     if (!online) this.tileError.set(false);
     this.toggle(this.districtsLayer, showDistricts && tier <= 2);
     this.toggle(this.labelsLayer, showDistricts && tier === 1);

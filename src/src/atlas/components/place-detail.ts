@@ -23,18 +23,19 @@ const VERIFICATION_LABELS: Record<string, string> = {
     @let d = catalog();
     <article class="details">
       <div class="detail-top-bar">
-        <div class="location-line"><i aria-hidden="true" class="pi pi-map-marker"></i>{{ regionName() }}</div>
+        <h1>{{ p.name }}</h1>
         <button type="button" class="mini-action" (click)="share.emit(p)">
           <i aria-hidden="true" class="pi pi-share-alt"></i> 分享
         </button>
       </div>
-      <h1>{{ p.name }}</h1>
       <p class="subtitle" lang="ko">{{ p.nameKo }}</p>
-      <div class="tags">
+      <p class="detail-meta">
+        <span>{{ regionName() }}</span>
         @for (c of p.categories; track c) {
+          <span class="meta-sep" aria-hidden="true">·</span>
           <span>{{ d.city.categories[c] || c }}</span>
         }
-      </div>
+      </p>
 
       <section class="private-actions" aria-label="我的记录">
         <div class="private-toggles">
@@ -150,12 +151,12 @@ const VERIFICATION_LABELS: Record<string, string> = {
       <span class="copy-feedback" role="status">{{ copyFeedback() || shareFeedback() }}</span>
 
       <div class="map-links">
-        <a class="naver" [href]="naver(p)" rel="noopener" target="_blank">
+        <a class="naver primary-link" [href]="kakao(p)" rel="noopener" target="_blank">
+          打开 Kakao Map <i aria-hidden="true" class="pi pi-external-link"></i>
+        </a>
+        <a class="naver secondary-link" [href]="naver(p)" rel="noopener" target="_blank">
           {{ p.naverPlaceId ? '在 Naver Map 打开' : '在 Naver Map 搜索' }}
           <i aria-hidden="true" class="pi pi-external-link"></i>
-        </a>
-        <a class="naver" [href]="kakao(p)" rel="noopener" target="_blank">
-          打开 Kakao Map <i aria-hidden="true" class="pi pi-external-link"></i>
         </a>
         <a class="naver secondary-link" [href]="kakaoRoute(p)" rel="noopener" target="_blank">
           Kakao 路线导航 <i aria-hidden="true" class="pi pi-directions"></i>

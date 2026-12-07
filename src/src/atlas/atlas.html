@@ -31,16 +31,13 @@
     <div class="scroll-pane" #scroll>
       @if(!place() && !region()){
       <div class="intro">
-        <div class="location-line">
-          <i aria-hidden="true" class="pi pi-map-marker"></i>{{ d.city.country }} <span>/</span> {{
-          d.city.nameEn.toUpperCase() }}
-        </div>
         <h1>{{ d.city.name }}探索指南</h1>
         <div class="mobile-dates">
           <i aria-hidden="true" class="pi pi-calendar"></i>{{tripDate(d.city.tripStart)}} — {{tripDate(d.city.tripEnd)}}
         </div>
         <div class="intro-meta">
-          <span>{{ d.regions.length }} 个探索区域</span><b>·</b><span>{{ d.places.length }} 处精选地点</span>
+          <span>{{ d.city.country }}</span><b>·</b><span>{{ d.regions.length }} 个探索区域</span><b>·</b
+          ><span>{{ d.places.length }} 处精选地点</span>
         </div>
       </div>
       } @else if(place()){

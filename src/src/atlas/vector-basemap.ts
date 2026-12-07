@@ -1,0 +1,422 @@
+import type { Map as GlMap, MapSourceDataEvent, StyleSpecification } from 'maplibre-gl';
+
+export const MONOCLE_PALETTE = {
+  land: '#f4f6f8',
+  water: '#bfe0fa',
+  park: '#d7ebd8',
+  wood: '#dceddd',
+  buildingFill: '#eaeef3',
+  buildingOutline: '#dde3ec',
+  highwayInner: '#f6e8c3',
+  highwayCasing: '#e6d5aa',
+  majorInner: '#ffffff',
+  majorCasing: '#dce3ec',
+  minorInner: '#ffffff',
+  minorCasing: '#e4e9f0',
+  rail: '#cfd8e3',
+  waterLabel: '#4a7da8',
+  placeLabel: '#5b677a',
+  roadMajorLabel: '#566275',
+  roadMinorLabel: '#768294',
+};
+
+export function createMonocleStyle(sourceUrl: string): StyleSpecification {
+  const koOrLocal: unknown[] = ['coalesce', ['get', 'name:ko'], ['get', 'name']];
+  const zhOrKo: unknown[] = ['coalesce', ['get', 'name:zh'], ['get', 'name:ko'], ['get', 'name']];
+
+  return {
+    version: 8,
+    name: 'TravelAtlas Monocle',
+    glyphs: 'https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf',
+    sources: {
+      openmaptiles: {
+        type: 'vector',
+        url: sourceUrl,
+      },
+    },
+    layers: [
+      {
+        id: 'background',
+        type: 'background',
+        paint: { 'background-color': MONOCLE_PALETTE.land },
+      },
+      {
+        id: 'park',
+        type: 'fill',
+        source: 'openmaptiles',
+        'source-layer': 'park',
+        filter: ['match', ['geometry-type'], ['MultiPolygon', 'Polygon'], true, false],
+        paint: { 'fill-color': MONOCLE_PALETTE.park },
+      },
+      {
+        id: 'landcover_wood',
+        type: 'fill',
+        source: 'openmaptiles',
+        'source-layer': 'landcover',
+        minzoom: 10,
+        filter: [
+          'all',
+          ['match', ['geometry-type'], ['MultiPolygon', 'Polygon'], true, false],
+          ['match', ['get', 'class'], ['wood', 'grass'], true, false],
+        ],
+        paint: {
+          'fill-color': MONOCLE_PALETTE.wood,
+          'fill-opacity': ['interpolate', ['linear'], ['zoom'], 10, 0.4, 13, 0.85],
+        },
+      },
+      {
+        id: 'water',
+        type: 'fill',
+        source: 'openmaptiles',
+        'source-layer': 'water',
+        filter: [
+          'all',
+          ['match', ['geometry-type'], ['MultiPolygon', 'Polygon'], true, false],
+          ['!=', ['get', 'brunnel'], 'tunnel'],
+        ],
+        paint: { 'fill-color': MONOCLE_PALETTE.water, 'fill-antialias': true },
+      },
+      {
+        id: 'waterway',
+        type: 'line',
+        source: 'openmaptiles',
+        'source-layer': 'waterway',
+        filter: ['match', ['geometry-type'], ['LineString', 'MultiLineString'], true, false],
+        paint: {
+          'line-color': MONOCLE_PALETTE.water,
+          'line-width': ['interpolate', ['linear'], ['zoom'], 11, 1.2, 15, 3.2],
+        },
+      },
+      {
+        id: 'building',
+        type: 'fill',
+        source: 'openmaptiles',
+        'source-layer': 'building',
+        minzoom: 13.2,
+        paint: {
+          'fill-color': MONOCLE_PALETTE.buildingFill,
+          'fill-outline-color': MONOCLE_PALETTE.buildingOutline,
+          'fill-opacity': ['interpolate', ['linear'], ['zoom'], 13.2, 0, 14.5, 0.88],
+          'fill-antialias': true,
+        },
+      },
+      {
+        id: 'railway',
+        type: 'line',
+        source: 'openmaptiles',
+        'source-layer': 'transportation',
+        minzoom: 11.5,
+        filter: ['all', ['==', ['get', 'class'], 'rail'], ['!=', ['get', 'brunnel'], 'tunnel']],
+        paint: {
+          'line-color': MONOCLE_PALETTE.rail,
+          'line-width': ['interpolate', ['linear'], ['zoom'], 12, 1, 16, 2],
+          'line-dasharray': [4, 4],
+          'line-opacity': 0.72,
+        },
+      },
+      {
+        id: 'highway_minor_casing',
+        type: 'line',
+        source: 'openmaptiles',
+        'source-layer': 'transportation',
+        minzoom: 13,
+        filter: [
+          'all',
+          ['match', ['geometry-type'], ['LineString', 'MultiLineString'], true, false],
+          ['match', ['get', 'class'], ['minor', 'service'], true, false],
+          ['!=', ['get', 'brunnel'], 'tunnel'],
+        ],
+        layout: { 'line-cap': 'round', 'line-join': 'round' },
+        paint: {
+          'line-color': MONOCLE_PALETTE.minorCasing,
+          'line-opacity': ['interpolate', ['linear'], ['zoom'], 13, 0, 14.2, 0.88],
+          'line-width': ['interpolate', ['exponential', 1.5], ['zoom'], 13, 2, 17, 10],
+        },
+      },
+      {
+        id: 'highway_minor_inner',
+        type: 'line',
+        source: 'openmaptiles',
+        'source-layer': 'transportation',
+        minzoom: 13,
+        filter: [
+          'all',
+          ['match', ['geometry-type'], ['LineString', 'MultiLineString'], true, false],
+          ['match', ['get', 'class'], ['minor', 'service'], true, false],
+          ['!=', ['get', 'brunnel'], 'tunnel'],
+        ],
+        layout: { 'line-cap': 'round', 'line-join': 'round' },
+        paint: {
+          'line-color': MONOCLE_PALETTE.minorInner,
+          'line-opacity': ['interpolate', ['linear'], ['zoom'], 13, 0, 14.2, 0.96],
+          'line-width': ['interpolate', ['exponential', 1.5], ['zoom'], 13, 1.1, 17, 8],
+        },
+      },
+      {
+        id: 'highway_major_casing',
+        type: 'line',
+        source: 'openmaptiles',
+        'source-layer': 'transportation',
+        minzoom: 10,
+        filter: [
+          'all',
+          ['match', ['geometry-type'], ['LineString', 'MultiLineString'], true, false],
+          ['match', ['get', 'class'], ['primary', 'secondary', 'tertiary', 'trunk'], true, false],
+          ['!=', ['get', 'brunnel'], 'tunnel'],
+        ],
+        layout: { 'line-cap': 'round', 'line-join': 'round' },
+        paint: {
+          'line-color': MONOCLE_PALETTE.majorCasing,
+          'line-width': ['interpolate', ['exponential', 1.4], ['zoom'], 11, 2.8, 16, 15],
+        },
+      },
+      {
+        id: 'highway_major_inner',
+        type: 'line',
+        source: 'openmaptiles',
+        'source-layer': 'transportation',
+        minzoom: 10,
+        filter: [
+          'all',
+          ['match', ['geometry-type'], ['LineString', 'MultiLineString'], true, false],
+          ['match', ['get', 'class'], ['primary', 'secondary', 'tertiary', 'trunk'], true, false],
+          ['!=', ['get', 'brunnel'], 'tunnel'],
+        ],
+        layout: { 'line-cap': 'round', 'line-join': 'round' },
+        paint: {
+          'line-color': MONOCLE_PALETTE.majorInner,
+          'line-width': ['interpolate', ['exponential', 1.4], ['zoom'], 11, 1.8, 16, 12.6],
+        },
+      },
+      {
+        id: 'highway_motorway_casing',
+        type: 'line',
+        source: 'openmaptiles',
+        'source-layer': 'transportation',
+        minzoom: 9,
+        filter: [
+          'all',
+          ['match', ['geometry-type'], ['LineString', 'MultiLineString'], true, false],
+          ['==', ['get', 'class'], 'motorway'],
+          ['!=', ['get', 'brunnel'], 'tunnel'],
+        ],
+        layout: { 'line-cap': 'round', 'line-join': 'round' },
+        paint: {
+          'line-color': MONOCLE_PALETTE.highwayCasing,
+          'line-width': ['interpolate', ['exponential', 1.4], ['zoom'], 10, 3, 16, 17],
+        },
+      },
+      {
+        id: 'highway_motorway_inner',
+        type: 'line',
+        source: 'openmaptiles',
+        'source-layer': 'transportation',
+        minzoom: 9,
+        filter: [
+          'all',
+          ['match', ['geometry-type'], ['LineString', 'MultiLineString'], true, false],
+          ['==', ['get', 'class'], 'motorway'],
+          ['!=', ['get', 'brunnel'], 'tunnel'],
+        ],
+        layout: { 'line-cap': 'round', 'line-join': 'round' },
+        paint: {
+          'line-color': MONOCLE_PALETTE.highwayInner,
+          'line-width': ['interpolate', ['exponential', 1.4], ['zoom'], 10, 2, 16, 14.5],
+        },
+      },
+      {
+        id: 'water_name_line_label',
+        type: 'symbol',
+        source: 'openmaptiles',
+        'source-layer': 'water_name',
+        minzoom: 11,
+        filter: ['match', ['geometry-type'], ['LineString', 'MultiLineString'], true, false],
+        layout: {
+          'symbol-placement': 'line',
+          'symbol-spacing': 460,
+          'text-field': zhOrKo as never,
+          'text-font': ['Noto Sans Regular'],
+          'text-size': ['interpolate', ['linear'], ['zoom'], 11, 11.5, 15, 13],
+          'text-letter-spacing': 0.14,
+        },
+        paint: {
+          'text-color': MONOCLE_PALETTE.waterLabel,
+          'text-halo-color': 'rgba(255, 255, 255, 0.85)',
+          'text-halo-width': 1.4,
+        },
+      },
+      {
+        id: 'place_neighborhood',
+        type: 'symbol',
+        source: 'openmaptiles',
+        'source-layer': 'place',
+        minzoom: 12,
+        maxzoom: 15.6,
+        filter: ['match', ['get', 'class'], ['suburb', 'quarter', 'neighbourhood'], true, false],
+        layout: {
+          'text-field': zhOrKo as never,
+          'text-font': ['Noto Sans Regular'],
+          'text-size': ['interpolate', ['linear'], ['zoom'], 12, 11, 14.5, 12.5],
+          'text-letter-spacing': 0.06,
+          'text-padding': 20,
+          'text-max-width': 8,
+        },
+        paint: {
+          'text-color': MONOCLE_PALETTE.placeLabel,
+          'text-halo-color': 'rgba(255, 255, 255, 0.92)',
+          'text-halo-width': 1.6,
+        },
+      },
+      {
+        id: 'highway_name_major',
+        type: 'symbol',
+        source: 'openmaptiles',
+        'source-layer': 'transportation_name',
+        minzoom: 13,
+        filter: [
+          'all',
+          ['match', ['geometry-type'], ['LineString', 'MultiLineString'], true, false],
+          ['match', ['get', 'class'], ['primary', 'secondary', 'tertiary', 'trunk'], true, false],
+        ],
+        layout: {
+          'symbol-placement': 'line',
+          'symbol-spacing': 380,
+          'text-field': koOrLocal as never,
+          'text-font': ['Noto Sans Regular'],
+          'text-size': ['interpolate', ['linear'], ['zoom'], 13, 10.5, 16, 12],
+          'text-rotation-alignment': 'map',
+          'text-padding': 14,
+        },
+        paint: {
+          'text-color': MONOCLE_PALETTE.roadMajorLabel,
+          'text-halo-color': 'rgba(255, 255, 255, 0.94)',
+          'text-halo-width': 1.6,
+        },
+      },
+      {
+        id: 'highway_name_minor',
+        type: 'symbol',
+        source: 'openmaptiles',
+        'source-layer': 'transportation_name',
+        minzoom: 15.2,
+        filter: [
+          'all',
+          ['match', ['geometry-type'], ['LineString', 'MultiLineString'], true, false],
+          ['==', ['get', 'class'], 'minor'],
+        ],
+        layout: {
+          'symbol-placement': 'line',
+          'symbol-spacing': 440,
+          'text-field': koOrLocal as never,
+          'text-font': ['Noto Sans Regular'],
+          'text-size': ['interpolate', ['linear'], ['zoom'], 15.2, 10, 17, 11.5],
+          'text-rotation-alignment': 'map',
+          'text-padding': 18,
+        },
+        paint: {
+          'text-color': MONOCLE_PALETTE.roadMinorLabel,
+          'text-halo-color': 'rgba(255, 255, 255, 0.94)',
+          'text-halo-width': 1.5,
+        },
+      },
+    ],
+  };
+}
+
+export interface VectorBasemapCallbacks {
+  onReady: (ready: boolean) => void;
+  onError: (errored: boolean) => void;
+}
+
+export class VectorBasemapController {
+  private map: GlMap | null = null;
+  private initPromise: Promise<void> | null = null;
+  private destroyed = false;
+  private hasLoadedTiles = false;
+  private pendingView: { lng: number; lat: number; zoom: number } | null = null;
+
+  constructor(
+    private readonly container: HTMLElement,
+    private readonly sourceUrl: string,
+    private readonly callbacks: VectorBasemapCallbacks,
+  ) {}
+
+  ensure(lng: number, lat: number, leafletZoom: number) {
+    this.pendingView = { lng, lat, zoom: Math.max(0, leafletZoom - 1) };
+    if (this.map) {
+      this.sync(lng, lat, leafletZoom);
+      return;
+    }
+    if (this.initPromise || this.destroyed) return;
+
+    this.initPromise = (async () => {
+      try {
+        const mod = await import('maplibre-gl');
+        if (this.destroyed) return;
+        mod.setWorkerUrl(new URL('maplibre-gl-worker.mjs', document.baseURI).href);
+        const initial = this.pendingView ?? { lng, lat, zoom: Math.max(0, leafletZoom - 1) };
+        const glMap = new mod.Map({
+          container: this.container,
+          style: createMonocleStyle(this.sourceUrl),
+          center: [initial.lng, initial.lat],
+          zoom: initial.zoom,
+          interactive: false,
+          attributionControl: false,
+          fadeDuration: 150,
+          localIdeographFontFamily:
+            "'PingFang SC', 'Apple SD Gothic Neo', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Noto Sans CJK KR', sans-serif",
+        });
+
+        glMap.on('error', () => {
+          if (!this.hasLoadedTiles) {
+            this.callbacks.onReady(false);
+            this.callbacks.onError(true);
+          }
+        });
+
+        glMap.on('sourcedata', (ev: MapSourceDataEvent) => {
+          if (ev.sourceId === 'openmaptiles' && ev.isSourceLoaded) {
+            this.hasLoadedTiles = true;
+            this.callbacks.onError(false);
+            this.callbacks.onReady(true);
+          }
+        });
+
+        glMap.on('load', () => {
+          if (this.destroyed) return;
+          if (this.pendingView) {
+            glMap.jumpTo({
+              center: [this.pendingView.lng, this.pendingView.lat],
+              zoom: this.pendingView.zoom,
+            });
+          }
+          glMap.resize();
+        });
+
+        this.map = glMap;
+      } catch {
+        if (!this.destroyed) {
+          this.callbacks.onReady(false);
+          this.callbacks.onError(true);
+        }
+      }
+    })();
+  }
+
+  sync(lng: number, lat: number, leafletZoom: number) {
+    const glZoom = Math.max(0, leafletZoom - 1);
+    this.pendingView = { lng, lat, zoom: glZoom };
+    if (!this.map) return;
+    this.map.jumpTo({ center: [lng, lat], zoom: glZoom });
+  }
+
+  resize() {
+    this.map?.resize();
+  }
+
+  destroy() {
+    this.destroyed = true;
+    this.map?.remove();
+    this.map = null;
+  }
+}

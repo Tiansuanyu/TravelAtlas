@@ -4,6 +4,7 @@ test.beforeEach(async ({ page }) => {
   // Do not generate traffic against community tile infrastructure in automated tests.
   await page.route('https://tile.openstreetmap.org/**', (r) => r.abort());
   await page.route('https://*.basemaps.cartocdn.com/**', (r) => r.abort());
+  await page.route('https://tiles.openfreemap.org/**', (r) => r.abort());
 });
 
 test('subpath, refresh, local assets and photo credits', async ({ page, request }) => {
@@ -161,7 +162,12 @@ test('Android touch pan and pinch change viewport and zoom tier', async ({ page,
 test('browse the list without requesting street tiles', async ({ page }) => {
   const tiles: string[] = [];
   page.on('request', (r) => {
-    if (r.url().includes('tile.openstreetmap.org/') || r.url().includes('basemaps.cartocdn.com/')) tiles.push(r.url());
+    if (
+      r.url().includes('tile.openstreetmap.org/') ||
+      r.url().includes('basemaps.cartocdn.com/') ||
+      r.url().includes('tiles.openfreemap.org/')
+    )
+      tiles.push(r.url());
   });
   await page.goto('./');
   await page.getByRole('button', { name: '攻略列表', exact: true }).click();
