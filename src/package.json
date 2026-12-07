@@ -8,13 +8,15 @@
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
     "start:atlas": "ng serve --configuration atlas",
-    "build:atlas": "npm run validate:data && ng build --configuration atlas",
+    "build:atlas": "npm run validate:data && ng build --configuration atlas && npm run check:dist",
     "typecheck:atlas": "ngc --noEmit -p tsconfig.atlas.json",
+    "check:dist": "node ../scripts/check-dist.mjs",
+    "test:logic": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test --test-isolation=none atlas-tests/logic.spec.ts",
     "validate:data": "node ../scripts/validate-data.mjs",
-    "test:atlas": "playwright test --config atlas-test.config.ts",
+    "test:atlas": "playwright test --config atlas-test.config.ts '^(?!.*[/]logic[.]spec[.]ts$)'",
     "postbuild:atlas": "node -e \"require('node:fs').copyFileSync('dist/atlas/3rdpartylicenses.txt', 'dist/atlas/browser/3rdpartylicenses.txt')\"",
     "test:data": "node --test ../scripts/validate-data.test.mjs",
-    "format:check:atlas": "prettier --check \"src/atlas/*.{ts,css,html}\" \"atlas-tests/*.ts\" atlas-test.config.ts \"../scripts/*.mjs\""
+    "format:check:atlas": "prettier --check \"src/atlas/logic/*.ts\" \"src/atlas/components/*.ts\" \"src/atlas/*.{ts,css,html}\" \"atlas-tests/*.ts\" atlas-test.config.ts \"../scripts/*.mjs\""
   },
   "private": true,
   "dependencies": {
