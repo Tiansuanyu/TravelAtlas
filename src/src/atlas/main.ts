@@ -1,5 +1,16 @@
 import { Clipboard, ClipboardModule } from '@angular/cdk/clipboard';
-import { Component, DestroyRef, ElementRef, computed, inject, signal, viewChild } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  DestroyRef,
+  ElementRef,
+  NgZone,
+  computed,
+  effect,
+  inject,
+  signal,
+  viewChild,
+} from '@angular/core';
 import { bootstrapApplication } from '@angular/platform-browser';
 import type { LatLngBounds } from 'leaflet';
 import { MarkdownPipe } from '../app/shared/pipes/markdown.pipe';
@@ -27,12 +38,14 @@ import { UrlState, parseHash, shareUrl, toHash } from './logic/url-state';
 @Component({
   selector: 'atlas-app',
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [AtlasMap, MarkdownPipe, ClipboardModule, PlaceDetail, PrivatePanel, EventList, CatIcon],
   templateUrl: './atlas.html',
 })
 class AtlasApp {
   private readonly clipboard = inject(Clipboard);
   private readonly destroy = inject(DestroyRef);
+  private readonly zone = inject(NgZone);
   readonly store = createPrivateStore();
 
   readonly data = signal<Catalog | null>(null);
@@ -62,6 +75,7 @@ class AtlasApp {
 
   readonly map = viewChild(AtlasMap);
   readonly mainEl = viewChild<ElementRef<HTMLElement>>('mainEl');
+  readonly sheetHandle = viewChild<ElementRef<HTMLElement>>('sheetHandle');
   readonly scroll = viewChild<ElementRef<HTMLElement>>('scroll');
   readonly panel = viewChild<ElementRef<HTMLElement>>('panel');
   readonly icon = categoryIcon;
@@ -163,6 +177,39 @@ class AtlasApp {
     };
     window.addEventListener('hashchange', onHashChange);
     this.destroy.onDestroy(() => window.removeEventListener('hashchange', onHashChange));
+    // Bind high-frequency sheet drag & scroll touch gestures outside NgZone so scrolling
+    // and finger dragging run at native 60/120fps with zero per-pixel Angular CD passes.
+    effect((onCleanup) => {
+      const handleEl = this.sheetHandle()?.nativeElement;
+      const scrollEl = this.scroll()?.nativeElement;
+      if (!handleEl || !scrollEl) return;
+      const onDown = (ev: PointerEvent) => this.onHandlePointerDown(ev);
+      const onMove = (ev: PointerEvent) => this.onHandlePointerMove(ev);
+      const onUp = (ev: PointerEvent) => this.onHandlePointerUp(ev);
+      const onTouchStart = (ev: TouchEvent) => this.onPaneTouchStart(ev);
+      const onTouchMove = (ev: TouchEvent) => this.onPaneTouchMove(ev);
+      const onTouchEnd = () => this.onPaneTouchEnd();
+      this.zone.runOutsideAngular(() => {
+        handleEl.addEventListener('pointerdown', onDown);
+        handleEl.addEventListener('pointermove', onMove);
+        handleEl.addEventListener('pointerup', onUp);
+        handleEl.addEventListener('pointercancel', onUp);
+        scrollEl.addEventListener('touchstart', onTouchStart, { passive: true });
+        scrollEl.addEventListener('touchmove', onTouchMove, { passive: false });
+        scrollEl.addEventListener('touchend', onTouchEnd, { passive: true });
+        scrollEl.addEventListener('touchcancel', onTouchEnd, { passive: true });
+      });
+      onCleanup(() => {
+        handleEl.removeEventListener('pointerdown', onDown);
+        handleEl.removeEventListener('pointermove', onMove);
+        handleEl.removeEventListener('pointerup', onUp);
+        handleEl.removeEventListener('pointercancel', onUp);
+        scrollEl.removeEventListener('touchstart', onTouchStart);
+        scrollEl.removeEventListener('touchmove', onTouchMove);
+        scrollEl.removeEventListener('touchend', onTouchEnd);
+        scrollEl.removeEventListener('touchcancel', onTouchEnd);
+      });
+    });
     void this.load();
   }
 
@@ -375,6 +422,10 @@ class AtlasApp {
     this.guideOpen.set(false);
     this.filterOpen.set(false);
     this.tab.set(tab);
+    if (this.view() === 'map') {
+      if (tab === 'events') this.setSheetPreset('full');
+      else if (tab === 'regions') this.setSheetPreset('half');
+    }
     this.toTop();
     this.syncHash();
   }
@@ -563,7 +614,7 @@ class AtlasApp {
     if (!drag.moved && Math.abs(dy) < 6) return;
     if (!drag.moved) {
       drag.moved = true;
-      this.sheetDragging.set(true);
+      this.zone.run(() => this.sheetDragging.set(true));
     }
     const now = performance.now();
     const dt = Math.max(1, now - drag.lastTime);
@@ -580,7 +631,7 @@ class AtlasApp {
     if (!drag.moved) return;
     this.suppressHandleClick = true;
     const current = this.dragCurrentPx ?? this.sheetPx() ?? drag.startHeight;
-    this.finishSheetDrag(current, drag.velocity);
+    this.zone.run(() => this.finishSheetDrag(current, drag.velocity));
   }
 
   onPaneTouchStart(ev: TouchEvent) {
@@ -605,18 +656,17 @@ class AtlasApp {
     if (!t || !scroller || ev.touches.length !== 1) return;
     const y = ev.touches[0].clientY;
     const dy = t.startY - y;
-    const vh = window.innerHeight;
     if (!t.dragging) {
       if (Math.abs(dy) < 8) return;
       const atTop = scroller.scrollTop <= 0;
       const pullingDownFromTop = dy < 0 && atTop;
-      const pullingUpFromCollapsed = dy > 0 && t.startHeight < vh * 0.72 && atTop;
-      if (!pullingDownFromTop && !pullingUpFromCollapsed) {
+      const pullingUpFromPeek = dy > 0 && t.startHeight <= 110;
+      if (!pullingDownFromTop && !pullingUpFromPeek) {
         this.paneTouch = null;
         return;
       }
       t.dragging = true;
-      this.sheetDragging.set(true);
+      this.zone.run(() => this.sheetDragging.set(true));
     }
     if (ev.cancelable) ev.preventDefault();
     const now = performance.now();
@@ -632,7 +682,7 @@ class AtlasApp {
     this.paneTouch = null;
     if (!t || !t.dragging) return;
     const current = this.dragCurrentPx ?? this.sheetPx() ?? t.startHeight;
-    this.finishSheetDrag(current, t.velocity);
+    this.zone.run(() => this.finishSheetDrag(current, t.velocity));
   }
 
   cycleSheet() {

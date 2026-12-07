@@ -1398,6 +1398,8 @@ input[type='checkbox'] {
   max-width: 920px;
   min-height: 100%;
   height: auto;
+  max-height: none;
+  overflow: visible;
   background: #ffffff;
   backdrop-filter: none;
   border: 1px solid var(--rule);
@@ -1416,6 +1418,11 @@ input[type='checkbox'] {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 6px 24px;
+}
+.list-view .event-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
 }
 
 /* Detail header, typographic metadata & share button */
@@ -1790,6 +1797,11 @@ input[type='checkbox'] {
   gap: 10px;
   margin-bottom: 18px;
 }
+.event-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
 .event-card {
   padding: 14px 16px;
   border-radius: 16px;
@@ -1798,6 +1810,8 @@ input[type='checkbox'] {
   display: flex;
   flex-direction: column;
   gap: 8px;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 185px;
 }
 .event-chips {
   display: flex;
@@ -1952,6 +1966,7 @@ input[type='checkbox'] {
     padding: 0 16px 24px;
     -webkit-overflow-scrolling: touch;
     overscroll-behavior-y: contain;
+    touch-action: pan-y;
   }
   .intro {
     padding: 0 0 12px;
@@ -2149,8 +2164,10 @@ input[type='checkbox'] {
     padding-top: 18px;
   }
   .list-view .region-list,
-  .list-view .place-list {
-    display: block;
+  .list-view .place-list,
+  .list-view .event-grid {
+    display: flex;
+    flex-direction: column;
   }
   .list-view .scroll-pane {
     padding: 0 16px 28px;

@@ -1,5 +1,6 @@
 import {
   AfterViewInit,
+  ChangeDetectionStrategy,
   Component,
   DestroyRef,
   ElementRef,
@@ -86,6 +87,7 @@ function supportsHover(): boolean {
 @Component({
   selector: 'atlas-map',
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="vector-stage" [class.visible]="vectorVisible()" #vectorHost aria-hidden="true"></div>
     <div id="map" #canvas [class.vector-active]="vectorVisible()" aria-label="交互式城市地图"></div>
@@ -174,6 +176,7 @@ export class AtlasMap implements AfterViewInit {
   private markers = createClusterGroup(15);
   private vectorBasemap?: VectorBasemapController;
   private lastTier: 1 | 2 | 3 | null = null;
+  private lastRegionState: { data: Catalog; show: boolean; regionId: string | null } | null = null;
   private lastMarkerState: {
     places: AtlasPlace[];
     show: boolean;
@@ -210,6 +213,7 @@ export class AtlasMap implements AfterViewInit {
         this.regionsOn(),
         this.districtsOn(),
         this.streetsOn(),
+        this.vectorVisible(),
       );
     });
   }
@@ -445,6 +449,7 @@ export class AtlasMap implements AfterViewInit {
     showRegions: boolean,
     showDistricts: boolean,
     streets: boolean,
+    vectorOn: boolean,
   ) {
     const online = this.active() && tier >= 2 && streets;
     if (online && this.map) {
@@ -453,79 +458,92 @@ export class AtlasMap implements AfterViewInit {
       this.zone.runOutsideAngular(() => this.vectorBasemap?.ensure(c.lng, c.lat, z));
     }
     if (!online) this.tileError.set(false);
+    // Detach the hidden SVG backdrop while WebGL vector streets are visible so Leaflet
+    // does not transform hundreds of invisible SVG paths on every pan/pinch frame.
+    this.toggle(this.backdropLayer, !vectorOn);
     this.toggle(this.districtsLayer, showDistricts && tier <= 2);
     this.toggle(this.labelsLayer, showDistricts && tier === 1);
     this.toggle(this.stationsLayer, tier >= 2);
 
     const canHover = supportsHover();
-    const regionCounts = new Map<string, number>();
-    for (const p of data.places) {
-      regionCounts.set(p.regionId, (regionCounts.get(p.regionId) ?? 0) + 1);
-    }
+    const showOverviewRegions = showRegions && tier === 1 && !placeId && !filtering;
+    const prevReg = this.lastRegionState;
+    if (!prevReg || prevReg.data !== data || prevReg.show !== showOverviewRegions || prevReg.regionId !== regionId) {
+      this.lastRegionState = { data, show: showOverviewRegions, regionId };
+      this.regionsLayer.clearLayers();
+      if (showOverviewRegions) {
+        const regionCounts = new Map<string, number>();
+        for (const p of data.places) {
+          regionCounts.set(p.regionId, (regionCounts.get(p.regionId) ?? 0) + 1);
+        }
+        for (const f of data.regions) {
+          const r = f.properties;
+          const style = data.city.regionStyles[r.id] ?? { icon: 'map-marker', color: '#0071e3' };
+          const selected = r.id === regionId;
+          const dimmed = regionId !== null && !selected;
+          const pinCfg = overviewPinConfig[r.id];
+          const pinLabel = pinCfg?.label ?? r.name;
+          const pinCoords = pinCfg?.coordinates ?? r.center;
 
-    this.regionsLayer.clearLayers();
-    if (showRegions && tier === 1 && !placeId && !filtering)
-      for (const f of data.regions) {
-        const r = f.properties;
-        const style = data.city.regionStyles[r.id] ?? { icon: 'map-marker', color: '#0071e3' };
-        const selected = r.id === regionId;
-        const dimmed = regionId !== null && !selected;
-        const pinCfg = overviewPinConfig[r.id];
-        const pinLabel = pinCfg?.label ?? r.name;
-        const pinCoords = pinCfg?.coordinates ?? r.center;
-
-        // Soft feathered radial glow instead of hard hand-drawn polygon outlines.
-        const glowEl = document.createElement('div');
-        glowEl.className = 'region-glow' + (selected ? ' active' : '') + (dimmed ? ' dimmed' : '');
-        glowEl.style.setProperty('--region', style.color);
-        L.marker(latLng(pinCoords), {
-          interactive: false,
-          keyboard: false,
-          zIndexOffset: -50,
-          icon: L.divIcon({ className: 'region-glow-anchor', html: glowEl, iconSize: [1, 1], iconAnchor: [0, 0] }),
-        }).addTo(this.regionsLayer);
-
-        const pin = document.createElement('div');
-        pin.className = 'region-pin' + (selected ? ' active' : '') + (dimmed ? ' dimmed' : '');
-        pin.style.setProperty('--region', style.color);
-        const badge = document.createElement('b');
-        badge.append(symbol(style.icon));
-        const count = textNode(String(regionCounts.get(r.id) ?? 0), 'pin-count');
-        pin.append(badge, textNode(pinLabel, 'pin-title'), count);
-        const marker = L.marker(latLng(pinCoords), {
-          title: r.name,
-          alt: r.name,
-          zIndexOffset: selected ? 950 : 900,
-          icon: L.divIcon({ className: 'region-anchor', html: pin, iconSize: [1, 1], iconAnchor: [0, 0] }),
-        });
-        marker.on('click', () => this.zone.run(() => this.regionPick.emit(r.id))).addTo(this.regionsLayer);
-
-        for (const sub of subRegionLabels[r.id] ?? []) {
-          const subGlow = document.createElement('div');
-          subGlow.className = 'region-glow small' + (selected ? ' active' : '') + (dimmed ? ' dimmed' : '');
-          subGlow.style.setProperty('--region', style.color);
-          L.marker(latLng(sub.coordinates), {
+          // Soft feathered radial glow instead of hard hand-drawn polygon outlines.
+          const glowEl = document.createElement('div');
+          glowEl.className = 'region-glow' + (selected ? ' active' : '') + (dimmed ? ' dimmed' : '');
+          glowEl.style.setProperty('--region', style.color);
+          L.marker(latLng(pinCoords), {
             interactive: false,
             keyboard: false,
-            zIndexOffset: -60,
-            icon: L.divIcon({ className: 'region-glow-anchor', html: subGlow, iconSize: [1, 1], iconAnchor: [0, 0] }),
+            zIndexOffset: -50,
+            icon: L.divIcon({ className: 'region-glow-anchor', html: glowEl, iconSize: [1, 1], iconAnchor: [0, 0] }),
           }).addTo(this.regionsLayer);
 
-          const subPin = document.createElement('div');
-          subPin.className = 'sub-region-pin' + (dimmed ? ' dimmed' : '');
-          subPin.style.setProperty('--region', style.color);
-          const dot = document.createElement('i');
-          dot.className = 'sub-dot';
-          subPin.append(dot, textNode(sub.label, 'sub-title'));
-          const subMarker = L.marker(latLng(sub.coordinates), {
-            title: `${r.name} · ${sub.label}`,
-            alt: sub.label,
-            zIndexOffset: 840,
-            icon: L.divIcon({ className: 'region-anchor', html: subPin, iconSize: [1, 1], iconAnchor: [0, 0] }),
+          const pin = document.createElement('div');
+          pin.className = 'region-pin' + (selected ? ' active' : '') + (dimmed ? ' dimmed' : '');
+          pin.style.setProperty('--region', style.color);
+          const badge = document.createElement('b');
+          badge.append(symbol(style.icon));
+          const count = textNode(String(regionCounts.get(r.id) ?? 0), 'pin-count');
+          pin.append(badge, textNode(pinLabel, 'pin-title'), count);
+          const marker = L.marker(latLng(pinCoords), {
+            title: r.name,
+            alt: r.name,
+            zIndexOffset: selected ? 950 : 900,
+            icon: L.divIcon({ className: 'region-anchor', html: pin, iconSize: [1, 1], iconAnchor: [0, 0] }),
           });
-          subMarker.on('click', () => this.zone.run(() => this.regionPick.emit(r.id))).addTo(this.regionsLayer);
+          marker.on('click', () => this.zone.run(() => this.regionPick.emit(r.id))).addTo(this.regionsLayer);
+
+          for (const sub of subRegionLabels[r.id] ?? []) {
+            const subGlow = document.createElement('div');
+            subGlow.className = 'region-glow small' + (selected ? ' active' : '') + (dimmed ? ' dimmed' : '');
+            subGlow.style.setProperty('--region', style.color);
+            L.marker(latLng(sub.coordinates), {
+              interactive: false,
+              keyboard: false,
+              zIndexOffset: -60,
+              icon: L.divIcon({
+                className: 'region-glow-anchor',
+                html: subGlow,
+                iconSize: [1, 1],
+                iconAnchor: [0, 0],
+              }),
+            }).addTo(this.regionsLayer);
+
+            const subPin = document.createElement('div');
+            subPin.className = 'sub-region-pin' + (dimmed ? ' dimmed' : '');
+            subPin.style.setProperty('--region', style.color);
+            const dot = document.createElement('i');
+            dot.className = 'sub-dot';
+            subPin.append(dot, textNode(sub.label, 'sub-title'));
+            const subMarker = L.marker(latLng(sub.coordinates), {
+              title: `${r.name} · ${sub.label}`,
+              alt: sub.label,
+              zIndexOffset: 840,
+              icon: L.divIcon({ className: 'region-anchor', html: subPin, iconSize: [1, 1], iconAnchor: [0, 0] }),
+            });
+            subMarker.on('click', () => this.zone.run(() => this.regionPick.emit(r.id))).addTo(this.regionsLayer);
+          }
         }
       }
+    }
 
     // Keep the city overview crisp and editorial: show individual POI dots/clusters once a filter,
     // place, or deeper zoom level is active. Skip redundant marker rebuilds when inputs match.

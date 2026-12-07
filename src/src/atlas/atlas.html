@@ -29,21 +29,12 @@
   <aside class="guide-panel" #panel [class.dragging]="sheetDragging()">
     <button
       class="sheet-handle"
-      (pointerdown)="onHandlePointerDown($event)"
-      (pointermove)="onHandlePointerMove($event)"
-      (pointerup)="onHandlePointerUp($event)"
-      (pointercancel)="onHandlePointerUp($event)"
+      #sheetHandle
       (click)="cycleSheet()"
       [attr.aria-label]="sheet()==='half'?'展开面板':sheet()==='full'?'收起面板':'半展开面板'">
       <b></b>
     </button>
-    <div
-      class="scroll-pane"
-      #scroll
-      (touchstart)="onPaneTouchStart($event)"
-      (touchmove)="onPaneTouchMove($event)"
-      (touchend)="onPaneTouchEnd()"
-      (touchcancel)="onPaneTouchEnd()">
+    <div class="scroll-pane" #scroll>
       @if(!place() && !region()){
       <div class="intro">
         <h1>{{ d.city.name }}探索指南</h1>

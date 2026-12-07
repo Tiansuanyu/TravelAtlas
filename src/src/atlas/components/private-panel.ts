@@ -1,4 +1,4 @@
-import { Component, computed, input, output, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, input, output, signal } from '@angular/core';
 import type { City } from '../catalog';
 import { approxCny, formatKrw } from '../logic/money';
 import type { PrivateBackup, PrivateIndex, PrivateStore } from '../logic/private-store';
@@ -6,6 +6,7 @@ import type { PrivateBackup, PrivateIndex, PrivateStore } from '../logic/private
 @Component({
   selector: 'atlas-private-panel',
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <section class="private-panel">
       <h3>本地私人数据</h3>

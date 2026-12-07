@@ -1,5 +1,5 @@
 import { ClipboardModule } from '@angular/cdk/clipboard';
-import { Component, effect, input, output, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, effect, input, output, signal } from '@angular/core';
 import type { AtlasPlace, Catalog, TransitHint } from '../catalog';
 import { kakaoLink, kakaoRouteLink, naverLink } from '../logic/links';
 import { approxCny, formatKrw } from '../logic/money';
@@ -17,6 +17,7 @@ const VERIFICATION_LABELS: Record<string, string> = {
 @Component({
   selector: 'atlas-place-detail',
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [ClipboardModule],
   template: `
     @let p = place();
@@ -194,13 +195,11 @@ const VERIFICATION_LABELS: Record<string, string> = {
 
       <h3>信息来源</h3>
       <p class="verify">{{ verifyText(p.verification) }} · 核实日期 {{ p.verifiedAt }}</p>
-      @for (source of d.sources; track source.id) {
-        @if (p.sourceIds.includes(source.id)) {
-          <a class="source" [href]="source.url" target="_blank" rel="noopener">
-            {{ source.title }} <i aria-hidden="true" class="pi pi-external-link"></i>
-            <small>{{ source.supports.join(' · ') }}</small>
-          </a>
-        }
+      @for (source of placeSources(); track source.id) {
+        <a class="source" [href]="source.url" target="_blank" rel="noopener">
+          {{ source.title }} <i aria-hidden="true" class="pi pi-external-link"></i>
+          <small>{{ source.supports.join(' · ') }}</small>
+        </a>
       }
     </article>
   `,
@@ -220,6 +219,10 @@ export class PlaceDetail {
   readonly copyFeedback = signal('');
   readonly noteDraft = signal('');
   readonly spentDraft = signal('');
+  readonly placeSources = computed(() => {
+    const ids = new Set(this.place().sourceIds);
+    return this.catalog().sources.filter((s) => ids.has(s.id));
+  });
 
   private lastPlaceId = '';
   private lastSavedNote = '';
