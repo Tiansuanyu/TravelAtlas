@@ -366,6 +366,16 @@ class AtlasApp {
 
   toggleTheme() {
     const next = !this.darkMode();
+    if (typeof document !== 'undefined') {
+      // Freeze transitions for one frame so UI surfaces, buttons, and map flip atomically together.
+      const root = document.documentElement;
+      root.classList.add('theme-switching');
+      root.dataset['theme'] = next ? 'dark' : 'light';
+      document.querySelector('meta[name="theme-color"]')?.setAttribute('content', next ? '#11151b' : '#ffffff');
+      this.zone.runOutsideAngular(() => {
+        requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove('theme-switching')));
+      });
+    }
     this.darkMode.set(next);
     try {
       localStorage.setItem(THEME_STORAGE_KEY, next ? 'dark' : 'light');

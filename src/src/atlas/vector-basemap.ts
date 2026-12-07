@@ -361,6 +361,47 @@ export interface VectorBasemapCallbacks {
   onError: (errored: boolean) => void;
 }
 
+type ThemePaintProp =
+  | 'background-color'
+  | 'fill-color'
+  | 'fill-outline-color'
+  | 'line-color'
+  | 'text-color'
+  | 'text-halo-color';
+
+function applyPaletteToMap(glMap: GlMap, dark: boolean) {
+  const p = dark ? MONOCLE_DARK_PALETTE : MONOCLE_PALETTE;
+  const updates: [string, ThemePaintProp, string][] = [
+    ['background', 'background-color', p.land],
+    ['park', 'fill-color', p.park],
+    ['landcover_wood', 'fill-color', p.wood],
+    ['water', 'fill-color', p.water],
+    ['waterway', 'line-color', p.water],
+    ['building', 'fill-color', p.buildingFill],
+    ['building', 'fill-outline-color', p.buildingOutline],
+    ['railway', 'line-color', p.rail],
+    ['highway_minor_casing', 'line-color', p.minorCasing],
+    ['highway_minor_inner', 'line-color', p.minorInner],
+    ['highway_major_casing', 'line-color', p.majorCasing],
+    ['highway_major_inner', 'line-color', p.majorInner],
+    ['highway_motorway_casing', 'line-color', p.highwayCasing],
+    ['highway_motorway_inner', 'line-color', p.highwayInner],
+    ['water_name_line_label', 'text-color', p.waterLabel],
+    ['water_name_line_label', 'text-halo-color', p.halo],
+    ['place_neighborhood', 'text-color', p.placeLabel],
+    ['place_neighborhood', 'text-halo-color', p.halo],
+    ['highway_name_major', 'text-color', p.roadMajorLabel],
+    ['highway_name_major', 'text-halo-color', p.halo],
+    ['highway_name_minor', 'text-color', p.roadMinorLabel],
+    ['highway_name_minor', 'text-halo-color', p.halo],
+  ];
+  for (const [layer, prop, value] of updates) {
+    if (glMap.getLayer(layer)) {
+      glMap.setPaintProperty(layer, prop, value);
+    }
+  }
+}
+
 export class VectorBasemapController {
   private map: GlMap | null = null;
   private initPromise: Promise<void> | null = null;
@@ -380,8 +421,14 @@ export class VectorBasemapController {
   setTheme(dark: boolean) {
     if (this.dark === dark) return;
     this.dark = dark;
-    if (this.map && this.tileJson) {
-      this.map.setStyle(createMonocleStyle(this.tileJson, dark));
+    if (!this.map) return;
+    // Update paint properties in place for instant zero-flicker theme switches without reloading vector tiles.
+    if (this.map.isStyleLoaded()) {
+      applyPaletteToMap(this.map, dark);
+    } else {
+      this.map.once('styledata', () => {
+        if (!this.destroyed && this.map) applyPaletteToMap(this.map, this.dark);
+      });
     }
   }
 
@@ -444,6 +491,7 @@ export class VectorBasemapController {
 
         glMap.on('load', () => {
           if (this.destroyed) return;
+          applyPaletteToMap(glMap, this.dark);
           if (this.pendingView) {
             glMap.jumpTo({
               center: [this.pendingView.lng, this.pendingView.lat],

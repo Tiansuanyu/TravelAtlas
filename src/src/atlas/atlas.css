@@ -2198,6 +2198,12 @@ input[type='checkbox'] {
 }
 
 /* Apple Maps–style dark mode */
+html.theme-switching,
+html.theme-switching *,
+html.theme-switching *::before,
+html.theme-switching *::after {
+  transition: none !important;
+}
 html[data-theme='dark'] {
   color-scheme: dark;
   color: #f1f5f9;
@@ -2280,15 +2286,45 @@ html[data-theme='dark'] .scroll-pane {
   scrollbar-color: rgba(255, 255, 255, 0.18) transparent;
 }
 html[data-theme='dark'] .search-box:focus-within,
-html[data-theme='dark'] .filter-button.active,
-html[data-theme='dark'] .guide-toggle:hover,
-html[data-theme='dark'] .region-filter:hover,
-html[data-theme='dark'] .region-filter.active {
+html[data-theme='dark'] .filter-button.active {
   background: #222a36;
 }
+html[data-theme='dark'] .guide-toggle,
+html[data-theme='dark'] .region-filter {
+  background: #1f2630;
+  border-color: var(--rule-strong);
+  color: var(--ink);
+}
+html[data-theme='dark'] .guide-toggle:hover,
+html[data-theme='dark'] .region-filter:hover {
+  background: #293240;
+}
+html[data-theme='dark'] .filter-button.selected,
+html[data-theme='dark'] .region-filter.selected,
 html[data-theme='dark'] .chips button.selected {
-  background: #f1f5f9;
-  color: #0f172a;
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+html[data-theme='dark'] .chips button,
+html[data-theme='dark'] .tags span,
+html[data-theme='dark'] .place-options button {
+  background: #1f2630;
+  border-color: var(--rule-strong);
+  color: var(--ink);
+}
+html[data-theme='dark'] .chips button:hover:not(.selected),
+html[data-theme='dark'] .place-options button:hover {
+  background: #293240;
+}
+html[data-theme='dark'] .map-links .naver.primary-link {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+html[data-theme='dark'] .map-links .naver.primary-link:hover {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
 }
 html[data-theme='dark'] .region-pin {
   background: rgba(22, 27, 34, 0.94);
@@ -2386,10 +2422,16 @@ html[data-theme='dark'] .markdown blockquote {
 html[data-theme='dark'] .transit-chip,
 html[data-theme='dark'] .private-note-box textarea,
 html[data-theme='dark'] .spent-field input,
-html[data-theme='dark'] .toggle-pill {
+html[data-theme='dark'] .place-options label.toggle-pill {
   background: #161b22;
   color: var(--ink);
   border-color: var(--rule-strong);
+}
+html[data-theme='dark'] .place-options label.toggle-pill input[type='checkbox'] {
+  background: #475569;
+}
+html[data-theme='dark'] .place-options label.toggle-pill input[type='checkbox']:checked {
+  background: #34d399;
 }
 html[data-theme='dark'] .priv-btn {
   background: transparent;
@@ -2405,7 +2447,7 @@ html[data-theme='dark'] .priv-btn.active {
   background: #2b3544;
   color: #7cc0ff;
 }
-html[data-theme='dark'] .toggle-pill.checked {
+html[data-theme='dark'] .place-options label.toggle-pill.checked {
   background: var(--accent-soft);
   border-color: var(--accent);
   color: #7cc0ff;
