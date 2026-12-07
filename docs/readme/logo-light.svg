@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 430 96" fill="none">
+  <defs>
+    <linearGradient id="bg-l" x1="8" y1="6" x2="88" y2="90" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E293B"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+    <linearGradient id="river-l" x1="10" y1="68" x2="86" y2="36" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#60A5FA" stop-opacity="0.55"/>
+    </linearGradient>
+    <linearGradient id="north-l" x1="48" y1="20" x2="48" y2="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FB7185"/>
+      <stop offset="100%" stop-color="#E11D48"/>
+    </linearGradient>
+  </defs>
+  <rect x="6" y="6" width="84" height="84" rx="20" fill="url(#bg-l)"/>
+  <rect x="6.75" y="6.75" width="82.5" height="82.5" rx="19.25" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="1.5"/>
+  <path d="M12 66 C28 56, 40 70, 58 58 C70 49, 78 41, 86 35" stroke="url(#river-l)" stroke-width="7" stroke-linecap="round"/>
+  <circle cx="48" cy="48" r="26" stroke="#FFFFFF" stroke-opacity="0.24" stroke-width="1.6"/>
+  <path d="M48 18 V22 M48 74 V78 M18 48 H22 M74 48 H78" stroke="#94A3B8" stroke-width="1.6" stroke-linecap="round"/>
+  <g transform="rotate(26 48 48)">
+    <polygon points="48,22 55,48 48,45 41,48" fill="url(#north-l)"/>
+    <polygon points="48,74 55,48 48,51 41,48" fill="#F8FAFC"/>
+    <circle cx="48" cy="48" r="3.6" fill="#0F172A" stroke="#FFFFFF" stroke-width="1.6"/>
+  </g>
+  <text x="110" y="55" fill="#0F172A" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Segoe UI', sans-serif" font-size="44" font-weight="750" letter-spacing="-1.4">TravelAtlas</text>
+  <text x="112" y="79" fill="#64748B" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', 'PingFang SC', sans-serif" font-size="14.5" font-weight="500" letter-spacing="0.4">PLAN LESS · EXPLORE MORE</text>
+</svg>
