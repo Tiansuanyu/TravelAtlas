@@ -43,11 +43,9 @@
           <span>{{ d.regions.length }} 个探索区域</span><b>·</b><span>{{ d.places.length }} 处精选地点</span>
         </div>
       </div>
-      } @else {
+      } @else if(place()){
       <div class="back-row">
-        <button class="back" (click)="back()">
-          <i aria-hidden="true" class="pi pi-angle-left"></i> {{ place() ? '返回地点列表' : '全部探索区域' }}
-        </button>
+        <button class="back" (click)="back()"><i aria-hidden="true" class="pi pi-angle-left"></i> 返回地点列表</button>
       </div>
       } @if(place();as p){
       <atlas-place-detail
@@ -62,27 +60,44 @@
         (recordRemove)="onRecordRemove($event)" />
       } @else { @if(region();as f){
       <section class="region-detail">
-        <img [src]="d.root+'photos/'+f.properties.id+'.webp'" [alt]="f.properties.name+'实景'" />
-        <div class="detail-top-bar">
-          <div class="location-line">{{ f.properties.nameEn }}</div>
-          <button type="button" class="mini-action" (click)="shareCurrent()">
-            <i aria-hidden="true" class="pi pi-share-alt"></i> 分享
-          </button>
+        <div class="region-hero">
+          <img [src]="d.root+'photos/'+f.properties.id+'.webp'" [alt]="f.properties.name+'实景'" />
+          <div class="region-hero-scrim"></div>
+          <div class="region-hero-top">
+            <button class="hero-back" (click)="back()">
+              <i aria-hidden="true" class="pi pi-angle-left"></i> 全部探索区域
+            </button>
+            <button type="button" class="hero-share" (click)="shareCurrent()">
+              <i aria-hidden="true" class="pi pi-share-alt"></i> 分享
+            </button>
+          </div>
+          <div class="region-hero-copy">
+            <h1>{{ f.properties.name }}</h1>
+            <p lang="ko" class="hero-subtitle">{{ f.properties.nameKo }}</p>
+          </div>
         </div>
-        <h1>{{ f.properties.name }}</h1>
-        <p lang="ko" class="subtitle">{{f.properties.nameKo}}</p>
-        <p class="lead">{{f.properties.summary}}</p>
+        <p class="lead">{{ f.properties.summary }}</p>
         @if(shareFeedback()){
         <span class="copy-feedback" role="status">{{ shareFeedback() }}</span>
         }
-        <button class="guide-toggle" [attr.aria-expanded]="guideOpen()" (click)="guideOpen.set(!guideOpen())">
-          <i aria-hidden="true" class="pi pi-book"></i> 区域攻略
-          <i
-            aria-hidden="true"
-            class="pi"
-            [class.pi-chevron-down]="!guideOpen()"
-            [class.pi-chevron-up]="guideOpen()"></i>
-        </button>
+        <div class="region-actions-row">
+          <button class="guide-toggle" [attr.aria-expanded]="guideOpen()" (click)="guideOpen.set(!guideOpen())">
+            <i aria-hidden="true" class="pi pi-book"></i> 区域攻略
+            <i
+              aria-hidden="true"
+              class="pi"
+              [class.pi-chevron-down]="!guideOpen()"
+              [class.pi-chevron-up]="guideOpen()"></i>
+          </button>
+          <button
+            class="region-filter"
+            [class.selected]="category() || filterOpen()"
+            [attr.aria-expanded]="filterOpen()"
+            (click)="filterOpen.set(!filterOpen())">
+            <i aria-hidden="true" class="pi pi-sliders-h"></i>
+            {{ category() ? d.city.categories[category()] : '分类筛选' }}
+          </button>
+        </div>
         @if(guideOpen()){
         <div class="markdown" [innerHTML]="guide()|markdown"></div>
         }
@@ -109,10 +124,7 @@
           <i aria-hidden="true" class="pi pi-sliders-h"></i>
         </button>
       </div>
-      } @if(region()){<button class="region-filter" (click)="filterOpen.set(!filterOpen())">
-        <i aria-hidden="true" class="pi pi-sliders-h"></i>
-        {{category()?d.city.categories[category()]:'分类筛选'}}</button
-      >} @if(filterOpen()){
+      } @if(filterOpen()){
       <div class="filter-box">
         <h3>地点分类</h3>
         <div class="chips">
@@ -143,7 +155,7 @@
             ><strong class="region-title-row"
               ><span class="region-dot" [style.background]="regionColor(f.properties.id)"></span>{{ f.properties.name
               }}</strong
-            ><small class="roman">{{f.properties.nameEn}}</small
+            ><small class="region-vibe">{{ f.properties.tags.slice(0, 3).join(' · ') }}</small
             ><span class="card-meta"
               ><i aria-hidden="true" class="pi pi-map-marker"></i> {{count(f.properties.id)}} 个地点</span
             ></span
@@ -172,25 +184,28 @@
         </button>
       </div>
       <div class="place-options">
-        @if(view()==='map'){<label
+        @if(view()==='map'){<label class="toggle-pill" [class.checked]="viewportOnly()"
           ><input type="checkbox" [checked]="viewportOnly()" (change)="viewportOnly.set(!viewportOnly())" />
           仅看当前视野</label
         >}
-        <label><input type="checkbox" [checked]="openNow()" (change)="openNow.set(!openNow())" /> 当前可能营业</label>
-        @if(category()){<button (click)="setCategory('')">
+        <label class="toggle-pill" [class.checked]="openNow()"
+          ><input type="checkbox" [checked]="openNow()" (change)="openNow.set(!openNow())" /> 当前可能营业</label
+        >
+        @if(category()){<button class="clear-cat-pill" (click)="setCategory('')">
           {{d.city.categories[category()]}} <i aria-hidden="true" class="pi pi-times"></i></button
         >}
       </div>
       <div class="place-list">
-        @for(p of visiblePlaces();track p.id){ @let rec = privateRecords().get(p.id);
+        @for(p of visiblePlaces();track p.id){ @let rec = privateRecords().get(p.id); @let pCat =
+        primaryCat(p.categories);
         <button class="place-row" (click)="selectPlace(p)">
-          <span class="poi-icon" [style.color]="regionColor(p.regionId)"
-            ><i aria-hidden="true" [class]="'pi pi-'+icon(p.categories[0])"></i></span
+          <span class="poi-icon" [class.accent-icon]="isAccentCat(pCat)" [style.--pin]="catColor(pCat)"
+            ><atlas-cat-icon [category]="pCat" /></span
           ><span
             ><strong
               >{{p.name}} @if(rec?.starred){<i aria-hidden="true" class="pi pi-star-fill row-badge"></i>}
               @if(rec?.visited){<i aria-hidden="true" class="pi pi-check-circle row-badge"></i>} </strong
-            ><small>{{p.nameKo}} · {{d.city.categories[p.categories[0]]}}</small></span
+            ><small>{{p.nameKo}} · {{d.city.categories[pCat]}}</small></span
           ><i aria-hidden="true" class="pi pi-angle-right card-next"></i>
         </button>
         }@empty{

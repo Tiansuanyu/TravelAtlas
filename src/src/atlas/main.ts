@@ -4,7 +4,19 @@ import { bootstrapApplication } from '@angular/platform-browser';
 import type { LatLngBounds } from 'leaflet';
 import { MarkdownPipe } from '../app/shared/pipes/markdown.pipe';
 import { AtlasMap, BackdropData } from './atlas-map';
-import { AtlasPlace, Catalog, RegionFeature, categoryIcon, loadBackdrop, loadCatalog, readAsset } from './catalog';
+import {
+  AtlasPlace,
+  Catalog,
+  RegionFeature,
+  categoryColor,
+  categoryIcon,
+  isAccentCategory,
+  loadBackdrop,
+  loadCatalog,
+  primaryCategory,
+  readAsset,
+} from './catalog';
+import { CatIcon } from './components/cat-icon';
 import { EventList } from './components/event-list';
 import { PlaceDetail } from './components/place-detail';
 import { PrivatePanel } from './components/private-panel';
@@ -15,7 +27,7 @@ import { UrlState, parseHash, shareUrl, toHash } from './logic/url-state';
 @Component({
   selector: 'atlas-app',
   standalone: true,
-  imports: [AtlasMap, MarkdownPipe, ClipboardModule, PlaceDetail, PrivatePanel, EventList],
+  imports: [AtlasMap, MarkdownPipe, ClipboardModule, PlaceDetail, PrivatePanel, EventList, CatIcon],
   templateUrl: './atlas.html',
 })
 class AtlasApp {
@@ -49,6 +61,9 @@ class AtlasApp {
   readonly map = viewChild(AtlasMap);
   readonly scroll = viewChild<ElementRef<HTMLElement>>('scroll');
   readonly icon = categoryIcon;
+  readonly primaryCat = primaryCategory;
+  readonly catColor = categoryColor;
+  readonly isAccentCat = isAccentCategory;
 
   private readonly guideCache = new Map<string, string>();
   private composing = false;

@@ -3,6 +3,7 @@ import { test, expect } from '@playwright/test';
 test.beforeEach(async ({ page }) => {
   // Do not generate traffic against community tile infrastructure in automated tests.
   await page.route('https://tile.openstreetmap.org/**', (r) => r.abort());
+  await page.route('https://*.basemaps.cartocdn.com/**', (r) => r.abort());
 });
 
 test('subpath, refresh, local assets and photo credits', async ({ page, request }) => {
@@ -160,7 +161,7 @@ test('Android touch pan and pinch change viewport and zoom tier', async ({ page,
 test('browse the list without requesting street tiles', async ({ page }) => {
   const tiles: string[] = [];
   page.on('request', (r) => {
-    if (r.url().includes('tile.openstreetmap.org/')) tiles.push(r.url());
+    if (r.url().includes('tile.openstreetmap.org/') || r.url().includes('basemaps.cartocdn.com/')) tiles.push(r.url());
   });
   await page.goto('./');
   await page.getByRole('button', { name: '攻略列表', exact: true }).click();
@@ -189,9 +190,9 @@ test('toggle independent layers and recompute the list after panning', async ({ 
   const initialCount = await page.locator('.place-row').count();
   expect(initialCount).toBeGreaterThan(4);
   const area = (await page.locator('#map').boundingBox())!;
-  await page.mouse.move(area.x + area.width * 0.15, area.y + area.height * 0.6);
+  await page.mouse.move(area.x + area.width * 0.45, area.y + area.height * 0.55);
   await page.mouse.down();
-  await page.mouse.move(area.x + area.width * 0.9, area.y + area.height * 0.6, { steps: 12 });
+  await page.mouse.move(area.x + area.width * 0.92, area.y + area.height * 0.55, { steps: 12 });
   await page.mouse.up();
   await expect(page.locator('.place-row')).not.toHaveCount(initialCount);
 });

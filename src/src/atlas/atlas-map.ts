@@ -13,7 +13,16 @@ import {
 import type { Feature, Geometry } from 'geojson';
 import * as L from 'leaflet';
 import { createClusterGroup, createMap, createPlaceMarker } from '../app/shared/map';
-import { AtlasPlace, Catalog, Coordinates, RegionFeature, categoryIcon } from './catalog';
+import {
+  AtlasPlace,
+  Catalog,
+  Coordinates,
+  RegionFeature,
+  categoryColor,
+  createCategorySvg,
+  isAccentCategory,
+  primaryCategory,
+} from './catalog';
 
 export function latLng([longitude, latitude]: Coordinates): L.LatLngTuple {
   return [latitude, longitude];
@@ -197,9 +206,11 @@ export class AtlasMap implements AfterViewInit {
     const d = this.data();
     const cityBounds = this.cityBounds();
     const regionBounds = L.latLngBounds(d.regions.map((f) => latLng(f.properties.center)));
+    const desktop = typeof window !== 'undefined' && window.innerWidth > 760;
     // Guarantee the viewport stays completely inside Seoul bounds so no blank borders ever appear.
     const coverZoom = Math.max(11, map.getBoundsZoom(cityBounds, true));
-    const fitRegionsZoom = Math.min(d.city.zoom, map.getBoundsZoom(regionBounds, false, L.point(80, 65)));
+    const pad = desktop ? L.point(440, 80) : L.point(80, 65);
+    const fitRegionsZoom = Math.min(d.city.zoom, map.getBoundsZoom(regionBounds, false, pad));
     const zoom = Math.min(18, Math.max(coverZoom, fitRegionsZoom));
     const center = zoom < d.city.zoom ? regionBounds.getCenter() : latLng(d.city.center);
     return { center, zoom };
@@ -463,18 +474,23 @@ export class AtlasMap implements AfterViewInit {
     if (!showPlacePins) return;
     this.markers.addLayers(
       places.map((p) => {
-        const regionColor = data.city.regionStyles[p.regionId]?.color ?? '#0071e3';
+        const cat = primaryCategory(p.categories);
+        const pinColor = categoryColor(cat);
+        const accent = isAccentCategory(cat);
         const badge = document.createElement('span');
         badge.className =
-          'place-pin' + (tier === 1 && !filtering ? ' small' : '') + (placeId === p.id ? ' chosen' : '');
-        badge.style.setProperty('--region', regionColor);
-        badge.append(symbol(categoryIcon(p.categories[0])));
+          'place-pin' +
+          (tier === 1 && !filtering ? ' small' : '') +
+          (accent ? ' accent-pin' : '') +
+          (placeId === p.id ? ' chosen' : '');
+        badge.style.setProperty('--pin', pinColor);
+        badge.append(createCategorySvg(cat));
         const marker = createPlaceMarker(
           latLng(p.coordinates),
           p.name,
-          L.divIcon({ html: badge, className: 'place-anchor', iconSize: [28, 28], iconAnchor: [14, 14] }),
+          L.divIcon({ html: badge, className: 'place-anchor', iconSize: [30, 30], iconAnchor: [15, 15] }),
         );
-        if (canHover) marker.bindTooltip(textNode(p.name, 'place-name'), { direction: 'top', offset: [0, -12] });
+        if (canHover) marker.bindTooltip(textNode(p.name, 'place-name'), { direction: 'top', offset: [0, -14] });
         marker.on('click', () => this.placePick.emit(p));
         return marker;
       }),
@@ -492,16 +508,29 @@ export class AtlasMap implements AfterViewInit {
     if (!map || !this.active()) return;
     const view = this.syncMinZoom(map);
     map.setView(view.center, view.zoom, { animate: false });
+    if (typeof window !== 'undefined' && window.innerWidth > 760) {
+      map.panBy([-185, 0], { animate: false });
+    }
   }
 
   focusRegion(f: RegionFeature) {
     if (!this.active()) return;
     const bounds = L.geoJSON(f).getBounds();
-    this.map?.fitBounds(bounds, { padding: [26, 26], maxZoom: 15, animate: false });
+    const desktop = typeof window !== 'undefined' && window.innerWidth > 760;
+    this.map?.fitBounds(bounds, {
+      paddingTopLeft: desktop ? [430, 84] : [26, 26],
+      paddingBottomRight: [26, 26],
+      maxZoom: 15,
+      animate: false,
+    });
   }
 
   focusPlace(p: AtlasPlace) {
-    if (!this.active()) return;
-    this.map?.setView(latLng(p.coordinates), 16, { animate: false });
+    if (!this.active() || !this.map) return;
+    const target = latLng(p.coordinates);
+    this.map.setView(target, 16, { animate: false });
+    if (typeof window !== 'undefined' && window.innerWidth > 760) {
+      this.map.panBy([-190, 0], { animate: false });
+    }
   }
 }

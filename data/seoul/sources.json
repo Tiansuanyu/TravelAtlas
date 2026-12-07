@@ -1619,5 +1619,45 @@
     "supports": [
       "MUSINSA STORE 圣水、ADER ERROR 圣水、GROVE、Depound、RECTO、Sinoon 地址与营业时间"
     ]
+  },
+  {
+    "id": "xhs-fragrance-shopping-2026",
+    "title": "小红书 · 首尔本土高人气香氛探店合集交叉核验（2026）",
+    "url": "https://www.xiaohongshu.com/explore/6aa8e791000000002502f9d2",
+    "platform": "小红书",
+    "retrievedAt": "2026-12-07",
+    "supports": [
+      "BORNTOSTANDOUT、hetras.、LOE、SW19、Cosmic Mansion、BiBiANG、Youssoful 热门香型与消费口碑"
+    ]
+  },
+  {
+    "id": "xhs-fashion-bags-2026",
+    "title": "小红书 · 首尔必逛本土潮牌、设计师包袋与买手店实探合集（2026）",
+    "url": "https://www.xiaohongshu.com/explore/6a4dcfbe000000000702b8a6",
+    "platform": "小红书",
+    "retrievedAt": "2026-12-07",
+    "supports": [
+      "OPEN YY、MSMR、RONRON、EQL、Kasina、OSOI、Marge Sherwood、Minitmute、Samo Ondoh、LOW CLASSIC、AMOMENTO、CARLYN 逛店体验与热门款"
+    ]
+  },
+  {
+    "id": "xhs-accessories-eyewear-2026",
+    "title": "小红书 · 首尔圣水/汉南饰品银戒与平价墨镜实探合集（2026）",
+    "url": "https://www.xiaohongshu.com/explore/6ad6c2950000000026020dba",
+    "platform": "小红书",
+    "retrievedAt": "2026-12-07",
+    "supports": [
+      "Blue Elephant、VIEWMAP、CARIN、NYUNYU 圣水、MIMILINE、HANNA543、NUMBERING、MONDAY EDITION 口碑与实探避坑"
+    ]
+  },
+  {
+    "id": "web-brand-stores-2026",
+    "title": "品牌官网 / Visit Seoul · 韩国本土香氛、潮牌包袋与饰品眼镜旗舰店营业信息",
+    "url": "https://english.visitseoul.net/",
+    "platform": "品牌官网 / Visit Seoul",
+    "retrievedAt": "2026-12-07",
+    "supports": [
+      "27 家新增主力旗舰店官方常规营业时间与公休日核验"
+    ]
   }
 ]

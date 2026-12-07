@@ -2,6 +2,7 @@ import { expect, test } from '@playwright/test';
 
 test.beforeEach(async ({ page }) => {
   await page.route('https://tile.openstreetmap.org/**', (r) => r.abort());
+  await page.route('https://*.basemaps.cartocdn.com/**', (r) => r.abort());
 });
 
 test('hash deep-link restores place on reload and share copies link', async ({ page }) => {
